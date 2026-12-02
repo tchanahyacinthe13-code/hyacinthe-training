@@ -1,18 +1,37 @@
 # Hyacinthe TPH Training
 
-**Hyacinthe TPH Training** est une application personnelle de formation conçue pour accompagner l’apprentissage progressif de l’informatique et des réseaux.
+**Hyacinthe TPH Training** est une plateforme personnelle d'apprentissage qui réunit la formation technique et le développement personnel.
 
-## Objectif
+## Les deux grands piliers
 
-Construire un espace d’apprentissage pratique, clair et évolutif, en commençant par les réseaux informatiques et la préparation à la certification **Cisco CCNA 200-301**.
+### 1. Formation technique et informatique
 
-## Vision
+La plateforme accompagnera un apprentissage progressif et pratique dans des domaines tels que :
 
-Le projet évoluera progressivement avec de nouveaux contenus, exercices et activités pratiques au fil de la formation.
+- Réseaux informatiques et préparation à la certification **Cisco CCNA 200-301** ;
+- Administration des systèmes et des réseaux ;
+- Programmation et développement logiciel ;
+- Cybersécurité ;
+- Automatisation, électronique et robotique, au fil de l'évolution du projet.
+
+### 2. Développement personnel
+
+La plateforme proposera également des ressources et des activités autour de :
+
+- Discipline et régularité ;
+- Confiance en soi et état d'esprit ;
+- Organisation et gestion du temps ;
+- Motivation et persévérance ;
+- Méthodes d'apprentissage et apprentissage continu ;
+- Définition d'objectifs et réalisation de projets.
+
+## Notre approche
+
+Apprendre progressivement, mettre les connaissances en pratique, développer de bonnes habitudes et transformer les objectifs en réalisations concrètes.
 
 ## État du projet
 
-Projet en cours de préparation et de développement.
+Projet en préparation et en développement. Les contenus et fonctionnalités seront ajoutés progressivement.
 
 ---
 
