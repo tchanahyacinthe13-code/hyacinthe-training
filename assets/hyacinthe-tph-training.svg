@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">Hyacinthe TPH Training</title>
+<desc id="desc">Identité visuelle de la plateforme, réunissant formation informatique, réseaux et développement personnel.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#07152f"/><stop offset=".55" stop-color="#0b3470"/><stop offset="1" stop-color="#041126"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0a1"/><stop offset=".5" stop-color="#ffd34e"/><stop offset="1" stop-color="#e99a17"/></linearGradient>
+ <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#72eaff"/><stop offset="1" stop-color="#0877ff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="620" rx="34" fill="url(#bg)"/>
+<rect x="10" y="10" width="1180" height="600" rx="28" fill="none" stroke="#168bff" stroke-width="4"/>
+<g opacity=".7" fill="none" stroke="#18a9ff" stroke-width="2">
+ <path d="M80 130Q300 15 510 130T1120 110M40 220Q280 90 500 220T1160 205M80 320Q300 210 520 320T1120 310"/>
+ <circle cx="600" cy="150" r="100" stroke="#5ce8ff" stroke-width="3"/>
+ <ellipse cx="600" cy="150" rx="45" ry="100"/><ellipse cx="600" cy="150" rx="100" ry="38"/>
+ <path d="M500 150h200M600 50v200"/>
+</g>
+<circle cx="600" cy="150" r="112" fill="none" stroke="url(#blue)" stroke-width="5" filter="url(#glow)"/>
+<g fill="#dffaff" opacity=".9"><circle cx="600" cy="150" r="4"/><circle cx="515" cy="110" r="5"/><circle cx="683" cy="190" r="5"/><circle cx="600" cy="55" r="4"/></g>
+<g text-anchor="middle" font-family="Arial,Helvetica,sans-serif">
+ <text x="600" y="310" fill="#fff" font-size="76" font-weight="800" letter-spacing="-2">HYACINTHE</text>
+ <text x="600" y="398" fill="url(#gold)" font-size="92" font-weight="900" letter-spacing="1">TPH TRAINING</text>
+ <text x="600" y="447" fill="#e8f4ff" font-size="25" font-weight="700" letter-spacing="4">APPRENDRE • PRATIQUER • RÉUSSIR</text>
+</g>
+<g font-family="Arial,Helvetica,sans-serif">
+ <rect x="55" y="480" width="520" height="82" rx="18" fill="#0b2850" stroke="#1e9eff" stroke-width="2"/>
+ <rect x="625" y="480" width="520" height="82" rx="18" fill="#0b2850" stroke="#ffd34e" stroke-width="2"/>
+ <text x="315" y="515" fill="#73eaff" font-size="24" font-weight="800" text-anchor="middle">FORMATION INFORMATIQUE</text>
+ <text x="315" y="545" fill="#fff" font-size="21" text-anchor="middle">Réseaux • Systèmes • Programmation</text>
+ <text x="885" y="515" fill="#ffd34e" font-size="24" font-weight="800" text-anchor="middle">DÉVELOPPEMENT PERSONNEL</text>
+ <text x="885" y="545" fill="#fff" font-size="21" text-anchor="middle">Discipline • Confiance • Persévérance</text>
+ <text x="600" y="590" fill="#ffe18a" font-size="17" font-weight="700" text-anchor="middle">Aujourd’hui, apprendre à connecter des ordinateurs. Demain, construire des machines.</text>
+</g>
+</svg>
