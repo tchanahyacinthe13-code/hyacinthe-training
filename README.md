@@ -1,38 +1,45 @@
 # Hyacinthe TPH Training
 
-**Hyacinthe TPH Training** est une plateforme personnelle d'apprentissage qui réunit la formation technique et le développement personnel.
+**Apprendre · Pratiquer · Réussir**
 
-## Les deux grands piliers
+Hyacinthe TPH Training est une plateforme personnelle d’apprentissage qui associe deux dimensions complémentaires : la formation technique et le développement personnel.
+
+## Nos deux piliers
 
 ### 1. Formation technique et informatique
-
-La plateforme accompagnera un apprentissage progressif et pratique dans des domaines tels que :
 
 - Réseaux informatiques et préparation à la certification **Cisco CCNA 200-301** ;
 - Administration des systèmes et des réseaux ;
 - Programmation et développement logiciel ;
 - Cybersécurité ;
-- Automatisation, électronique et robotique, au fil de l'évolution du projet.
+- Automatisation, électronique et robotique.
 
 ### 2. Développement personnel
 
-La plateforme proposera également des ressources et des activités autour de :
-
 - Discipline et régularité ;
-- Confiance en soi et état d'esprit ;
+- Confiance en soi et persévérance ;
 - Organisation et gestion du temps ;
-- Motivation et persévérance ;
-- Méthodes d'apprentissage et apprentissage continu ;
-- Définition d'objectifs et réalisation de projets.
+- Motivation et apprentissage continu ;
+- Définition d’objectifs et réalisation de projets ;
+- Foi, valeurs, réussite et bonheur.
 
 ## Notre approche
 
 Apprendre progressivement, mettre les connaissances en pratique, développer de bonnes habitudes et transformer les objectifs en réalisations concrètes.
 
+## Notre devise
+
+> Aujourd'hui, apprendre à connecter des ordinateurs.  
+> Demain, construire des machines.
+
+## Notre feuille de route
+
+> Du CCNA à la robotique, de la programmation à l'exploration spatiale.
+
 ## État du projet
 
-Projet en préparation et en développement. Les contenus et fonctionnalités seront ajoutés progressivement.
+La plateforme est en développement. Les contenus et fonctionnalités seront ajoutés progressivement, en commençant par les réseaux informatiques et le parcours CCNA 200-301.
 
 ---
 
-**Nom du projet :** Hyacinthe TPH Training
+**Nom officiel :** Hyacinthe TPH Training
