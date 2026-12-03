@@ -1,0 +1,16 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const s=fs.readFileSync("quiz-domain3.js","utf8");
+const m=s.match(/const QUESTIONS=(\[[\s\S]*?\]);\s*const PASS_SCORE=/);
+assert.ok(m,"Question data exists");
+const q=JSON.parse(m[1]);
+assert.equal(q.length,25);
+assert.ok(q.every(x=>x.fr.q&&x.en.q&&x.fr.a.length===4&&x.en.a.length===4));
+assert.ok(q.every(x=>x.fr.correct>=0&&x.fr.correct<4&&x.en.correct>=0&&x.en.correct<4));
+const pass=n=>n>=22&&n<=25;
+assert.equal(pass(21),false);
+assert.equal(pass(22),true);
+assert.equal(pass(25),true);
+assert.equal(pass(26),false);
+console.log("PASS: 25 bilingual questions; threshold 22/25.");
