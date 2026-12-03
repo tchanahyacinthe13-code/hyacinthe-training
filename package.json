@@ -1,0 +1,7 @@
+{
+  "name": "hyacinthe-tph-training",
+  "private": true,
+  "scripts": {
+    "test:browser": "playwright test"
+  }
+}
