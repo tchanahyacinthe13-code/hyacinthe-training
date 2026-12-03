@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cours CCNA 200-301 : comprendre ce qu’est un réseau informatique, ses composants et son fonctionnement.">
+<meta name="theme-color" content="#071a3a">
+<title>CCNA 200-301 · Leçon 1 : Qu’est-ce qu’un réseau ? | Hyacinthe TPH Training</title>
+<link rel="icon" type="image/svg+xml" href="assets/hyacinthe-tph-training.svg"><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="index.html" aria-label="Hyacinthe TPH Training, accueil"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a>
+<button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+<nav class="main-nav" id="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="apprendre.html">Espace apprentissage</a><a href="apprendre.html#personnel">Développement personnel</a></nav>
+</div></header>
+<main>
+<section class="course-hero"><div class="container">
+<a class="breadcrumb" href="apprendre.html">← Retour à l’espace d’apprentissage</a>
+<p class="eyebrow">CCNA 200-301 · MODULE 1 · LEÇON 1</p>
+<h1>Qu’est-ce qu’un <span>réseau informatique</span> ?</h1>
+<p class="hero-copy">Avant de configurer un routeur ou un commutateur, comprenons ce que nous connectons, pourquoi nous le faisons et comment les informations circulent.</p>
+<div class="lesson-meta"><span>Débutant</span><span>Leçon théorique</span><span>Environ 15 minutes</span></div>
+</div></section>
+<section class="course-body"><div class="container course-layout">
+<article class="lesson-content">
+<section class="lesson-block"><p class="eyebrow">OBJECTIFS</p><h2>À la fin de cette leçon, tu devras pouvoir :</h2>
+<ul class="objective-list"><li>Définir simplement un réseau informatique.</li><li>Expliquer pourquoi les appareils sont mis en réseau.</li><li>Identifier les terminaux, les équipements intermédiaires et les supports de transmission.</li><li>Décrire le trajet général d’une information dans un petit réseau.</li></ul></section>
+<section class="lesson-block"><p class="eyebrow">1 · DÉFINITION</p><h2>Un réseau, c’est quoi ?</h2>
+<p>Un <strong>réseau informatique</strong> est un ensemble de deux appareils ou plus, reliés entre eux, qui peuvent échanger des données et partager des ressources grâce à des règles de communication appelées <strong>protocoles</strong>.</p>
+<p>Ces appareils peuvent être des ordinateurs, des téléphones, des imprimantes, des serveurs, des caméras ou d’autres équipements connectés.</p>
+<div class="lesson-callout"><strong>À retenir</strong><p>Un réseau permet à des appareils de communiquer et de partager des ressources : fichiers, imprimantes, applications et accès à Internet.</p></div></section>
+<section class="lesson-block"><p class="eyebrow">2 · POURQUOI CRÉER UN RÉSEAU ?</p><h2>Les principaux avantages</h2>
+<div class="concept-grid">
+<article><span>01</span><h3>Communiquer</h3><p>Envoyer des messages, des fichiers ou des données entre appareils.</p></article>
+<article><span>02</span><h3>Partager</h3><p>Utiliser une imprimante, un espace de stockage ou une application commune.</p></article>
+<article><span>03</span><h3>Centraliser</h3><p>Gérer des données et des services depuis des serveurs ou des équipements dédiés.</p></article>
+<article><span>04</span><h3>Accéder</h3><p>Utiliser des ressources locales ou distantes, notamment des services Internet.</p></article>
+</div></section>
+<section class="lesson-block"><p class="eyebrow">3 · LES COMPOSANTS</p><h2>Trois éléments à reconnaître</h2>
+<h3>A. Les terminaux (end devices)</h3><p>Ce sont les appareils à l’origine ou à destination des données. Exemples : PC, smartphone, imprimante réseau, serveur et caméra IP.</p>
+<h3>B. Les équipements intermédiaires (intermediary devices)</h3><p>Ils relient les terminaux et aident les données à atteindre leur destination. Exemples : commutateur (switch), routeur, point d’accès sans fil (wireless access point) et pare-feu (firewall).</p>
+<h3>C. Les supports de transmission (network media)</h3><p>Ils transportent les signaux : câble cuivre, fibre optique ou ondes radio Wi-Fi.</p>
+<div class="lesson-callout"><strong>Attention à l’examen</strong><p>Un PC est généralement un terminal. Un switch et un routeur sont des équipements intermédiaires. Un câble Ethernet est un support de transmission. Ne confonds pas leurs rôles.</p></div></section>
+<section class="lesson-block"><p class="eyebrow">4 · CIRCULATION DES DONNÉES</p><h2>Exemple : deux ordinateurs dans un bureau</h2>
+<p>Imaginons deux PC connectés au même commutateur Ethernet. Le PC A veut envoyer des données au PC B :</p>
+<ol class="numbered-steps"><li>Le PC A prépare les données à envoyer.</li><li>Il transmet les données au switch par un câble réseau.</li><li>Le switch reçoit la trame et la transmet vers le port où se trouve le PC B, selon les informations qu’il a apprises.</li><li>Le PC B reçoit les données.</li></ol>
+<p>Dans un réseau réel, les protocoles et les adresses permettent aux appareils de communiquer correctement. Nous étudierons ces notions progressivement.</p>
+<div class="simple-topology" role="img" aria-label="PC A relié à un switch, lui-même relié à PC B">
+<div class="topology-node"><span>▣</span><strong>PC A</strong><small>Terminal</small></div><div class="topology-link"><i></i><small>Ethernet</small></div>
+<div class="topology-node switch-node"><span>▦</span><strong>Switch</strong><small>Équipement intermédiaire</small></div><div class="topology-link"><i></i><small>Ethernet</small></div>
+<div class="topology-node"><span>▣</span><strong>PC B</strong><small>Terminal</small></div></div><p class="caption-note">Schéma pédagogique simplifié d’un petit réseau local (LAN).</p></section>
+<section class="lesson-block"><p class="eyebrow">5 · VOCABULAIRE ANGLAIS</p><h2>Les mots à connaître</h2>
+<div class="vocabulary-table">
+<div><strong>Network</strong><span>Réseau</span></div><div><strong>End device</strong><span>Terminal</span></div><div><strong>Switch</strong><span>Commutateur</span></div><div><strong>Router</strong><span>Routeur</span></div><div><strong>Wireless access point</strong><span>Point d’accès sans fil</span></div><div><strong>Network media</strong><span>Support de transmission</span></div><div><strong>Data</strong><span>Données</span></div><div><strong>Protocol</strong><span>Protocole</span></div>
+</div></section>
+<section class="lesson-block practice-block"><p class="eyebrow">6 · VÉRIFIE TA COMPRÉHENSION</p><h2>Questions de révision</h2><p>Réponds d’abord sans regarder les explications. L’objectif est de comprendre, pas de répondre vite.</p>
+<details class="question-card"><summary>Question 1 — Quel est le rôle principal d’un réseau informatique ?</summary><p><strong>Réponse :</strong> permettre à des appareils de communiquer et de partager des ressources.</p></details>
+<details class="question-card"><summary>Question 2 — Un ordinateur portable est-il un terminal ou un équipement intermédiaire ?</summary><p><strong>Réponse :</strong> un terminal (end device), car il est à l’origine ou à destination des données.</p></details>
+<details class="question-card"><summary>Question 3 — Quel est le rôle général d’un switch dans un réseau local ?</summary><p><strong>Réponse :</strong> relier plusieurs appareils d’un réseau local et transmettre les trames vers le bon port.</p></details>
+<details class="question-card"><summary>Question 4 — Cite deux supports de transmission.</summary><p><strong>Réponse :</strong> par exemple le câble cuivre et la fibre optique. Les ondes radio Wi-Fi sont aussi un support de transmission.</p></details>
+<details class="question-card"><summary>Question 5 — Internet et un réseau local (LAN), est-ce exactement la même chose ?</summary><p><strong>Réponse :</strong> non. Un LAN est un réseau local limité à une zone, tandis qu’Internet est un vaste réseau mondial interconnectant de nombreux réseaux.</p></details>
+</section>
+<section class="lesson-block lab-block"><p class="eyebrow">7 · MINI-LAB PACKET TRACER</p><h2>Construis ton premier petit réseau</h2>
+<p>Lorsque tu seras devant ton PC, réalise cette activité dans Cisco Packet Tracer :</p>
+<ol class="numbered-steps"><li>Place deux PC et un switch 2960 dans l’espace de travail.</li><li>Relie PC0 au switch avec un câble Copper Straight-Through.</li><li>Relie PC1 au même switch.</li><li>Attribue à PC0 l’adresse <code>192.168.1.10</code> et le masque <code>255.255.255.0</code>.</li><li>Attribue à PC1 l’adresse <code>192.168.1.11</code> et le même masque.</li><li>Depuis PC0, ouvre l’invite de commande et teste <code>ping 192.168.1.11</code>.</li></ol>
+<div class="lesson-callout"><strong>Résultat attendu</strong><p>Après l’activation des liens et l’apprentissage initial, PC0 doit recevoir des réponses de PC1. Si le premier ping échoue, attends quelques secondes et recommence : la résolution ARP peut nécessiter un premier échange.</p></div></section>
+<section class="lesson-block recap-block"><p class="eyebrow">RÉCAPITULATIF</p><h2>Les quatre idées essentielles</h2>
+<ul class="objective-list"><li>Un réseau relie des appareils pour échanger des données et partager des ressources.</li><li>Les terminaux sont les sources et les destinations des données.</li><li>Les équipements intermédiaires relient les appareils et acheminent le trafic.</li><li>Les supports de transmission transportent les signaux.</li></ul>
+<p><strong>Ne passe pas à la suite tant que tu ne peux pas expliquer ces quatre idées avec tes propres mots.</strong></p></section>
+<a class="button button-secondary" href="apprendre.html">← Retour aux parcours</a>
+</article>
+<aside class="course-sidebar">
+<div class="sidebar-card"><p class="eyebrow">PROGRESSION DU MODULE</p><h2>Fondamentaux des réseaux</h2>
+<ol class="lesson-list">
+<li class="current"><span>01</span><div><strong>Qu’est-ce qu’un réseau ?</strong><small>Leçon actuelle</small></div></li>
+<li><span>02</span><div><strong>Équipements réseau</strong><small>À venir</small></div></li>
+<li><span>03</span><div><strong>Topologies et architectures</strong><small>À venir</small></div></li>
+<li><span>04</span><div><strong>Modèles OSI et TCP/IP</strong><small>À venir</small></div></li>
+<li><span>05</span><div><strong>Supports et câblage</strong><small>À venir</small></div></li>
+</ol><p class="sidebar-note">Les leçons suivantes seront publiées après préparation de leur contenu.</p></div>
+<div class="sidebar-card"><p class="eyebrow">CONSEIL D’ÉTUDE</p><p>Lis une notion, ferme la leçon et essaie de l’expliquer sans regarder. Ensuite, pratique dans Packet Tracer.</p></div>
+</aside>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Aujourd'hui, apprendre à connecter des ordinateurs. Demain, construire des machines.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
+</body></html>
