@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QCM interactif CCNA 200-301 : fondamentaux des réseaux.">
+  <meta name="theme-color" content="#071a3a">
+  <title>QCM CCNA — Fondamentaux | Hyacinthe TPH Training</title>
+  <link rel="icon" type="image/svg+xml" href="assets/hyacinthe-tph-training.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script src="quiz.js" defer></script>
+  <style>
+    .quiz-hero{padding:68px 0 48px;background:linear-gradient(135deg,#0c2850,#08162e)}
+    .quiz-wrap{max-width:850px;margin:0 auto}
+    .quiz-intro{color:var(--muted);max-width:720px}
+    .quiz-meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+    .quiz-meta span{padding:7px 12px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:.82rem}
+    .quiz-card{margin:16px 0;padding:22px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#112b4d,#0d203d)}
+    .quiz-card h2{font-size:1.05rem;line-height:1.45;margin-bottom:16px}
+    .quiz-option{display:flex;align-items:flex-start;gap:11px;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:9px;color:var(--muted);cursor:pointer}
+    .quiz-option:has(input:checked){border-color:var(--accent);background:rgba(255,211,78,.07);color:var(--text)}
+    .quiz-option input{margin-top:5px;accent-color:var(--accent)}
+    .quiz-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+    .quiz-result{display:none;margin:24px 0;padding:22px;border:1px solid rgba(255,211,78,.45);border-radius:13px;background:#102748}
+    .quiz-result.is-visible{display:block}
+    .quiz-result h2{color:var(--accent)}
+    .quiz-feedback{margin-top:15px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+    .quiz-feedback strong{color:var(--text)}
+    .quiz-small{color:var(--muted);font-size:.85rem}
+    @media(max-width:640px){.quiz-card{padding:17px}.quiz-actions{flex-direction:column}.quiz-actions .button{width:100%}}
+  </style>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="index.html" aria-label="Hyacinthe TPH Training, accueil"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a>
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+  <nav class="main-nav" id="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="apprendre.html">Parcours</a><a href="ccna-fondamentaux.html">Leçon 1</a></nav>
+</div></header>
+<main>
+  <section class="quiz-hero"><div class="container quiz-wrap">
+    <p class="eyebrow">CCNA 200-301 · MODULE 1 · ÉVALUATION</p>
+    <h1>QCM : fondamentaux <span>des réseaux</span></h1>
+    <p class="quiz-intro">Dix questions pour vérifier les notions de la première leçon. Choisis une seule réponse par question, puis corrige ton travail. Prends le temps de réfléchir.</p>
+    <div class="quiz-meta"><span>10 questions</span><span>1 point par bonne réponse</span><span>Correction expliquée</span></div>
+  </div></section>
+  <section class="section"><div class="container quiz-wrap">
+    <form id="ccna-quiz" novalidate>
+      <div id="questions"></div>
+      <div class="quiz-actions"><button class="button button-primary" type="submit">Corriger mes réponses</button><button class="button button-secondary" type="button" id="reset-quiz">Recommencer</button></div>
+    </form>
+    <section class="quiz-result" id="quiz-result" aria-live="polite" aria-atomic="true">
+      <h2 id="score-title">Ton résultat</h2><p id="score-message"></p><p class="quiz-small" id="best-score"></p><div id="answer-feedback"></div>
+    </section>
+    <p class="quiz-small">Le meilleur score est enregistré uniquement dans le stockage local de ce navigateur sur cet appareil. Il ne s'agit pas encore d'un compte personnel synchronisé entre plusieurs appareils.</p>
+    <p><a class="text-link" href="ccna-fondamentaux.html">← Revoir la leçon 1</a>　·　<a class="text-link" href="apprendre.html">Retour aux parcours</a></p>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
+</body></html>
