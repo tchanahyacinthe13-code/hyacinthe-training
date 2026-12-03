@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="CCNA 200-301 v2.0 Domain 2 course in English: switching, VLANs, trunks, EtherChannel, CDP, LLDP and Rapid PVST+."><meta name="theme-color" content="#071a3a"><title>CCNA 200-301 v2.0 — Domain 2: Switching and Network Access | Hyacinthe TPH Training</title><link rel="stylesheet" href="styles.css"><link rel="icon" type="image/svg+xml" href="assets/hyacinthe-tph-training.svg"><script src="app.js" defer></script><style>.course{max-width:980px;margin:auto}.lang-switch{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.lang-switch a{padding:11px 17px;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-weight:700}.lang-switch a.active{background:var(--accent);color:#071a3a;border-color:var(--accent)}.lesson{padding:22px;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#112b4d,#0d203d)}.lesson h2{margin:6px 0 14px}.lesson h3{margin:18px 0 8px}.lesson p,.lesson li{color:var(--muted);line-height:1.7}.lesson li{margin:7px 0}.lesson strong{color:var(--text)}.eyebrow{color:var(--accent);font-weight:750;letter-spacing:.08em;font-size:.8rem}.command{padding:14px;border-radius:9px;background:#061326;color:#d7e9ff;overflow-x:auto;font:.9rem/1.6 ui-monospace,monospace;white-space:pre}.notice{padding:17px;border:1px solid #c99b35;border-radius:12px;background:#302817;color:#fff1c6;margin:18px 0}.practice{border-left:3px solid var(--accent);padding:12px 16px;margin:16px 0;background:rgba(255,255,255,.035)}.lesson-nav{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.lesson-nav a{padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}@media(max-width:650px){.lesson{padding:16px}.command{font-size:.78rem}}</style></head><body><header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button><nav class="main-nav" id="main-nav"><a href="index.html">Home</a><a href="apprendre.html">Learning</a><a href="programme-ccna-v2.html">CCNA Blueprint</a></nav></div></header><main><section class="learning-hero"><div class="container course"><p class="eyebrow">CCNA 200-301 v2.0 · DOMAIN 2 · 25%</p><h1>Switching and <span>Network Access</span></h1><p class="hero-copy">Study VLANs, trunks, EtherChannel, discovery protocols and Spanning Tree in English. Switch to French whenever you need clarification.</p><div class="lang-switch"><a class="" href="ccna-domaine-2-fr.html">🇫🇷 Français</a><a class="active" href="ccna-domain-2-en.html">🇬🇧 English</a></div><div class="learning-pills"><span>5 objectives</span><span>Lessons + commands</span><span>Packet Tracer lab</span></div></div></section><section class="section"><div class="container course">
+<div class="notice"><strong>Blueprint reference:</strong> this course is organized around Domain 2 objectives in the CCNA 200-301 v2.0 blueprint. Check Cisco's current official exam topics before your test date. Our 22/25 pass mark is an internal learning rule.</div>
+<article class="lesson"><p class="eyebrow">DOMAIN OBJECTIVES</p><h2>By the end of this domain, you should be able to:</h2><ol><li>Configure and verify Layer 2 and Layer 3 interfaces, 802.1Q trunks, EtherChannel/LACP and SVIs.</li><li>Configure and verify VLANs, access ports, PoE and port-channels for different endpoints.</li><li>Verify network information using CDP and LLDP.</li><li>Troubleshoot connectivity with show commands, logs, ping, traceroute and packet captures.</li><li>Explain and verify Rapid PVST+, STP roles/states and port protection features.</li></ol></article>
+<nav class="lesson-nav"><a href="#s21">2.1 Interfaces & trunks</a><a href="#s22">2.2 VLANs & access</a><a href="#s23">2.3 CDP / LLDP</a><a href="#s24">2.4 Troubleshooting</a><a href="#s25">2.5 Rapid PVST+</a><a href="#lab">Packet Tracer lab</a></nav>
+<article class="lesson" id="s21"><p class="eyebrow">2.1 · L2/L3 CONNECTIVITY</p><h2>Interfaces, 802.1Q trunks, SVIs and EtherChannel</h2><p>A Layer 2 switch forwards Ethernet frames using its MAC address table and VLANs. A Layer 3 device can also route between networks. A physical switchport can operate as an access or trunk port; a routed port uses an IP address.</p><h3>Access vs trunk</h3><ul><li><strong>Access port:</strong> normally carries one untagged VLAN toward an endpoint.</li><li><strong>Trunk:</strong> carries multiple VLANs between network devices using IEEE 802.1Q tagging. The native VLAN is sent untagged on a traditional 802.1Q trunk.</li><li>Both ends must have matching settings: mode, allowed VLANs and native VLAN.</li></ul><pre class="command">show interfaces status
+show interfaces gigabitEthernet 0/1 switchport
+show interfaces trunk
+show vlan brief</pre><h3>SVI and Layer 3 interfaces</h3><p>A Switch Virtual Interface (SVI), such as <code>interface vlan 10</code>, is a logical interface for a VLAN. It can provide a management address or a default gateway when the switch performs routing. A physical port can become a routed port with <code>no switchport</code>.</p><pre class="command">interface vlan 10
+ ip address 192.168.10.2 255.255.255.0
+ no shutdown
+!
+interface gigabitEthernet 0/1
+ no switchport
+ ip address 10.0.0.1 255.255.255.252
+ no shutdown</pre><h3>EtherChannel and LACP</h3><p>EtherChannel bundles multiple physical links into one logical Port-Channel. It increases aggregate capacity and provides redundancy. LACP (IEEE 802.3ad/802.1AX) negotiates the bundle. Common modes are <strong>active</strong> and <strong>passive</strong>: active initiates negotiation; passive responds. Two passive sides do not form a channel.</p><pre class="command">interface range gigabitEthernet 0/1-2
+ channel-group 1 mode active
+!
+interface port-channel 1
+ switchport mode trunk
+end
+show etherchannel summary
+show interfaces port-channel 1</pre><p>Member interfaces must be compatible: speed/duplex, access or trunk mode, native VLAN and allowed VLANs. A mismatch can prevent the bundle from forming.</p><div class="practice"><strong>Exam tip:</strong> LACP active + passive works; passive + passive does not initiate negotiation. PAgP is a separate Cisco proprietary protocol using desirable/auto modes.</div></article>
+<article class="lesson" id="s22"><p class="eyebrow">2.2 · VLANs, ACCESS PORTS AND PoE</p><h2>Segment networks and connect endpoints</h2><p>A VLAN creates a logical broadcast domain. Devices in different VLANs need a Layer 3 device to communicate. VLANs improve segmentation, but they do not replace a security policy.</p><pre class="command">vlan 10
+ name ADMIN
+vlan 20
+ name USERS
+!
+interface gigabitEthernet 0/3
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+!
+show vlan brief
+show interfaces gigabitEthernet 0/3 switchport</pre><p>An access port is suitable for a PC, printer or simple endpoint. IP phones can carry voice traffic in a separate voice VLAN, with a PC connected behind the phone in the data VLAN depending on the design.</p><h3>PoE and endpoints</h3><p>Power over Ethernet delivers power and data over an Ethernet cable to compatible devices such as access points, IP phones and cameras. Check the total PoE budget, power class, supported standard and port status.</p><pre class="command">show power inline
+show interfaces status
+show mac address-table dynamic</pre><h3>Port-channel consistency</h3><p>A port-channel can operate at Layer 2 (access or trunk) or Layer 3, depending on platform and configuration. Apply relevant settings to the Port-Channel interface and make sure member links are consistent and active.</p><div class="practice"><strong>Think it through:</strong> a PC in VLAN 10 cannot communicate with a PC in VLAN 20. The switch may be working correctly: inter-VLAN routing and both default gateways must be checked.</div></article>
+<article class="lesson" id="s23"><p class="eyebrow">2.3 · CDP AND LLDP</p><h2>Discover neighboring network devices</h2><p><strong>CDP (Cisco Discovery Protocol)</strong> is a Cisco proprietary Layer 2 discovery protocol. <strong>LLDP (Link Layer Discovery Protocol)</strong> is an IEEE multi-vendor standard. They advertise information such as neighbor identity, local/remote port, platform and capabilities.</p><pre class="command">show cdp neighbors
+show cdp neighbors detail
+show lldp neighbors
+show lldp neighbors detail
+show cdp interface
+show lldp interface</pre><p>To enable LLDP globally, depending on the IOS platform:</p><pre class="command">configure terminal
+lldp run
+interface gigabitEthernet 0/1
+ lldp transmit
+ lldp receive
+end</pre><p>CDP can be enabled globally or per interface. Disable discovery on untrusted ports when required by security policy. No neighbor entry does not automatically prove a physical fault: the protocol may be disabled or filtered.</p></article>
+<article class="lesson" id="s24"><p class="eyebrow">2.4 · L2/L3 TROUBLESHOOTING</p><h2>Use a structured method to isolate faults</h2><ol><li><strong>Define the scope:</strong> one endpoint, one VLAN, one switch or multiple networks?</li><li><strong>Check the physical layer:</strong> link, errors, speed/duplex and power.</li><li><strong>Check VLAN membership:</strong> access port, VLAN existence, trunk and allowed VLANs.</li><li><strong>Check Layer 2:</strong> MAC table, STP, EtherChannel, CDP/LLDP.</li><li><strong>Check Layer 3:</strong> IP, mask, gateway, routing table and ping.</li><li><strong>Collect evidence:</strong> logs, packet captures, traceroute and comparative tests.</li></ol><pre class="command">show logging
+show interfaces counters errors
+show mac address-table
+show spanning-tree
+show etherchannel summary
+show ip interface brief
+show ip route
+ping 192.168.10.1
+traceroute 192.168.20.10</pre><p>Ping tests IP reachability but may be blocked by an ACL or firewall. Packet captures help inspect ARP, DHCP, ICMP, VLAN tags and protocol exchanges. Compare a working endpoint with a failing one.</p><div class="practice"><strong>Scenario:</strong> if only one PC in a VLAN has no connectivity, start with its cable, switchport, VLAN, IP address and gateway. If every PC in that VLAN fails, check the trunk, SVI/gateway and STP.</div></article>
+<article class="lesson" id="s25"><p class="eyebrow">2.5 · RAPID PVST+</p><h2>Prevent Layer 2 switching loops</h2><p>Redundant Layer 2 links can create loops. STP builds a loop-free topology by placing selected ports into a non-forwarding state. Rapid PVST+ runs one spanning-tree instance per VLAN and converges faster than legacy 802.1D STP.</p><h3>Election and port roles</h3><ul><li><strong>Root Bridge:</strong> elected switch with the lowest Bridge ID (priority, then MAC address).</li><li><strong>Root Port:</strong> best path from a non-root switch toward the root.</li><li><strong>Designated Port:</strong> forwarding port for a given segment.</li><li><strong>Alternate Port:</strong> backup path that can remain discarding.</li></ul><p>Rapid STP states are discarding, learning and forwarding. Roles and states are not the same: a role describes the port's function; a state describes its forwarding behavior.</p><pre class="command">spanning-tree mode rapid-pvst
+spanning-tree vlan 10 root primary
+show spanning-tree
+show spanning-tree vlan 10</pre><h3>Port protection features</h3><ul><li><strong>PortFast:</strong> quickly moves an edge port to forwarding; use on endpoint ports, not switch-to-switch links.</li><li><strong>BPDU Guard:</strong> places a PortFast port into err-disable if an unexpected BPDU is received.</li><li><strong>Root Guard:</strong> prevents a port from becoming a path to an unauthorized root bridge.</li><li><strong>Loop Guard:</strong> protects against certain loops when expected BPDUs stop arriving.</li></ul><pre class="command">interface range gigabitEthernet 0/3-24
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface gigabitEthernet 0/1
+ spanning-tree guard root
+!
+show spanning-tree inconsistentports
+show errdisable recovery</pre><div class="practice"><strong>Important:</strong> PortFast does not disable STP. It speeds up forwarding on an edge port. BPDU Guard and Root Guard serve different purposes.</div></article>
+<article class="lesson" id="lab"><p class="eyebrow">PACKET TRACER LAB</p><h2>VLANs, trunk, EtherChannel and Rapid PVST+</h2><p><strong>Topology:</strong> two 2960 switches (SW1 and SW2), two PCs in VLAN 10 and one PC in VLAN 20. Connect SW1 and SW2 with two GigabitEthernet cables if supported; otherwise adapt to the available interfaces.</p><h3>On both switches</h3><pre class="command">enable
+configure terminal
+vlan 10
+ name ADMIN
+vlan 20
+ name USERS
+spanning-tree mode rapid-pvst</pre><h3>Endpoint ports — SW1 example</h3><pre class="command">interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface fa0/2
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable</pre><h3>LACP trunk EtherChannel — configure on both ends</h3><pre class="command">interface range gi0/1-2
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+ channel-group 1 mode active
+interface port-channel 1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+end
+show etherchannel summary
+show interfaces trunk
+show spanning-tree vlan 10</pre><p>Assign two VLAN 10 PCs addresses in the same subnet and test ping. PCs in different VLANs will not communicate without inter-VLAN routing. Disconnect one member link and observe whether the Port-Channel remains operational.</p><h3>Verify your work</h3><ol><li>VLANs 10 and 20 exist on both switches.</li><li>Access ports belong to the correct VLAN.</li><li>The trunk carries VLANs 10 and 20.</li><li>show etherchannel summary reports an operational Port-Channel (check platform indicators).</li><li>Rapid PVST+ displays the root bridge and port roles.</li><li>Ping works between PCs in the same VLAN; explain why it fails between VLANs without routing.</li></ol><div class="practice"><strong>Packet Tracer note:</strong> available commands vary by simulated model. Check port names with show interfaces status and adapt the example.</div></article><div class="notice"><strong>Assessment:</strong> After studying the five objectives and completing the lab, take the 25-question quiz. You need at least 22 correct answers out of 25 (88%). Passing unlocks Domain 3 on this device.</div><p><a class="button button-primary" href="quiz-ccna-domain-2-en.html">Take the Domain 2 quiz →</a> <a class="button button-secondary" href="ccna-domaine-2-fr.html">Back to Domain 2 access page</a></p></div></section></main><footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Aujourd'hui, apprendre à connecter des ordinateurs. Demain, construire des machines.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer></body></html>
