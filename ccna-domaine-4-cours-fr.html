@@ -1,0 +1,53 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Domaine 4 — Services IP | Hyacinthe TPH Training</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script><script>(function(){try{if(localStorage.getItem("htph-ccna-domain3-passed")!=="true")location.replace("ccna-domaine-4-fr.html")}catch(e){location.replace("ccna-domaine-4-fr.html")}})();</script><style>.course,.quiz-wrap,.gate-wrap{max-width:900px;margin:auto}.lesson,.quiz-card,.gate-panel{padding:22px;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#112b4d,#0d203d)}.lesson p,.lesson li{color:var(--muted);line-height:1.7}.command{padding:14px;border-radius:9px;background:#061326;color:#d7e9ff;overflow-x:auto;font:.9rem/1.6 ui-monospace,monospace;white-space:pre}.quiz-hero{padding:56px 0;background:linear-gradient(135deg,#0c2850,#08162e)}.quiz-card legend{color:var(--accent);font-weight:800}.quiz-card h2{font-size:1.05rem}.option{display:flex;gap:10px;padding:11px;margin:8px 0;border:1px solid var(--line);border-radius:9px;cursor:pointer}.option input{accent-color:var(--accent)}.quiz-actions{display:flex;gap:12px;margin:24px 0;flex-wrap:wrap}.result-panel{padding:22px;margin:24px 0;border:1px solid rgba(255,211,78,.45);border-radius:13px;background:#102748}.result-panel[hidden],.gate-panel[hidden]{display:none!important}.feedback-line{padding:10px 0;border-top:1px solid var(--line)}</style></head><body><header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><nav class="main-nav"><a href="apprendre.html">Parcours</a><a href="programme-ccna-v2.html">CCNA v2.0</a></nav></div></header><main><section class="learning-hero"><div class="container course"><p class="eyebrow">CCNA 200-301 · VERSION 2.0 · DOMAIN 4 · 10%</p><h1>Services IP</h1><p>Configurer et expliquer les services réseau utilisés dans les réseaux d’entreprise.</p><p><a href="ccna-domaine-4-cours-fr.html">🇫🇷 Français</a> · <a href="ccna-domain-4-course-en.html">🇬🇧 English</a></p></div></section><section class="section"><div class="container course"><article class="lesson"><h2>4.1 DHCP et DNS</h2><p>DHCP automatise la configuration IP d’un client. DORA : Discover, Offer, Request, Acknowledge. Le serveur fournit adresse, masque, passerelle, DNS et durée du bail. Le relais DHCP permet de joindre un serveur situé sur un autre sous-réseau. DNS résout les noms ; A correspond à IPv4, AAAA à IPv6, CNAME à un alias, MX à la messagerie, NS au serveur DNS autoritaire, PTR à la résolution inverse.</p><h3>Commandes IOS</h3><pre class="command"><code>ip dhcp excluded-address 192.168.10.1 192.168.10.20
+ip dhcp pool LAN10
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 192.0.2.53
+ lease 7
+interface g0/0
+ ip helper-address 192.0.2.10
+show ip dhcp binding
+show ip dhcp pool</code></pre></article><article class="lesson"><h2>4.2 NAT et PAT</h2><p>NAT traduit les adresses IP entre réseaux. Inside local désigne l’adresse privée interne ; inside global désigne sa représentation publique. NAT statique établit une correspondance fixe. NAT dynamique utilise un pool public. PAT (overload) permet à plusieurs hôtes de partager une adresse publique grâce aux numéros de ports. Il faut identifier les interfaces inside/outside et définir les adresses autorisées par ACL pour PAT.</p><h3>Commandes IOS</h3><pre class="command"><code>interface g0/0
+ ip nat inside
+interface g0/1
+ ip nat outside
+access-list 1 permit 192.168.10.0 0.0.0.255
+ip nat inside source list 1 interface g0/1 overload
+ip nat inside source static 192.168.10.10 203.0.113.10
+show ip nat translations
+show ip nat statistics</code></pre></article><article class="lesson"><h2>4.3 NTP et horloge</h2><p>NTP synchronise les horloges des équipements et rend les journaux comparables. Un client IOS indique le serveur avec ntp server. La hiérarchie NTP est décrite par les stratum : un nombre plus faible indique une source plus proche de l’horloge de référence. Vérifie l’état de synchronisation, pas seulement la présence de la commande.</p><h3>Commandes IOS</h3><pre class="command"><code>ntp server 192.0.2.20
+show ntp status
+show ntp associations
+show clock detail</code></pre></article><article class="lesson"><h2>4.4 SNMP et supervision</h2><p>SNMP sert à superviser et gérer les équipements. Le manager/NMS interroge les agents ; les MIB structurent les objets gérés. Les opérations courantes comprennent GET, SET et les notifications TRAP/INFORM. SNMPv3 ajoute authentification et confidentialité ; évite les communautés par défaut et privilégie SNMPv3 lorsqu’il est disponible.</p><h3>Commandes IOS</h3><pre class="command"><code>snmp-server group NETOPS v3 priv
+snmp-server user monitor NETOPS v3 auth sha AUTH-PASS priv aes 128 PRIV-PASS
+show snmp
+show snmp user</code></pre></article><article class="lesson"><h2>4.5 Syslog</h2><p>Syslog centralise les événements et facilite le diagnostic. Les niveaux de sévérité vont de 0 (emergencies, le plus grave) à 7 (debugging, le moins grave). Les messages comportent notamment un niveau de sévérité et une facility. Configure une destination distante, l’horodatage et le niveau de journalisation adapté.</p><h3>Commandes IOS</h3><pre class="command"><code>service timestamps log datetime msec
+logging host 192.0.2.50
+logging trap warnings
+show logging</code></pre></article><article class="lesson"><h2>4.6 QoS — qualité de service</h2><p>QoS classe, marque et met en file d’attente le trafic afin de gérer la congestion et de différencier les applications. DSCP marque les paquets IP ; CoS marque les trames de couche 2. Le Per-Hop Behavior (PHB) décrit le traitement appliqué à chaque saut. La QoS ne crée pas de bande passante : elle arbitre les ressources disponibles. Connais les notions de classification, marquage, policing, shaping et congestion management.</p><h3>Commandes IOS</h3><pre class="command"><code>show policy-map interface
+show mls qos interface</code></pre></article><article class="lesson"><h2>4.7 Accès distant sécurisé avec SSH</h2><p>SSH fournit une administration CLI chiffrée. Prépare un hostname et un domain-name, crée un utilisateur local, génère les clés RSA, active SSH version 2 et limite les lignes VTY à SSH avec authentification locale. Telnet transmet les informations sans chiffrement et doit être évité.</p><h3>Commandes IOS</h3><pre class="command"><code>hostname R1
+ip domain-name htph.local
+username admin privilege 15 secret STRONG-PASSWORD
+crypto key generate rsa modulus 2048
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+show ip ssh
+show ssh</code></pre></article><article class="lesson"><h2>4.8 Transfert de fichiers : FTP et TFTP</h2><p>FTP utilise TCP et une authentification ; TFTP utilise UDP et reste minimaliste, sans chiffrement ni authentification intégrés. Ils peuvent servir au transfert de configurations ou d’images dans un environnement contrôlé. Pour des transferts sécurisés, privilégie des méthodes chiffrées comme SCP/SFTP lorsque prises en charge.</p><h3>Commandes IOS</h3><pre class="command"><code>copy running-config tftp:
+copy tftp: running-config
+copy running-config ftp:
+copy flash: tftp:</code></pre></article><article class="lesson"><h2>Laboratoire Packet Tracer — Services d’une agence</h2><p>Construis un routeur, un switch de couche 2, deux PC clients, un serveur et un lien vers un ISP. Utilise 192.168.40.0/24 pour le LAN et 203.0.113.0/30 pour le lien extérieur. Configure DHCP pour les clients, NAT statique pour un serveur et PAT pour les postes utilisateurs. Ajoute un serveur NTP/Syslog joignable. Configure SSH sur le routeur et vérifie la résolution DNS avec un serveur ou un service DNS simulé.</p><pre class="command"><code>ip dhcp excluded-address 192.168.40.1 192.168.40.20
+ip dhcp pool BRANCH
+ network 192.168.40.0 255.255.255.0
+ default-router 192.168.40.1
+ dns-server 192.0.2.53
+access-list 10 permit 192.168.40.0 0.0.0.255
+ip nat inside source list 10 interface g0/1 overload
+ntp server 192.0.2.20
+logging host 192.0.2.50
+show ip dhcp binding
+show ip nat translations
+show ntp status
+show logging
+show ip ssh</code></pre><ol><li>Les clients reçoivent un bail valide et joignent leur passerelle.</li><li>Les traductions PAT apparaissent lorsque les clients génèrent du trafic.</li><li>Le routeur synchronise son horloge et envoie les messages Syslog.</li><li>SSH fonctionne et Telnet est refusé sur les lignes VTY.</li></ol></article><p><a class="button button-primary" href="quiz-ccna-domaine-4-fr.html">Passer le QCM du domaine 4 →</a></p></div></section></main><footer class="site-footer"><div class="container footer-content"><strong>Hyacinthe TPH Training</strong></div></footer></body></html>
