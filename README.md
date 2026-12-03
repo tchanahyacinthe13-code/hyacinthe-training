@@ -27,38 +27,45 @@ Plateforme personnelle d’apprentissage associant formation technique et dével
 
 > Du CCNA à la robotique, de la programmation à l'exploration spatiale.
 
-## Parcours CCNA 200-301 v2.0
+## Référentiel CCNA 200-301 v2.0
 
-Le parcours est organisé selon les cinq domaines du référentiel :
+Le parcours cible bien la version 2.0 publiée par Cisco, structurée en **cinq domaines** :
 
-1. **Network Fundamentals** — Fondamentaux des réseaux.
-2. **Network Access** — Accès réseau et commutation.
-3. **IP Connectivity** — Connectivité IP et routage.
-4. **IP Services** — Services IP.
-5. **Security Fundamentals** — Fondamentaux de la sécurité.
+| Domaine | Intitulé officiel | Pondération |
+|---|---|---:|
+| 1 | Network Infrastructure and Connectivity | 25 % |
+| 2 | Switching and Network Access | 25 % |
+| 3 | IP Routing | 20 % |
+| 4 | Network Services and Security | 20 % |
+| 5 | AI, and Network Operations and Management | 10 % |
 
-La plateforme contient des cours et évaluations bilingues (français/anglais), des QCM et des exercices pratiques. Les QCM existants sont généralement notés sur 25 avec un seuil pédagogique de 22/25. Les deux premiers domaines disposent de laboratoires évalués sur 50 points avec un seuil de 43/50.
+### Couverture pédagogique
+
+Chaque domaine dispose de cours, de QCM bilingues et d'activités pratiques. Les domaines 1 et 2 possèdent déjà des laboratoires évalués dédiés. Les domaines 3, 4 et 5 incluent des scénarios pratiques dans les cours ; leurs laboratoires évalués dédiés sont en cours de construction.
+
+Les QCM de domaine utilisent un seuil pédagogique de 22/25 (88 %), sauf le QCM initial du domaine 1 qui indique son seuil dans l'interface. Les laboratoires dédiés utilisent un seuil de 43/50 (86 %).
 
 ### Progression et limites à connaître
 
-- Le déverrouillage des domaines repose actuellement sur des indicateurs enregistrés dans le stockage local du navigateur.
-- Les résultats ne sont donc pas synchronisés entre appareils ou navigateurs.
-- Les évaluations de laboratoire saisies dans une page web ne peuvent pas inspecter automatiquement un fichier Cisco Packet Tracer (.pkt). Les fichiers de simulation et les sorties de commandes doivent être conservés comme preuves de pratique.
-- Les pages de cours peuvent proposer des scénarios pratiques guidés qui ne constituent pas nécessairement des laboratoires automatisés et évalués.
+- Les validations et déverrouillages reposent sur des indicateurs conservés dans le stockage local du navigateur.
+- Les résultats ne sont pas synchronisés entre appareils ou navigateurs.
+- Une page web ne peut pas vérifier automatiquement le contenu d'un fichier Cisco Packet Tracer (.pkt). Les fichiers de simulation et les sorties de commandes doivent être conservés comme preuves de pratique.
 - Aucun compte utilisateur ni tableau de bord cloud de progression n'est annoncé comme fonction disponible.
 
 ## Structure du dépôt
 
 - `index.html` : accueil ;
 - `apprendre.html` : espace d’apprentissage ;
-- `programme-ccna-v2.html` : parcours CCNA ;
+- `programme-ccna-v2.html` : parcours CCNA v2.0 ;
 - `ccna-*.html` : cours et pages d’accès aux domaines ;
-- `quiz-*.html` et `quiz-domain*.js` : évaluations ;
-- `lab-ccna-domaine-*.html` : laboratoires pratiques ;
+- `quiz-*.html` et `quiz-domain*.js` : évaluations bilingues ;
+- `lab-ccna-domaine-*.html` : laboratoires pratiques évalués ;
 - `styles.css` et `app.js` : styles et fonctions partagées.
 
 ## Vérification
 
-Les fichiers du dépôt peuvent être inspectés sur GitHub. Une validation complète de l’application exige également des essais dans un navigateur sur ordinateur et mobile, ainsi que des essais réels des laboratoires dans Packet Tracer. Ne pas considérer le projet comme prêt pour production avant ces vérifications.
+Une validation complète exige des essais dans un navigateur sur ordinateur et mobile, ainsi que la réalisation réelle des scénarios dans Packet Tracer ou un environnement compatible. Ne pas déclarer le projet prêt pour production avant ces vérifications.
+
+---
 
 **Nom officiel : Hyacinthe TPH Training**
