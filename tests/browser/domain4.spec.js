@@ -26,11 +26,9 @@ test("Domain 4 unlocks after Domain 3 pass", async ({ page }) => {
   await expect(page.locator("#unlocked")).toBeVisible();
   await expect(page.locator("#locked")).toBeHidden();
 });
-test("Direct course access redirects without Domain 3 pass", async ({ page }) => {
+test("Direct Domain 4 course and quiz access redirects without Domain 3 pass", async ({ page }) => {
   await page.goto("/ccna-domaine-4-cours-fr.html");
   await expect(page).toHaveURL(/ccna-domaine-4-fr\.html$/);
-});
-test("Direct quiz access redirects without Domain 3 pass", async ({ page }) => {
   await page.goto("/quiz-ccna-domaine-4-fr.html");
   await expect(page).toHaveURL(/ccna-domaine-4-fr\.html$/);
 });
@@ -41,13 +39,13 @@ test("French Domain 4 quiz has 25 questions and 21/25 fails", async ({ page }) =
   expect(await page.evaluate(() => localStorage.getItem("htph-ccna-domain4-passed"))).toBeNull();
   await expect(page.locator("#feedback .feedback-line")).toHaveCount(25);
 });
-test("French Domain 4 quiz passes at exactly 22/25", async ({ page }) => {
+test("French Domain 4 passes at exactly 22/25", async ({ page }) => {
   await answerQuiz(page, "fr", 3);
   await expect(page.locator("#score")).toContainText("22/25");
   await expect(page.locator("#next-link")).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("htph-ccna-domain4-passed"))).toBe("true");
 });
-test("English Domain 4 quiz renders and passes at 25/25", async ({ page }) => {
+test("English Domain 4 quiz passes at 25/25", async ({ page }) => {
   await answerQuiz(page, "en");
   await expect(page.locator("#score")).toContainText("25/25");
   await expect(page.locator("#next-link")).toBeVisible();
