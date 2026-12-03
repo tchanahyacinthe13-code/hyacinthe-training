@@ -51,3 +51,22 @@ test("English Domain 4 quiz passes at 25/25", async ({ page }) => {
   await expect(page.locator("#next-link")).toBeVisible();
   await expect(page.locator("#quiz-title")).toContainText("Domain 4");
 });
+
+test("English Domain 4 quiz rejects 21/25", async ({ page }) => {
+  await answerQuiz(page, "en", 4);
+  await expect(page.locator("#score")).toContainText("21/25");
+  await expect(page.locator("#next-link")).toBeHidden();
+  expect(await page.evaluate(() => localStorage.getItem("htph-ccna-domain4-passed"))).toBeNull();
+});
+test("English Domain 4 quiz passes at exactly 22/25", async ({ page }) => {
+  await answerQuiz(page, "en", 3);
+  await expect(page.locator("#score")).toContainText("22/25");
+  await expect(page.locator("#next-link")).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("htph-ccna-domain4-passed"))).toBe("true");
+});
+test("English direct course and quiz access redirect without Domain 3 pass", async ({ page }) => {
+  await page.goto("/ccna-domain-4-course-en.html");
+  await expect(page).toHaveURL(/ccna-domaine-4-fr\.html$/);
+  await page.goto("/quiz-ccna-domain-4-en.html");
+  await expect(page).toHaveURL(/ccna-domaine-4-fr\.html$/);
+});
