@@ -2,30 +2,21 @@
 
 **Apprendre · Pratiquer · Réussir**
 
-Hyacinthe TPH Training est une plateforme personnelle d’apprentissage qui associe deux dimensions complémentaires : la formation technique et le développement personnel.
+Plateforme personnelle d’apprentissage associant formation technique et développement personnel.
 
 ## Nos deux piliers
 
-### 1. Formation technique et informatique
-
-- Réseaux informatiques et préparation à la certification **Cisco CCNA 200-301** ;
+### Formation technique
+- Réseaux informatiques et préparation au CCNA 200-301 v2.0 ;
 - Administration des systèmes et des réseaux ;
 - Programmation et développement logiciel ;
 - Cybersécurité ;
 - Automatisation, électronique et robotique.
 
-### 2. Développement personnel
-
-- Discipline et régularité ;
-- Confiance en soi et persévérance ;
-- Organisation et gestion du temps ;
-- Motivation et apprentissage continu ;
-- Définition d’objectifs et réalisation de projets ;
-- Foi, valeurs, réussite et bonheur.
-
-## Notre approche
-
-Apprendre progressivement, mettre les connaissances en pratique, développer de bonnes habitudes et transformer les objectifs en réalisations concrètes.
+### Développement personnel
+- Discipline, régularité et organisation ;
+- Persévérance et apprentissage continu ;
+- Définition d’objectifs, valeurs, foi et équilibre personnel.
 
 ## Notre devise
 
@@ -36,26 +27,38 @@ Apprendre progressivement, mettre les connaissances en pratique, développer de 
 
 > Du CCNA à la robotique, de la programmation à l'exploration spatiale.
 
-## Espace d’apprentissage
+## Parcours CCNA 200-301 v2.0
 
-La page [apprendre.html](apprendre.html) présente les deux parcours :
-- **Formation technique** : parcours CCNA prioritaire, puis systèmes, programmation, cybersécurité et robotique ;
-- **Développement personnel** : discipline, objectifs, organisation, confiance, valeurs et apprentissage continu.
+Le parcours est organisé selon les cinq domaines du référentiel :
 
-Les modules peuvent être ouverts et refermés pour parcourir les thèmes prévus. Ils constituent actuellement une structure pédagogique : les cours détaillés et exercices seront rédigés et ajoutés progressivement.
+1. **Network Fundamentals** — Fondamentaux des réseaux.
+2. **Network Access** — Accès réseau et commutation.
+3. **IP Connectivity** — Connectivité IP et routage.
+4. **IP Services** — Services IP.
+5. **Security Fundamentals** — Fondamentaux de la sécurité.
 
-## Structure actuelle
+La plateforme contient des cours et évaluations bilingues (français/anglais), des QCM et des exercices pratiques. Les QCM existants sont généralement notés sur 25 avec un seuil pédagogique de 22/25. Les deux premiers domaines disposent de laboratoires évalués sur 50 points avec un seuil de 43/50.
 
-- `index.html` : page d’accueil ;
-- `apprendre.html` : espace d’apprentissage et présentation des deux parcours ;
-- `styles.css` : styles communs et adaptation mobile ;
-- `app.js` : navigation mobile et année du pied de page ;
-- `assets/hyacinthe-tph-training.svg` : identité visuelle de la plateforme.
+### Progression et limites à connaître
 
-## État du projet
+- Le déverrouillage des domaines repose actuellement sur des indicateurs enregistrés dans le stockage local du navigateur.
+- Les résultats ne sont donc pas synchronisés entre appareils ou navigateurs.
+- Les évaluations de laboratoire saisies dans une page web ne peuvent pas inspecter automatiquement un fichier Cisco Packet Tracer (.pkt). Les fichiers de simulation et les sorties de commandes doivent être conservés comme preuves de pratique.
+- Les pages de cours peuvent proposer des scénarios pratiques guidés qui ne constituent pas nécessairement des laboratoires automatisés et évalués.
+- Aucun compte utilisateur ni tableau de bord cloud de progression n'est annoncé comme fonction disponible.
 
-La plateforme est une première version statique en développement. Elle présente les parcours, mais ne possède pas encore de comptes utilisateurs, de sauvegarde de progression, de quiz interactifs ni de cours complets. Ces fonctionnalités seront envisagées et construites progressivement, en commençant par les réseaux informatiques et le parcours CCNA 200-301.
+## Structure du dépôt
 
----
+- `index.html` : accueil ;
+- `apprendre.html` : espace d’apprentissage ;
+- `programme-ccna-v2.html` : parcours CCNA ;
+- `ccna-*.html` : cours et pages d’accès aux domaines ;
+- `quiz-*.html` et `quiz-domain*.js` : évaluations ;
+- `lab-ccna-domaine-*.html` : laboratoires pratiques ;
+- `styles.css` et `app.js` : styles et fonctions partagées.
 
-**Nom officiel :** Hyacinthe TPH Training
+## Vérification
+
+Les fichiers du dépôt peuvent être inspectés sur GitHub. Une validation complète de l’application exige également des essais dans un navigateur sur ordinateur et mobile, ainsi que des essais réels des laboratoires dans Packet Tracer. Ne pas considérer le projet comme prêt pour production avant ces vérifications.
+
+**Nom officiel : Hyacinthe TPH Training**
