@@ -321,15 +321,17 @@ form.addEventListener("submit", event => {
     feedbackRoot.appendChild(line);
   });
   const percent = Math.round(score / questions.length * 100);
-  const passed = percent >= 85;
+  const passed = score >= 22;
   document.querySelector("#score-title").textContent = "Résultat : "+score+"/25 ("+percent+" %)";
-  document.querySelector("#score-message").textContent = answered+" réponse(s) sur 25. "+(passed ? "Félicitations ! Domaine 1 validé : tu peux accéder au domaine suivant lorsqu'il sera disponible." : "Domaine non validé. Il faut au moins 22 bonnes réponses sur 25. Reprends les notions indiquées puis recommence le QCM.");
+  document.querySelector("#score-message").textContent = answered+" réponse(s) sur 25. "+(passed ? "Félicitations ! Domaine 1 validé. Le domaine 2 est maintenant déverrouillé sur cet appareil." : "Domaine non validé. Il faut au moins 22 bonnes réponses sur 25. Reprends les notions indiquées puis recommence le QCM.");
   try {
     const previous = Number(localStorage.getItem(storageKey)) || 0;
     if (score > previous) localStorage.setItem(storageKey,String(score));
     if (passed) localStorage.setItem(passKey,"true");
   } catch {}
   showBestScore();
+  const nextDomainLink = document.querySelector("#next-domain-link");
+  if (nextDomainLink) nextDomainLink.hidden = !passed;
   resultPanel.classList.add("is-visible");
   resultPanel.scrollIntoView({behavior:"smooth",block:"start"});
 });
