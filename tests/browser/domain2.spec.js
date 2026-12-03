@@ -8,7 +8,7 @@ if (!match) throw new Error("Could not load Domain 2 quiz data");
 const questions = JSON.parse(match[1]);
 
 async function answerQuiz(page, lang, wrongCount = 0) {
-  await page.addInitScript(() => localStorage.setItem("htph-ccna-domain1-passed", "true"));
+  await page.addInitScript(() => { localStorage.setItem("htph-ccna-domain1-passed", "true"); localStorage.setItem("htph-ccna-domain1-lab-passed", "true"); });
   await page.goto(lang === "en" ? "/quiz-ccna-domain-2-en.html" : "/quiz-ccna-domaine-2-fr.html");
   for (let i = 0; i < questions.length; i++) {
     const item = questions[i][lang];
@@ -31,7 +31,7 @@ test("Direct course access redirects when Domain 1 is not passed", async ({ page
 });
 
 test("Domain 1 pass unlocks Domain 2 gate and course", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("htph-ccna-domain1-passed", "true"));
+  await page.addInitScript(() => { localStorage.setItem("htph-ccna-domain1-passed", "true"); localStorage.setItem("htph-ccna-domain1-lab-passed", "true"); });
   await page.goto("/ccna-domaine-2-fr.html");
   await expect(page.locator("#domain-unlocked")).toBeVisible();
   await expect(page.locator("#domain-locked")).toBeHidden();
