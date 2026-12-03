@@ -41,7 +41,7 @@ Le parcours cible bien la version 2.0 publiée par Cisco, structurée en **cinq 
 
 ### Couverture pédagogique
 
-Chaque domaine dispose de cours, de QCM bilingues et d'activités pratiques. Les domaines 1 et 2 possèdent déjà des laboratoires évalués dédiés. Les domaines 3, 4 et 5 incluent des scénarios pratiques dans les cours ; leurs laboratoires évalués dédiés sont en cours de construction.
+Chaque domaine dispose de cours, de QCM bilingues et d'activités pratiques. Les cinq domaines possèdent chacun une page de laboratoire pratique évalué (10 tâches, 50 points). Les scénarios doivent être exécutés réellement dans Packet Tracer ou un environnement compatible ; le formulaire évalue les réponses saisies et ne lit pas directement les fichiers .pkt.
 
 Les QCM de domaine utilisent un seuil pédagogique de 22/25 (88 %), sauf le QCM initial du domaine 1 qui indique son seuil dans l'interface. Les laboratoires dédiés utilisent un seuil de 43/50 (86 %).
 
