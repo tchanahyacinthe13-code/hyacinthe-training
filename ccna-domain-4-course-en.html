@@ -1,53 +1,57 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Domain 4 — IP Services | Hyacinthe TPH Training</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script><script>(function(){try{if(localStorage.getItem("htph-ccna-domain3-passed")!=="true")location.replace("ccna-domaine-4-fr.html")}catch(e){location.replace("ccna-domaine-4-fr.html")}})();</script><style>.course,.quiz-wrap,.gate-wrap{max-width:900px;margin:auto}.lesson,.quiz-card,.gate-panel{padding:22px;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#112b4d,#0d203d)}.lesson p,.lesson li{color:var(--muted);line-height:1.7}.command{padding:14px;border-radius:9px;background:#061326;color:#d7e9ff;overflow-x:auto;font:.9rem/1.6 ui-monospace,monospace;white-space:pre}.quiz-hero{padding:56px 0;background:linear-gradient(135deg,#0c2850,#08162e)}.quiz-card legend{color:var(--accent);font-weight:800}.quiz-card h2{font-size:1.05rem}.option{display:flex;gap:10px;padding:11px;margin:8px 0;border:1px solid var(--line);border-radius:9px;cursor:pointer}.option input{accent-color:var(--accent)}.quiz-actions{display:flex;gap:12px;margin:24px 0;flex-wrap:wrap}.result-panel{padding:22px;margin:24px 0;border:1px solid rgba(255,211,78,.45);border-radius:13px;background:#102748}.result-panel[hidden],.gate-panel[hidden]{display:none!important}.feedback-line{padding:10px 0;border-top:1px solid var(--line)}</style></head><body><header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><nav class="main-nav"><a href="apprendre.html">Parcours</a><a href="programme-ccna-v2.html">CCNA v2.0</a></nav></div></header><main><section class="learning-hero"><div class="container course"><p class="eyebrow">CCNA 200-301 · VERSION 2.0 · DOMAIN 4 · 10%</p><h1>IP Services</h1><p>Configure and explain the network services used in enterprise networks.</p><p><a href="ccna-domaine-4-cours-fr.html">🇫🇷 Français</a> · <a href="ccna-domain-4-course-en.html">🇬🇧 English</a></p></div></section><section class="section"><div class="container course"><article class="lesson"><h2>4.1 DHCP and DNS</h2><p>DHCP automates client IP configuration. DORA means Discover, Offer, Request, Acknowledge. A server supplies an address, mask, gateway, DNS server and lease. A DHCP relay forwards requests to a server on another subnet. DNS resolves names: A is IPv4, AAAA is IPv6, CNAME is an alias, MX is mail, NS identifies authoritative name servers, and PTR supports reverse lookup.</p><h3>IOS commands</h3><pre class="command"><code>ip dhcp excluded-address 192.168.10.1 192.168.10.20
-ip dhcp pool LAN10
- network 192.168.10.0 255.255.255.0
- default-router 192.168.10.1
- dns-server 192.0.2.53
- lease 7
-interface g0/0
- ip helper-address 192.0.2.10
-show ip dhcp binding
-show ip dhcp pool</code></pre></article><article class="lesson"><h2>4.2 NAT and PAT</h2><p>NAT translates IP addresses between networks. Inside local is the private inside address; inside global is its public representation. Static NAT creates a fixed mapping. Dynamic NAT uses a public pool. PAT (overload) lets multiple hosts share a public address by using port numbers. Identify inside/outside interfaces and use an ACL to select eligible inside addresses.</p><h3>IOS commands</h3><pre class="command"><code>interface g0/0
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Domain 4 — Network Services and Security | Hyacinthe TPH Training</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script><script>(function(){try{if(localStorage.getItem("htph-ccna-domain3-passed")!=="true")location.replace("ccna-domaine-4-fr.html")}catch(e){location.replace("ccna-domaine-4-fr.html")}})();</script><style>.course,.quiz-wrap,.gate-wrap{max-width:900px;margin:auto}.lesson,.quiz-card,.gate-panel{padding:22px;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#112b4d,#0d203d)}.lesson p,.lesson li{color:var(--muted);line-height:1.7}.command{padding:14px;border-radius:9px;background:#061326;color:#d7e9ff;overflow-x:auto;font:.9rem/1.6 ui-monospace,monospace;white-space:pre}.quiz-hero{padding:56px 0;background:linear-gradient(135deg,#0c2850,#08162e)}.quiz-card legend{color:var(--accent);font-weight:800}.quiz-card h2{font-size:1.05rem}.option{display:flex;gap:10px;padding:11px;margin:8px 0;border:1px solid var(--line);border-radius:9px;cursor:pointer}.option input{accent-color:var(--accent)}.quiz-actions{display:flex;gap:12px;margin:24px 0;flex-wrap:wrap}.result-panel{padding:22px;margin:24px 0;border:1px solid rgba(255,211,78,.45);border-radius:13px;background:#102748}.result-panel[hidden],.gate-panel[hidden]{display:none!important}.feedback-line{padding:10px 0;border-top:1px solid var(--line)}</style></head><body><header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><nav class="main-nav"><a href="apprendre.html">Parcours</a><a href="programme-ccna-v2.html">CCNA v2.0</a></nav></div></header><main><section class="learning-hero"><div class="container course"><p class="eyebrow">CCNA 200-301 · VERSION 2.0 · DOMAIN 4 · 20%</p><h1>Network Services and Security</h1><p>Configure and troubleshoot network services and essential infrastructure security.</p><p><a href="ccna-domaine-4-cours-fr.html">🇫🇷 Français</a> · <a href="ccna-domain-4-course-en.html">🇬🇧 English</a></p></div></section><section class="section"><div class="container course"><article class="lesson"><h2>4.1 AAA: Authentication, Authorization and Accounting</h2><p>AAA organizes access control into three functions: Authentication (who are you?), Authorization (what may you do?) and Accounting (what did you do?). IOS can use a local database or centralized RADIUS/TACACS+ servers. RADIUS commonly combines authentication and authorization and uses UDP 1812/1813. TACACS+ uses TCP 49 and separates AAA functions. Understand fallback methods and the risk of administrative lockout.</p><h3>IOS XE commands</h3><pre class="command"><code>aaa new-model
+aaa authentication login default local
+aaa authorization exec default local
+username admin privilege 15 secret STRONG_PASSWORD
+show running-config | include aaa
+show aaa servers</code></pre></article><article class="lesson"><h2>4.2 Secure file transfer: SCP/SFTP</h2><p>SCP and SFTP rely on SSH to protect file transfers. SCP copies files over an SSH session. SFTP provides a file-transfer protocol over SSH. FTP and TFTP are not equivalent in security: TFTP has no built-in authentication or encryption. Check the exact capabilities of the IOS XE platform in use.</p><h3>IOS XE commands</h3><pre class="command"><code>ip domain-name htph.local
+crypto key generate rsa modulus 2048
+ip ssh version 2
+ip scp server enable
+copy running-config scp:
+show ip ssh</code></pre></article><article class="lesson"><h2>4.3 NAT/PAT on IOS XE</h2><p>NAT translates addresses between addressing realms. Distinguish inside local, inside global, outside local and outside global. Static NAT creates a fixed mapping; dynamic NAT uses a pool; PAT (overload) shares a global address by distinguishing flows with ports. Mark inside/outside interfaces, select addresses with an ACL and verify translations. NAT is not encryption.</p><h3>IOS XE commands</h3><pre class="command"><code>interface g0/0
  ip nat inside
 interface g0/1
  ip nat outside
-access-list 1 permit 192.168.10.0 0.0.0.255
-ip nat inside source list 1 interface g0/1 overload
+access-list 10 permit 192.168.10.0 0.0.0.255
+ip nat inside source list 10 interface g0/1 overload
 ip nat inside source static 192.168.10.10 203.0.113.10
 show ip nat translations
-show ip nat statistics</code></pre></article><article class="lesson"><h2>4.3 NTP and clock</h2><p>NTP synchronizes device clocks so logs can be correlated. An IOS client points to a server with ntp server. NTP stratum describes distance from a reference clock; a lower number is closer to the reference. Verify synchronization status, not merely that the command is present.</p><h3>IOS commands</h3><pre class="command"><code>ntp server 192.0.2.20
-show ntp status
-show ntp associations
-show clock detail</code></pre></article><article class="lesson"><h2>4.4 SNMP and monitoring</h2><p>SNMP supports device monitoring and management. A manager/NMS queries agents; MIBs structure managed objects. Common operations include GET, SET and TRAP/INFORM notifications. SNMPv3 adds authentication and privacy. Avoid default community strings and prefer SNMPv3 when available.</p><h3>IOS commands</h3><pre class="command"><code>snmp-server group NETOPS v3 priv
-snmp-server user monitor NETOPS v3 auth sha AUTH-PASS priv aes 128 PRIV-PASS
-show snmp
-show snmp user</code></pre></article><article class="lesson"><h2>4.5 Syslog</h2><p>Syslog centralizes events for troubleshooting. Severity levels range from 0 (emergencies, most severe) to 7 (debugging, least severe). Messages include severity and facility information. Configure a remote destination, timestamps and an appropriate logging level.</p><h3>IOS commands</h3><pre class="command"><code>service timestamps log datetime msec
-logging host 192.0.2.50
-logging trap warnings
-show logging</code></pre></article><article class="lesson"><h2>4.6 QoS — Quality of Service</h2><p>QoS classifies, marks and queues traffic to manage congestion and differentiate applications. DSCP marks IP packets; CoS marks Layer 2 frames. Per-Hop Behavior (PHB) describes treatment at each hop. QoS does not create bandwidth; it manages available resources. Know classification, marking, policing, shaping and congestion management.</p><h3>IOS commands</h3><pre class="command"><code>show policy-map interface
-show mls qos interface</code></pre></article><article class="lesson"><h2>4.7 Secure remote access with SSH</h2><p>SSH provides encrypted CLI administration. Set a hostname and domain name, create a local user, generate RSA keys, enable SSH version 2 and restrict VTY lines to SSH with local authentication. Telnet sends information without encryption and should be avoided.</p><h3>IOS commands</h3><pre class="command"><code>hostname R1
+show ip nat statistics</code></pre></article><article class="lesson"><h2>4.4 DNS records</h2><p>DNS maps names to information used by applications. A and AAAA records map a name to IPv4 and IPv6 addresses. CNAME creates an alias; MX identifies mail servers; NS identifies authoritative name servers; PTR supports reverse lookup. Troubleshooting follows the client, resolver, authoritative server and response path. Also check cache, DNS suffix and IP connectivity.</p><h3>IOS XE commands</h3><pre class="command"><code>show hosts
+show running-config | include name-server
+ping domain-name
+nslookup example.com</code></pre></article><article class="lesson"><h2>4.5 IPsec VPNs: remote access and site-to-site</h2><p>An IPsec VPN protects communications over an untrusted network. A site-to-site VPN connects networks through their gateways; remote access connects a remote user or endpoint. IKE negotiates parameters and security associations. ESP can provide confidentiality, integrity and authentication. Distinguish transport and tunnel modes; identify peers, policies, algorithms and traffic selectors. GRE alone does not encrypt traffic.</p><h3>IOS XE commands</h3><pre class="command"><code>show crypto isakmp sa
+show crypto ikev2 sa
+show crypto ipsec sa
+show crypto session</code></pre></article><article class="lesson"><h2>4.6 Standard and extended IPv4 ACLs</h2><p>ACLs filter traffic using ordered rules evaluated top-down, stopping at the first match. A standard ACL primarily filters the source address; an extended ACL can filter source, destination, protocol and ports. An implicit deny any exists at the end. Named ACLs improve manageability. Apply an ACL in the correct direction and interface; verify counters and ACE order.</p><h3>IOS XE commands</h3><pre class="command"><code>access-list 10 permit 192.168.10.0 0.0.0.255
+ip access-list extended USERS-TO-WEB
+ permit tcp 192.168.10.0 0.0.0.255 any eq 443
+ deny ip any any
+interface g0/0
+ ip access-group USERS-TO-WEB in
+show access-lists
+show ip interface g0/0</code></pre></article><article class="lesson"><h2>4.7 Layer 2 security</h2><p>DHCP Snooping distinguishes trusted/untrusted ports and builds an IP-MAC binding database. Dynamic ARP Inspection (DAI) validates ARP messages using that database. Storm Control limits selected broadcast, multicast and unknown-unicast traffic. RA Guard filters unauthorized IPv6 Router Advertisements. Port Security limits MAC addresses allowed on a port. Apply protections carefully and identify trusted ports to avoid blocking legitimate services.</p><h3>IOS XE commands</h3><pre class="command"><code>ip dhcp snooping
+ip dhcp snooping vlan 10
+interface g0/1
+ ip dhcp snooping trust
+ip arp inspection vlan 10
+interface g0/2
+ ip arp inspection limit rate 15
+ switchport port-security
+ switchport port-security maximum 2
+ storm-control broadcast level 5.00
+show ip dhcp snooping
+show ip arp inspection
+show port-security</code></pre></article><article class="lesson"><h2>Packet Tracer lab — Secure branch network</h2><p>Build a branch LAN with a router, switch, two PCs and a server. Use VLAN 10 and 192.168.10.0/24. Configure a local administrator and SSH, PAT for user devices, a standard or extended ACL to permit only the intended services, and Layer 2 protections on the switch. Where Packet Tracer does not implement a feature or exact IOS XE syntax, document the limitation and validate the concept with supported commands.</p><pre class="command"><code>aaa new-model
+username admin privilege 15 secret MOT_DE_PASSE_FORT
 ip domain-name htph.local
-username admin privilege 15 secret STRONG-PASSWORD
 crypto key generate rsa modulus 2048
 ip ssh version 2
-line vty 0 4
- login local
- transport input ssh
-show ip ssh
-show ssh</code></pre></article><article class="lesson"><h2>4.8 File transfer: FTP and TFTP</h2><p>FTP uses TCP and authentication; TFTP uses UDP and is minimal, with no built-in encryption or authentication. Both can transfer configuration files or images in controlled environments. For secure transfers, prefer encrypted methods such as SCP/SFTP when supported.</p><h3>IOS commands</h3><pre class="command"><code>copy running-config tftp:
-copy tftp: running-config
-copy running-config ftp:
-copy flash: tftp:</code></pre></article><article class="lesson"><h2>Packet Tracer lab — Branch services</h2><p>Build a router, a Layer 2 switch, two client PCs, a server and an ISP-facing link. Use 192.168.40.0/24 for the LAN and 203.0.113.0/30 for the outside link. Configure DHCP for clients, static NAT for a server and PAT for user devices. Add a reachable NTP/Syslog server. Configure SSH on the router and verify DNS resolution with a server or a simulated DNS service.</p><pre class="command"><code>ip dhcp excluded-address 192.168.40.1 192.168.40.20
-ip dhcp pool BRANCH
- network 192.168.40.0 255.255.255.0
- default-router 192.168.40.1
- dns-server 192.0.2.53
-access-list 10 permit 192.168.40.0 0.0.0.255
+access-list 10 permit 192.168.10.0 0.0.0.255
 ip nat inside source list 10 interface g0/1 overload
-ntp server 192.0.2.20
-logging host 192.0.2.50
-show ip dhcp binding
+ip dhcp snooping
+ip dhcp snooping vlan 10
+ip arp inspection vlan 10
 show ip nat translations
-show ntp status
-show logging
-show ip ssh</code></pre><ol><li>Clients receive valid leases and can reach their gateway.</li><li>PAT translations appear when clients generate traffic.</li><li>The router synchronizes time and sends Syslog messages.</li><li>SSH works and Telnet is not accepted on VTY lines.</li></ol></article><p><a class="button button-primary" href="quiz-ccna-domain-4-en.html">Take the Domain 4 quiz →</a></p></div></section></main><footer class="site-footer"><div class="container footer-content"><strong>Hyacinthe TPH Training</strong></div></footer></body></html>
+show access-lists
+show ip dhcp snooping
+show port-security</code></pre><ol><li>SSH administration succeeds and Telnet is disabled.</li><li>PAT translates permitted inside traffic.</li><li>ACL permits only the required traffic.</li><li>Switch security features are enabled on the correct VLAN and trusted ports.</li></ol></article><p><a class="button button-primary" href="quiz-ccna-domain-4-en.html">Take the Domain 4 quiz →</a></p></div></section></main><footer class="site-footer"><div class="container footer-content"><strong>Hyacinthe TPH Training</strong></div></footer></body></html>
