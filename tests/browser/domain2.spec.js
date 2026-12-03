@@ -8,6 +8,7 @@ if (!match) throw new Error("Could not load Domain 2 quiz data");
 const questions = JSON.parse(match[1]);
 
 async function answerQuiz(page, lang, wrongCount = 0) {
+  await page.addInitScript(() => localStorage.setItem("htph-ccna-domain1-passed", "true"));
   await page.goto(lang === "en" ? "/quiz-ccna-domain-2-en.html" : "/quiz-ccna-domaine-2-fr.html");
   for (let i = 0; i < questions.length; i++) {
     const item = questions[i][lang];
