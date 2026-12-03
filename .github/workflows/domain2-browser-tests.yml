@@ -1,5 +1,5 @@
-name: Domain 2 and 3 browser tests
-# Runs Chromium end-to-end checks for the sequential CCNA learning domains.
+name: CCNA domains 2, 3 and 4 browser tests
+# Runs Chromium end-to-end checks for the sequential CCNA learning domains, including Domain 4.
 
 on:
   push:
