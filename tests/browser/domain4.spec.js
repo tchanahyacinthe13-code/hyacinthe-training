@@ -6,7 +6,7 @@ const match = script.match(/const QUESTIONS=(\[[\s\S]*?\]);\s*const PASS_SCORE=/
 if (!match) throw new Error("Could not load Domain 4 quiz data");
 const questions = JSON.parse(match[1]);
 async function answerQuiz(page, lang, wrongCount = 0) {
-  await page.addInitScript(() => localStorage.setItem("htph-ccna-domain3-passed", "true"));
+  await page.addInitScript(() => { localStorage.setItem("htph-ccna-domain3-passed", "true"); localStorage.setItem("htph-ccna-domain3-lab-passed", "true"); });
   await page.goto(lang === "en" ? "/quiz-ccna-domain-4-en.html" : "/quiz-ccna-domaine-4-fr.html");
   for (let i = 0; i < questions.length; i++) {
     const item = questions[i][lang];
@@ -21,7 +21,7 @@ test("Domain 4 remains locked until Domain 3 is passed", async ({ page }) => {
   await expect(page.locator("#unlocked")).toBeHidden();
 });
 test("Domain 4 unlocks after Domain 3 pass", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("htph-ccna-domain3-passed", "true"));
+  await page.addInitScript(() => { localStorage.setItem("htph-ccna-domain3-passed", "true"); localStorage.setItem("htph-ccna-domain3-lab-passed", "true"); });
   await page.goto("/ccna-domaine-4-fr.html");
   await expect(page.locator("#unlocked")).toBeVisible();
   await expect(page.locator("#locked")).toBeHidden();
