@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071a3a"><meta name="description" content="Laboratoire pratique évalué sur 50 points — CCNA 200-301 v2.0, domaine 1."><title>Laboratoire évalué — Domaine 1 | Hyacinthe TPH Training</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script><style>
+.lab-wrap{max-width:920px;margin:auto}.lab-card,.task{padding:20px;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#112b4d,#0d203d)}.task label{display:block;font-weight:700;margin-bottom:9px}.task input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#061326;color:var(--text);font:inherit}.task p,.lab-card li{color:var(--muted);line-height:1.65}.command{padding:14px;border-radius:9px;background:#061326;color:#d7e9ff;overflow-x:auto;font:.9rem/1.6 ui-monospace,monospace;white-space:pre}.score{font-size:1.5rem;font-weight:800;color:var(--accent)}.feedback{margin-top:8px;font-size:.92rem}.feedback.good{color:#79dfa5}.feedback.bad{color:#ffb5a8}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.hidden{display:none}
+</style></head><body><header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><nav class="main-nav"><a href="programme-ccna-v2.html">Programme CCNA</a><a href="apprendre.html">Apprentissage</a></nav></div></header>
+<main><section class="learning-hero"><div class="container lab-wrap"><p class="eyebrow">CCNA 200-301 v2.0 · DOMAINE 1 · ÉVALUATION PRATIQUE</p><h1>Laboratoire de dépannage <span>sur 50 points</span></h1><p class="hero-copy">Scénario : un petit LAN rencontre des problèmes d'adressage IPv4 et de connectivité. Tu dois diagnostiquer, corriger et vérifier.</p><div class="learning-pills"><span>10 tâches</span><span>5 points chacune</span><span>Seuil de validation : 43/50</span></div></div></section>
+<section class="section"><div class="container lab-wrap">
+<article class="lab-card"><h2>Mission : remettre le LAN en service</h2><p>Topologie Packet Tracer : R1 relié à SW1, lui-même relié à PC1 et PC2. Le réseau prévu est <strong>192.168.20.0/24</strong>. R1 doit fournir DHCP. La passerelle est <strong>192.168.20.1</strong>. Les adresses .1 à .20 sont réservées.</p><p>Sur Packet Tracer, réalise réellement la configuration et les tests. Ensuite, réponds aux tâches ci-dessous. Les réponses sont vérifiées automatiquement ; conserve aussi ton fichier .pkt comme preuve de pratique.</p><h3>État initial observé</h3><pre class="command">R1# show ip interface brief
+GigabitEthernet0/0  192.168.20.1  YES manual  administratively down  down
+R1# show ip dhcp binding
+(no bindings)
+PC1: 169.254.18.7 / 255.255.0.0
+PC2: 169.254.22.9 / 255.255.0.0</pre><p>Indice : l'interface LAN est désactivée et les clients n'obtiennent pas de bail DHCP.</p></article>
+<form id="lab-form">
+<div class="task"><label for="a1">1. Quel est le premier diagnostic prioritaire sur G0/0 ? (5 pts)</label><input id="a1" autocomplete="off" placeholder="État de l'interface"><div class="feedback" id="f1"></div></div>
+<div class="task"><label for="a2">2. Quelle commande IOS réactive cette interface ? (5 pts)</label><input id="a2" autocomplete="off" placeholder="Commande complète"><div class="feedback" id="f2"></div></div>
+<div class="task"><label for="a3">3. Quelle commande affiche rapidement l'état et l'adresse IP des interfaces ? (5 pts)</label><input id="a3" autocomplete="off" placeholder="Commande show"><div class="feedback" id="f3"></div></div>
+<div class="task"><label for="a4">4. Quelle commande exclut les adresses .1 à .20 du pool DHCP ? (5 pts)</label><input id="a4" autocomplete="off" placeholder="Commande ip dhcp excluded-address"><div class="feedback" id="f4"></div></div>
+<div class="task"><label for="a5">5. Quelle commande crée le pool nommé LAN20 ? (5 pts)</label><input id="a5" autocomplete="off" placeholder="Commande de configuration"><div class="feedback" id="f5"></div></div>
+<div class="task"><label for="a6">6. Quelle commande associe le pool au réseau 192.168.20.0/24 ? (5 pts)</label><input id="a6" autocomplete="off" placeholder="Commande network"><div class="feedback" id="f6"></div></div>
+<div class="task"><label for="a7">7. Quelle commande annonce la passerelle 192.168.20.1 aux clients ? (5 pts)</label><input id="a7" autocomplete="off" placeholder="Commande default-router"><div class="feedback" id="f7"></div></div>
+<div class="task"><label for="a8">8. Quelle commande permet de vérifier les baux DHCP attribués ? (5 pts)</label><input id="a8" autocomplete="off" placeholder="Commande show ip dhcp"><div class="feedback" id="f8"></div></div>
+<div class="task"><label for="a9">9. Quelle plage IPv4 indique généralement un échec d'obtention DHCP sur un client ? (5 pts)</label><input id="a9" autocomplete="off" placeholder="Adresse ou plage"><div class="feedback" id="f9"></div></div>
+<div class="task"><label for="a10">10. Après correction, quel test vérifie la connectivité IP entre PC1 et la passerelle ? (5 pts)</label><input id="a10" autocomplete="off" placeholder="Commande de test"><div class="feedback" id="f10"></div></div>
+<div class="actions"><button class="button button-primary" type="submit">Soumettre et calculer ma note</button><button class="button button-secondary" type="reset" id="reset">Recommencer</button></div>
+</form>
+<article class="lab-card hidden" id="result" aria-live="polite"><h2>Résultat du laboratoire</h2><p class="score" id="score"></p><p id="status"></p><p id="next"></p></article>
+<article class="lab-card"><h3>Critères de validation</h3><ul><li>43/50 minimum (86 %) pour valider le laboratoire.</li><li>Une tentative est évaluée sur les dix tâches ; chaque réponse exacte vaut 5 points.</li><li>En cas d'échec, reprends la configuration dans Packet Tracer, corrige les erreurs et recommence.</li><li>Le score est enregistré sur cet appareil. Pour une validation pratique complète, garde le fichier Packet Tracer et les sorties de commandes comme preuves ; cette page ne peut pas inspecter directement ton fichier .pkt.</li></ul><p><a href="ccna-domaine-1-fr.html">Retour au cours du domaine 1</a> · <a href="programme-ccna-v2.html">Programme CCNA</a></p></article>
+</div></section></main><footer class="site-footer"><div class="container footer-content"><strong>Hyacinthe TPH Training</strong></div></footer>
+<script>
+(()=>{const answers=[
+["administratively down","interface administratively down"],
+["no shutdown"],
+["show ip interface brief"],
+["ip dhcp excluded-address 192.168.20.1 192.168.20.20"],
+["ip dhcp pool lan20"],
+["network 192.168.20.0 255.255.255.0"],
+["default-router 192.168.20.1"],
+["show ip dhcp binding"],
+["169.254.0.0/16","169.254"],
+["ping 192.168.20.1","ping 192.168.20.1"]
+];const form=document.querySelector("#lab-form");form.addEventListener("submit",e=>{e.preventDefault();let total=0;answers.forEach((set,i)=>{const value=document.querySelector("#a"+(i+1)).value.trim().toLowerCase().replace(/\s+/g," ");const ok=set.some(a=>value===a);if(ok)total+=5;const f=document.querySelector("#f"+(i+1));f.textContent=ok?"Correct — 5/5 points.":"Incorrect — 0/5. Revois la consigne et vérifie la commande ou le diagnostic dans Packet Tracer.";f.className="feedback "+(ok?"good":"bad")});const passed=total>=43;document.querySelector("#score").textContent=total+"/50";document.querySelector("#status").textContent=passed?"Laboratoire validé. Tu as atteint le seuil pédagogique de 43/50.":"Laboratoire non validé. Il faut au moins 43/50 ; reprends le scénario et retente.";document.querySelector("#next").textContent=passed?"Ton résultat pratique est enregistré sur cet appareil. Conserve ton fichier Packet Tracer comme preuve.":"Ton meilleur prochain pas : refaire la configuration sans recopier les commandes.";document.querySelector("#result").classList.remove("hidden");try{localStorage.setItem("htph-ccna-domain1-lab-score",String(total));localStorage.setItem("htph-ccna-domain1-lab-passed",String(passed))}catch(err){}document.querySelector("#result").scrollIntoView({behavior:"smooth",block:"start"})});form.addEventListener("reset",()=>{setTimeout(()=>{for(let i=1;i<=10;i++){const f=document.querySelector("#f"+i);f.textContent="";f.className="feedback"}document.querySelector("#result").classList.add("hidden")},0)})})();
+</script></body></html>
