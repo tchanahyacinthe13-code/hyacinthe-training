@@ -2,6 +2,7 @@ const { test, expect } = require("@playwright/test");
 
 test("CompTIA A+ module 2 is reachable from the learning page", async ({ page }) => {
   await page.goto("/apprendre.html");
+  await page.getByText("Module 2 · Réseaux et périphériques", { exact: true }).click();
   await page.getByRole("link", { name: /Ouvrir le module 2/ }).click();
   await expect(page).toHaveURL(/comptia-a-plus-module-2\.html$/);
   await expect(page.getByRole("heading", { name: /Réseaux et périphériques/ })).toBeVisible();
