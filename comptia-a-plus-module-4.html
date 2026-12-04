@@ -7,6 +7,47 @@ ping 192.168.1.1
 nslookup example.com
 tracert example.com</pre></article>
 <article class="lesson"><p class="eyebrow">TRAVAUX PRATIQUES</p><h2>Atelier de dépannage simulé</h2><ol><li>Choisis un scénario : PC lent, écran noir, imprimante hors ligne ou Wi-Fi indisponible.</li><li>Écris le symptôme sans proposer immédiatement une pièce à remplacer.</li><li>Liste trois causes possibles et un test sûr pour chacune.</li><li>Choisis l'ordre de tests le moins risqué et justifie-le.</li><li>Rédige une note d'intervention : observations, tests, résultat, action et vérification finale.</li></ol></article>
-<article class="lesson"><p class="eyebrow">ÉVALUATION FORMATIVE</p><h2>Vérifier les acquis</h2><p>Réponds aux questions, puis vérifie ton résultat. Ce quiz est un entraînement pédagogique et non une reproduction de l'examen officiel.</p><form id="quiz"><fieldset class="quiz-question"><legend>1. Quel est le meilleur premier geste avant un test matériel interne ?</legend><label><input type="radio" name="q0" value="0"> Débrancher et appliquer les précautions de sécurité</label><label><input type="radio" name="q0" value="1"> Changer le BIOS au hasard</label><label><input type="radio" name="q0" value="2"> Remplacer immédiatement la carte mère</label></fieldset><fieldset class="quiz-question"><legend>2. Un PC accède à une adresse IP mais pas à un nom de domaine. Quelle piste vérifier ?</legend><label><input type="radio" name="q1" value="0"> La luminosité</label><label><input type="radio" name="q1" value="1"> Le DNS</label><label><input type="radio" name="q1" value="2"> La RAM</label></fieldset><fieldset class="quiz-question"><legend>3. Après une réparation, que faut-il faire ?</legend><label><input type="radio" name="q2" value="0"> Éteindre sans vérifier</label><label><input type="radio" name="q2" value="1"> Effacer les journaux</label><label><input type="radio" name="q2" value="2"> Tester le fonctionnement et documenter</label></fieldset><button class="button button-primary" type="submit">Corriger</button> <button class="button button-secondary" type="reset">Réinitialiser</button><p id="result" class="quiz-result" role="status" aria-live="polite" hidden></p></form></article>
+<article class="lesson" id="evaluation"><p class="eyebrow">ÉVALUATION DE FIN D'ÉTAPE</p><h2>QCM de validation — 20 questions</h2><p>Réponds aux 20 questions. Chaque bonne réponse vaut 1 point. Il faut obtenir au moins <strong>17/20 (85 %)</strong> pour valider cette étape. En dessous de 17/20, révise le cours et recommence.</p><form id="module-quiz"><div id="quiz-questions"></div><button class="button button-primary" type="submit">Corriger mes réponses</button> <button class="button button-secondary" type="reset">Réinitialiser</button><p id="quiz-result" class="quiz-result" role="status" aria-live="polite" hidden></p><p id="next-step" hidden></p></form></article>
 <p><a class="button button-secondary" href="comptia-a-plus-module-3.html">Module précédent</a> <a class="button button-primary" href="comptia-a-plus-programme.html">Programme CompTIA A+</a> <a class="button button-secondary" href="apprendre.html">Espace d'apprentissage</a></p></div></section></main><footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
-<script>const form=document.querySelector('#quiz'),result=document.querySelector('#result'),answers=["0","1","2"];form.addEventListener('submit',e=>{e.preventDefault();let score=0,missing=0;answers.forEach((a,i)=>{const s=form.querySelector('input[name="q'+i+'"]:checked');if(!s)missing++;else if(s.value===a)score++;});result.hidden=false;result.textContent=missing?'Réponds à toutes les questions. Il en reste : '+missing+'.':'Résultat : '+score+'/'+answers.length+' ('+Math.round(score/answers.length*100)+' %). '+(score/answers.length>=.8?'Bon travail : seuil pédagogique atteint.':'Reprends les leçons et recommence.');});form.addEventListener('reset',()=>{result.hidden=true;result.textContent='';});</script><script src="app.js" defer></script></body></html>
+<script>
+(()=> {
+const questions=[["Quel est le meilleur premier geste avant un test matériel interne ?","Éteindre, débrancher et appliquer les précautions de sécurité","Changer le BIOS au hasard","Remplacer la carte mère"],["Un PC atteint une IP mais pas un nom de domaine. Quelle piste vérifier ?","DNS","Luminosité","RAM"],["Après une réparation, que faut-il faire ?","Tester le fonctionnement et documenter","Effacer les journaux","Éteindre sans vérifier"],["Quel symptôme évoque une panne d’alimentation ?","Aucun signe de mise sous tension","Échec de résolution DNS uniquement","Mauvais mot de passe Wi-Fi"],["Que faire si une imprimante affiche un bourrage papier ?","Suivre la procédure du fabricant et retirer le papier sans forcer","Tirer violemment sur les rouleaux","Réinstaller Windows immédiatement"],["Quel outil aide à diagnostiquer la mémoire Windows ?","Diagnostic de mémoire Windows","Gestionnaire DNS","Netstat"],["Que peut indiquer un disque qui disparaît de façon intermittente ?","Connexion ou disque défaillant","Un SSID incorrect","Une cartouche vide"],["Quelle est une cause possible d’un écran sans image ?","Câble, entrée écran ou GPU","Une résolution DNS lente","Une file d’attente d’impression"],["Que signifie un bip ou code LED au démarrage ?","Un indice de diagnostic matériel selon le fabricant","Une preuve que Windows est infecté","Un problème de licence Office obligatoirement"],["Quel est le premier principe de dépannage ?","Identifier le problème avant de modifier","Remplacer plusieurs pièces à la fois","Ignorer les symptômes"],["Pourquoi tester une seule hypothèse à la fois ?","Pour isoler la cause et évaluer l’effet du changement","Pour accélérer la saisie","Pour éviter toute documentation"],["Quel contrôle aide face à une surchauffe ?","Vérifier ventilation, poussière et refroidissement","Changer le DNS","Désactiver le clavier"],["Quel est un signe courant d’une batterie mobile usée ?","Autonomie nettement réduite","Adresse MAC plus longue","Résolution d’écran modifiée"],["Que faire avant d’ouvrir un bloc d’alimentation ?","Ne pas l’ouvrir ; le remplacer ou le faire traiter par un technicien qualifié","Le démonter pour mesurer les condensateurs","Le nettoyer sous tension"],["Quelle commande Windows vérifie le système de fichiers ?","chkdsk","ipconfig","nslookup"],["Quel outil Windows permet d’examiner les événements système ?","Observateur d’événements","Paint","Calculatrice"],["Quel test est pertinent après remplacement d’une RAM ?","Vérifier le POST et tester la stabilité mémoire","Changer le SSID","Vider la file DNS"],["Quel geste est adapté face à un câble réseau endommagé ?","Le remplacer par un câble conforme","Le réparer avec du ruban et le laisser en service","Augmenter la luminosité"],["Pourquoi documenter une intervention ?","Assurer traçabilité et suivi","Masquer les erreurs","Éviter la vérification"],["Quand faut-il escalader un incident ?","Quand il dépasse ses autorisations ou compétences","Dès qu’un voyant s’allume","Jamais"]];
+const form=document.querySelector('#module-quiz');
+const host=document.querySelector('#quiz-questions');
+const result=document.querySelector('#quiz-result');
+const next=document.querySelector('#next-step');
+const moduleNumber=4;
+const nextHref=moduleNumber<6?'comptia-a-plus-module-'+(moduleNumber+1)+'.html':'comptia-a-plus-programme.html';
+const nextLabel=moduleNumber<6?'Passer au module suivant':'Retourner au programme CompTIA A+';
+questions.forEach((q,i)=>{
+ const field=document.createElement('fieldset');field.className='quiz-question';
+ const legend=document.createElement('legend');legend.textContent=(i+1)+'. '+q[0];field.appendChild(legend);
+ const options=[q[1],q[2],q[3]];
+ const correct=q[1];
+ const rotate=i%3;const shuffled=options.slice(rotate).concat(options.slice(0,rotate));
+ shuffled.forEach((option,j)=>{
+  const label=document.createElement('label');const input=document.createElement('input');
+  input.type='radio';input.name='q'+i;input.value=option;
+  label.appendChild(input);label.appendChild(document.createTextNode(' '+option));field.appendChild(label);
+ });
+ field.dataset.correct=correct;host.appendChild(field);
+});
+form.addEventListener('submit',event=>{
+ event.preventDefault();let score=0,missing=0;
+ [...host.querySelectorAll('fieldset')].forEach((field,i)=>{
+  const chosen=field.querySelector('input:checked');
+  if(!chosen)missing++;else if(chosen.value===questions[i][1])score++;
+ });
+ result.hidden=false;next.hidden=true;
+ if(missing){result.textContent='Évaluation incomplète : réponds aux 20 questions. Questions sans réponse : '+missing+'.';return;}
+ const passed=score>=17;
+ result.textContent='Résultat : '+score+'/20 ('+Math.round(score/20*100)+' %). '+(passed?'Étape validée ! Tu as atteint le seuil de 17/20.':'Étape non validée. Il faut au moins 17/20. Reprends les leçons et retente le QCM.');
+ if(passed){
+  try{localStorage.setItem('a-plus-module-'+moduleNumber+'-passed','true');localStorage.setItem('a-plus-module-'+moduleNumber+'-score',String(score));}catch(e){}
+  next.hidden=false;const link=document.createElement('a');link.className='button button-primary';link.href=nextHref;link.textContent=nextLabel;next.appendChild(link);
+ }
+});
+form.addEventListener('reset',()=>{result.hidden=true;result.textContent='';next.hidden=true;next.textContent='';});
+})();
+</script>
+<script src="app.js" defer></script></body></html>
