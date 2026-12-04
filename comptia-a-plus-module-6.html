@@ -10,6 +10,47 @@ Vérifications autorisées :
 Actions réalisées :
 Résultat et validation :
 Escalade / suivi :</pre></article>
-<article class="lesson"><p class="eyebrow">ÉVALUATION FORMATIVE</p><h2>Vérifier les acquis</h2><p>Réponds aux questions, puis vérifie ton résultat. Ce quiz est un entraînement pédagogique et non une reproduction de l'examen officiel.</p><form id="quiz"><fieldset class="quiz-question"><legend>1. Quel contrôle réduit le risque lié à un mot de passe volé ?</legend><label><input type="radio" name="q0" value="0"> MFA</label><label><input type="radio" name="q0" value="1"> Désactiver les sauvegardes</label><label><input type="radio" name="q0" value="2"> Partager le compte administrateur</label></fieldset><fieldset class="quiz-question"><legend>2. Que faut-il faire avant un changement important en production ?</legend><label><input type="radio" name="q1" value="0"> Agir immédiatement sans prévenir</label><label><input type="radio" name="q1" value="1"> Obtenir l'approbation et prévoir un retour arrière</label><label><input type="radio" name="q1" value="2"> Supprimer les journaux</label></fieldset><fieldset class="quiz-question"><legend>3. Comment vérifier la fiabilité d'une sauvegarde ?</legend><label><input type="radio" name="q2" value="0"> Regarder uniquement sa taille</label><label><input type="radio" name="q2" value="1"> Supposer qu'elle fonctionne</label><label><input type="radio" name="q2" value="2"> Effectuer un test de restauration</label></fieldset><button class="button button-primary" type="submit">Corriger</button> <button class="button button-secondary" type="reset">Réinitialiser</button><p id="result" class="quiz-result" role="status" aria-live="polite" hidden></p></form></article>
+<article class="lesson" id="evaluation"><p class="eyebrow">ÉVALUATION DE FIN D'ÉTAPE</p><h2>QCM de validation — 20 questions</h2><p>Réponds aux 20 questions. Chaque bonne réponse vaut 1 point. Il faut obtenir au moins <strong>17/20 (85 %)</strong> pour valider cette étape. En dessous de 17/20, révise le cours et recommence.</p><form id="module-quiz"><div id="quiz-questions"></div><button class="button button-primary" type="submit">Corriger mes réponses</button> <button class="button button-secondary" type="reset">Réinitialiser</button><p id="quiz-result" class="quiz-result" role="status" aria-live="polite" hidden></p><p id="next-step" hidden></p></form></article>
 <p><a class="button button-secondary" href="comptia-a-plus-module-5.html">Module précédent</a> <a class="button button-primary" href="comptia-a-plus-programme.html">Programme CompTIA A+</a> <a class="button button-secondary" href="apprendre.html">Espace d'apprentissage</a></p></div></section></main><footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
-<script>const form=document.querySelector('#quiz'),result=document.querySelector('#result'),answers=["0","1","2"];form.addEventListener('submit',e=>{e.preventDefault();let score=0,missing=0;answers.forEach((a,i)=>{const s=form.querySelector('input[name="q'+i+'"]:checked');if(!s)missing++;else if(s.value===a)score++;});result.hidden=false;result.textContent=missing?'Réponds à toutes les questions. Il en reste : '+missing+'.':'Résultat : '+score+'/'+answers.length+' ('+Math.round(score/answers.length*100)+' %). '+(score/answers.length>=.8?'Bon travail : seuil pédagogique atteint.':'Reprends les leçons et recommence.');});form.addEventListener('reset',()=>{result.hidden=true;result.textContent='';});</script><script src="app.js" defer></script></body></html>
+<script>
+(()=> {
+const questions=[["Quel contrôle réduit le risque lié à un mot de passe volé ?","MFA","Désactiver les sauvegardes","Partager le compte administrateur"],["Que faire avant un changement important en production ?","Obtenir l’approbation et prévoir un retour arrière","Agir sans prévenir","Supprimer les journaux"],["Comment vérifier la fiabilité d’une sauvegarde ?","Effectuer un test de restauration","Regarder uniquement sa taille","Supposer qu’elle fonctionne"],["Quel principe limite les droits d’un utilisateur ?","Moindre privilège","Partage universel","Désactivation des comptes"],["Quel est un signe possible d’hameçonnage ?","Message urgent demandant des identifiants via un lien suspect","Mise à jour attendue depuis l’outil officiel","Ticket interne vérifié"],["Quel est le rôle d’un antivirus/EDR ?","Détecter et aider à traiter les menaces sur les terminaux","Attribuer les adresses IP","Refroidir le processeur"],["Pourquoi chiffrer un ordinateur portable ?","Protéger les données en cas de perte ou de vol","Augmenter le débit Wi-Fi","Remplacer les mots de passe"],["Quel est le but d’une politique de verrouillage d’écran ?","Empêcher l’accès opportuniste à une session laissée ouverte","Accélérer le démarrage","Augmenter la capacité disque"],["Que doit contenir un ticket de support utile ?","Symptôme, impact, actions, résultats et suivi","Uniquement le prénom du technicien","Les mots de passe en clair"],["Que faire si un utilisateur communique son mot de passe par erreur ?","Suivre la procédure de sécurité et le faire changer immédiatement","Le conserver dans le ticket","Le partager à l’équipe"],["Quel est un exemple de donnée sensible ?","Données personnelles ou identifiants","Nom public d’un fabricant","Numéro de modèle publié"],["Quel principe protège contre la perte de données ?","Sauvegardes régulières et tests de restauration","Une seule copie sur le même disque","Désactiver les mises à jour"],["Pourquoi tenir un inventaire des actifs ?","Suivre les équipements, leur propriétaire et leur cycle de vie","Éviter les mises à jour","Remplacer les tickets"],["Que faire d’un support USB inconnu trouvé sur site ?","Ne pas le brancher et le remettre selon la procédure","Le tester sur le PC de production","Copier tous ses fichiers"],["Quel est le bon comportement face à une demande dépassant ses droits ?","Refuser l’action non autorisée et escalader","Contourner les contrôles","Emprunter le compte d’un collègue"],["Quel est l’objectif d’une procédure de changement ?","Réduire les risques et assurer la traçabilité","Éviter de tester","Supprimer les sauvegardes"],["Que signifie sécurité physique ?","Protéger les locaux et équipements contre l’accès ou les dommages","Configurer uniquement le DNS","Mettre à jour les applications"],["Pourquoi détruire correctement les supports de stockage en fin de vie ?","Éviter la récupération non autorisée des données","Améliorer leur vitesse","Réduire la consommation Wi-Fi"],["Quel est le rôle d’une charte d’utilisation informatique ?","Définir les règles d’usage des ressources","Remplacer le pare-feu","Attribuer des adresses MAC"],["Quel élément faut-il éviter dans un compte rendu de support ?","Un mot de passe en clair","Les étapes de diagnostic","Le résultat du test"]];
+const form=document.querySelector('#module-quiz');
+const host=document.querySelector('#quiz-questions');
+const result=document.querySelector('#quiz-result');
+const next=document.querySelector('#next-step');
+const moduleNumber=6;
+const nextHref=moduleNumber<6?'comptia-a-plus-module-'+(moduleNumber+1)+'.html':'comptia-a-plus-programme.html';
+const nextLabel=moduleNumber<6?'Passer au module suivant':'Retourner au programme CompTIA A+';
+questions.forEach((q,i)=>{
+ const field=document.createElement('fieldset');field.className='quiz-question';
+ const legend=document.createElement('legend');legend.textContent=(i+1)+'. '+q[0];field.appendChild(legend);
+ const options=[q[1],q[2],q[3]];
+ const correct=q[1];
+ const rotate=i%3;const shuffled=options.slice(rotate).concat(options.slice(0,rotate));
+ shuffled.forEach((option,j)=>{
+  const label=document.createElement('label');const input=document.createElement('input');
+  input.type='radio';input.name='q'+i;input.value=option;
+  label.appendChild(input);label.appendChild(document.createTextNode(' '+option));field.appendChild(label);
+ });
+ field.dataset.correct=correct;host.appendChild(field);
+});
+form.addEventListener('submit',event=>{
+ event.preventDefault();let score=0,missing=0;
+ [...host.querySelectorAll('fieldset')].forEach((field,i)=>{
+  const chosen=field.querySelector('input:checked');
+  if(!chosen)missing++;else if(chosen.value===questions[i][1])score++;
+ });
+ result.hidden=false;next.hidden=true;
+ if(missing){result.textContent='Évaluation incomplète : réponds aux 20 questions. Questions sans réponse : '+missing+'.';return;}
+ const passed=score>=17;
+ result.textContent='Résultat : '+score+'/20 ('+Math.round(score/20*100)+' %). '+(passed?'Étape validée ! Tu as atteint le seuil de 17/20.':'Étape non validée. Il faut au moins 17/20. Reprends les leçons et retente le QCM.');
+ if(passed){
+  try{localStorage.setItem('a-plus-module-'+moduleNumber+'-passed','true');localStorage.setItem('a-plus-module-'+moduleNumber+'-score',String(score));}catch(e){}
+  next.hidden=false;const link=document.createElement('a');link.className='button button-primary';link.href=nextHref;link.textContent=nextLabel;next.appendChild(link);
+ }
+});
+form.addEventListener('reset',()=>{result.hidden=true;result.textContent='';next.hidden=true;next.textContent='';});
+})();
+</script>
+<script src="app.js" defer></script></body></html>
