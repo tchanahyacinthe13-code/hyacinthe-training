@@ -39,3 +39,22 @@ test("CompTIA A+ program links module 1 and module 2 courses", async ({ page }) 
   await expect(page.getByRole("link", { name: "Ouvrir le cours du module 1" })).toHaveAttribute("href", "comptia-a-plus-module-1.html");
   await expect(page.getByRole("link", { name: "Ouvrir le cours du module 2" })).toHaveAttribute("href", "comptia-a-plus-module-2.html");
 });
+
+
+for (const moduleNumber of [3, 4, 5, 6]) {
+  test(`CompTIA A+ module ${moduleNumber} loads its lesson and formative quiz`, async ({ page }) => {
+    await page.goto(`/comptia-a-plus-module-${moduleNumber}.html`);
+    await expect(page.getByRole("heading", { name: /Vérifier les acquis/ })).toBeVisible();
+    await expect(page.locator("#quiz fieldset")).toHaveCount(3);
+    await expect(page.getByRole("button", { name: "Corriger" })).toBeVisible();
+  });
+}
+
+test("CompTIA A+ programme lists all six modules and both current exam codes", async ({ page }) => {
+  await page.goto("/comptia-a-plus-programme.html");
+  await expect(page.getByText(/220-1201/)).toBeVisible();
+  await expect(page.getByText(/220-1202/)).toBeVisible();
+  for (const moduleNumber of [1, 2, 3, 4, 5, 6]) {
+    await expect(page.getByRole("link", { name: `Ouvrir le module ${moduleNumber}` })).toHaveAttribute("href", `comptia-a-plus-module-${moduleNumber}.html`);
+  }
+});
