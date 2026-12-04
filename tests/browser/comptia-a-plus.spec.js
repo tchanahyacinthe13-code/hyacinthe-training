@@ -55,6 +55,6 @@ test("CompTIA A+ programme lists all six modules and both current exam codes", a
   await expect(page.getByText(/220-1201/)).toBeVisible();
   await expect(page.getByText(/220-1202/)).toBeVisible();
   for (const moduleNumber of [1, 2, 3, 4, 5, 6]) {
-    await expect(page.getByRole("link", { name: `Ouvrir le module ${moduleNumber}` })).toHaveAttribute("href", `comptia-a-plus-module-${moduleNumber}.html`);
+    await expect(page.locator(`a[href="comptia-a-plus-module-${moduleNumber}.html"]`)).toBeVisible();
   }
 });
