@@ -1,4 +1,4 @@
-name: IA A+ module browser tests
+name: CompTIA A+ module browser tests
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  ia-a-plus-tests:
+  comptia-a-plus-tests:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -21,5 +21,5 @@ jobs:
         run: npm install --no-save @playwright/test http-server
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Run IA A+ browser tests
+      - name: Run CompTIA A+ browser tests
         run: npx playwright test tests/browser/ia-a-plus.spec.js
