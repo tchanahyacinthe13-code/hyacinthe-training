@@ -51,15 +51,50 @@ Conclusion :</pre><p>Si tu ne disposes pas d'un poste sur lequel faire le test, 
 <fieldset class="quiz-question"><legend>6. Quel est le meilleur premier réflexe face à une panne réseau ?</legend><label><input type="radio" name="q6" value="a"> Réinitialiser immédiatement le routeur</label><label><input type="radio" name="q6" value="b"> Définir précisément le symptôme et vérifier les éléments simples</label><label><input type="radio" name="q6" value="c"> Remplacer la carte mère</label></fieldset>
 <div class="quiz-actions"><button class="button button-primary" type="submit">Corriger mes réponses</button><button class="button button-secondary" type="reset" id="reset-quiz">Réinitialiser</button></div><div id="quiz-result" class="quiz-result" role="status" aria-live="polite" hidden></div>
 </form></article>
+<article class="lesson" id="evaluation"><p class="eyebrow">ÉVALUATION DE FIN D'ÉTAPE</p><h2>QCM de validation — 20 questions</h2><p>Réponds aux 20 questions. Chaque bonne réponse vaut 1 point. Il faut obtenir au moins <strong>17/20 (85 %)</strong> pour valider cette étape. En dessous de 17/20, révise le cours et recommence.</p><form id="module-quiz"><div id="quiz-questions"></div><button class="button button-primary" type="submit">Corriger mes réponses</button> <button class="button button-secondary" type="reset">Réinitialiser</button><p id="quiz-result" class="quiz-result" role="status" aria-live="polite" hidden></p><p id="next-step" hidden></p></form></article>
 <p><a class="button button-secondary" href="comptia-a-plus-module-1.html">Module précédent : Matériel PC</a> <a class="button button-primary" href="comptia-a-plus-module-3.html">Module suivant : Appareils mobiles et cloud</a> <a class="button button-secondary" href="comptia-a-plus-programme.html">Programme CompTIA A+</a></p>
 </div></section></main>
 <footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
 <script>
-const quiz=document.querySelector('#module-quiz');
+(()=> {
+const questions=[["Quel équipement relie plusieurs appareils Ethernet dans un LAN ?","Un switch","Un modem analogique","Un écran"],["Que désigne le SSID ?","Le nom du réseau Wi-Fi","L’adresse IP du client","Le mot de passe du compte Windows"],["Quelle commande Windows affiche la configuration IP détaillée ?","ipconfig /all","dir /all","net user"],["À quoi sert nslookup ?","À interroger le DNS","À tester la RAM","À formater un disque"],["Que signifie une adresse IPv4 169.254.x.x sur un poste ?","Une adresse APIPA, souvent liée à l’échec DHCP","Une adresse loopback","Une adresse publique attribuée par DNS"],["Quel service attribue automatiquement les paramètres IP ?","DHCP","DNS","FTP"],["Quel service traduit les noms de domaine en adresses IP ?","DNS","DHCP","NTP"],["Quel protocole sécurise la navigation web ?","HTTPS","Telnet","TFTP"],["Quelle est la fonction d’un routeur ?","Acheminer les paquets entre réseaux","Relier uniquement des périphériques USB","Fournir de la mémoire vive"],["Quelle adresse identifie une interface réseau au niveau liaison ?","Adresse MAC","Nom DNS","Masque de sous-réseau"],["Quel outil Windows teste la connectivité IP vers une destination ?","ping","format","sfc"],["Quel port est associé à HTTPS ?","TCP 443","TCP 25","UDP 67"],["Quel port est associé à DNS dans le cas courant ?","53","110","3389"],["Quelle bande Wi-Fi offre généralement une meilleure portée à débit comparable ?","2,4 GHz","6 GHz","60 GHz"],["Quel équipement fournit généralement l’accès Wi-Fi aux clients ?","Point d’accès sans fil","Switch non administrable seul","Onduleur"],["Quel protocole permet une administration distante chiffrée ?","SSH","Telnet","HTTP"],["Que permet un VPN ?","Un tunnel réseau sécurisé à travers un réseau non fiable","Une augmentation automatique de la RAM","La réparation physique d’un câble"],["Quelle commande affiche le chemin réseau vers une destination sous Windows ?","tracert","tasklist","chkdsk"],["Quel est le rôle d’un pare-feu ?","Filtrer le trafic selon des règles","Attribuer des noms de domaine publics","Convertir un signal optique en cuivre"],["Que vérifier en premier si un poste ne rejoint pas le Wi-Fi ?","L’état du Wi-Fi, le SSID et les identifiants","La pâte thermique du CPU","Le niveau d’encre de l’imprimante"]];
+const form=document.querySelector('#module-quiz');
+const host=document.querySelector('#quiz-questions');
 const result=document.querySelector('#quiz-result');
-const answers={q1:'a',q2:'a',q3:'b',q4:'c',q5:'a',q6:'b'};
-quiz.addEventListener('submit',event=>{event.preventDefault();let score=0;const missing=[];for(const [name,correct] of Object.entries(answers)){const selected=quiz.querySelector('input[name="'+name+'"]:checked');if(!selected){missing.push(name);continue;}if(selected.value===correct)score++;}if(missing.length){result.hidden=false;result.textContent='Réponds aux 6 questions avant de corriger. Questions restantes : '+missing.length+'.';return;}const percent=Math.round(score/6*100);result.hidden=false;result.textContent='Résultat : '+score+'/6 ('+percent+' %). '+(percent>=80?'Seuil pédagogique atteint. Relis les explications et conserve tes notes de laboratoire.':'Seuil non atteint. Reprends les leçons puis recommence le quiz.');});
-quiz.addEventListener('reset',()=>{result.hidden=true;result.textContent='';});
+const next=document.querySelector('#next-step');
+const moduleNumber=2;
+const nextHref=moduleNumber<6?'comptia-a-plus-module-'+(moduleNumber+1)+'.html':'comptia-a-plus-programme.html';
+const nextLabel=moduleNumber<6?'Passer au module suivant':'Retourner au programme CompTIA A+';
+questions.forEach((q,i)=>{
+ const field=document.createElement('fieldset');field.className='quiz-question';
+ const legend=document.createElement('legend');legend.textContent=(i+1)+'. '+q[0];field.appendChild(legend);
+ const options=[q[1],q[2],q[3]];
+ const correct=q[1];
+ const rotate=i%3;const shuffled=options.slice(rotate).concat(options.slice(0,rotate));
+ shuffled.forEach((option,j)=>{
+  const label=document.createElement('label');const input=document.createElement('input');
+  input.type='radio';input.name='q'+i;input.value=option;
+  label.appendChild(input);label.appendChild(document.createTextNode(' '+option));field.appendChild(label);
+ });
+ field.dataset.correct=correct;host.appendChild(field);
+});
+form.addEventListener('submit',event=>{
+ event.preventDefault();let score=0,missing=0;
+ [...host.querySelectorAll('fieldset')].forEach((field,i)=>{
+  const chosen=field.querySelector('input:checked');
+  if(!chosen)missing++;else if(chosen.value===questions[i][1])score++;
+ });
+ result.hidden=false;next.hidden=true;
+ if(missing){result.textContent='Évaluation incomplète : réponds aux 20 questions. Questions sans réponse : '+missing+'.';return;}
+ const passed=score>=17;
+ result.textContent='Résultat : '+score+'/20 ('+Math.round(score/20*100)+' %). '+(passed?'Étape validée ! Tu as atteint le seuil de 17/20.':'Étape non validée. Il faut au moins 17/20. Reprends les leçons et retente le QCM.');
+ if(passed){
+  try{localStorage.setItem('a-plus-module-'+moduleNumber+'-passed','true');localStorage.setItem('a-plus-module-'+moduleNumber+'-score',String(score));}catch(e){}
+  next.hidden=false;const link=document.createElement('a');link.className='button button-primary';link.href=nextHref;link.textContent=nextLabel;next.appendChild(link);
+ }
+});
+form.addEventListener('reset',()=>{result.hidden=true;result.textContent='';next.hidden=true;next.textContent='';});
+})();
 </script>
 <script src="app.js" defer></script>
 </body></html>
