@@ -63,6 +63,7 @@ Les deux examens sont requis pour obtenir la certification. Les cours de la plat
 Pages :
 - `comptia-a-plus-programme.html` : référentiel et programme ;
 - `comptia-a-plus-module-1.html` à `comptia-a-plus-module-6.html` : cours, travaux pratiques et quiz formatifs.
+- Chaque module CompTIA A+ comprend un QCM de 20 questions ; la validation exige 17/20 (85 %). Le résultat actuel est enregistré dans le navigateur ; un contrôle d'accès sécurisé côté serveur reste à développer.
 
 ## Structure du dépôt
 
