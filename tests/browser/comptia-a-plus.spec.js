@@ -52,8 +52,8 @@ for (const moduleNumber of [3, 4, 5, 6]) {
 
 test("CompTIA A+ programme lists all six modules and both current exam codes", async ({ page }) => {
   await page.goto("/comptia-a-plus-programme.html");
-  await expect(page.getByText(/220-1201/)).toBeVisible();
-  await expect(page.getByText(/220-1202/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Core 1.*220-1201/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Core 2.*220-1202/ })).toBeVisible();
   for (const moduleNumber of [1, 2, 3, 4, 5, 6]) {
     await expect(page.locator(`a[href="comptia-a-plus-module-${moduleNumber}.html"]`)).toBeVisible();
   }
