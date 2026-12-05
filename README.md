@@ -65,6 +65,10 @@ Pages :
 - `comptia-a-plus-module-1.html` à `comptia-a-plus-module-6.html` : cours, travaux pratiques et quiz formatifs.
 - Chaque module CompTIA A+ comprend un QCM de 20 questions ; la validation exige 17/20 (85 %). Le résultat actuel est enregistré dans le navigateur ; un contrôle d'accès sécurisé côté serveur reste à développer.
 
+## Parcours CompTIA Security+ — Cybersécurité
+
+Le parcours débute au niveau débutant et suit le référentiel CompTIA Security+ **SY0-801 (V8)**. Le premier cours est disponible dans `cybersecurity-security-plus.html` : introduction à la cybersécurité, triade CIA, menace, vulnérabilité et risque, avec un quiz formatif interactif de cinq questions. Il s'agit de contenu pédagogique original, non officiel ; il ne reproduit pas de questions d'examen CompTIA. Les leçons suivantes seront ajoutées progressivement en couvrant les cinq domaines officiels.
+
 ## Structure du dépôt
 
 - `index.html` : accueil ;
