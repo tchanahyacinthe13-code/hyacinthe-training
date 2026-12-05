@@ -67,7 +67,7 @@ Pages :
 
 ## Parcours CompTIA Security+ — Cybersécurité
 
-Le parcours débute au niveau débutant et suit le référentiel CompTIA Security+ **SY0-801 (V8)**. Le premier cours est disponible dans `cybersecurity-module-1.html` : introduction à la cybersécurité, triade CIA, menace, vulnérabilité et risque, avec un quiz formatif interactif de cinq questions. Il s'agit de contenu pédagogique original, non officiel ; il ne reproduit pas de questions d'examen CompTIA. Les leçons suivantes seront ajoutées progressivement en couvrant les cinq domaines officiels.
+Le parcours débute au niveau débutant et suit le référentiel CompTIA Security+ **SY0-801 (V8)**. Le premier cours est disponible dans `cybersecurity-security-plus.html` : introduction à la cybersécurité, triade CIA, menace, vulnérabilité et risque, avec un quiz formatif interactif de cinq questions. Il s'agit de contenu pédagogique original, non officiel ; il ne reproduit pas de questions d'examen CompTIA. Les leçons suivantes seront ajoutées progressivement en couvrant les cinq domaines officiels.
 
 ## Structure du dépôt
 
