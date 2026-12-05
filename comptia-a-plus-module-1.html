@@ -1,9 +1,50 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071a3a"><meta name="description" content="Cours IA A+ : matériel informatique et composants PC."><title>IA A+ — Module 1 : Matériel et composants PC | Hyacinthe TPH Training</title><link rel="stylesheet" href="styles.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><script src="app.js" defer></script>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071a3a"><meta name="description" content="Cours CompTIA A+ : matériel informatique et composants PC."><title>CompTIA A+ — Module 1 : Matériel et composants PC | Hyacinthe TPH Training</title><link rel="stylesheet" href="styles.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><script>
+(()=> {
+const questions=[["Quel composant exécute les instructions ?","Le processeur (CPU)","Le SSD","Le bloc d’alimentation"],["Quel composant conserve les données sans alimentation ?","Le SSD ou le HDD","La RAM","Le cache CPU"],["À quoi sert principalement la RAM ?","À stocker temporairement les données utilisées","À alimenter le PC","À afficher les images"],["Quel format est un format courant de carte mère ?","ATX","RJ45","NVMe"],["Quel composant distribue l’énergie électrique ?","Le bloc d’alimentation","Le dissipateur thermique","La carte son"],["Quel connecteur transporte un signal vidéo numérique ?","HDMI","SATA","RJ11"],["Quelle interface est utilisée par un SSD moderne très rapide ?","NVMe sur PCIe","VGA","PS/2"],["Quel est le rôle du dissipateur thermique ?","Évacuer la chaleur","Stocker les fichiers","Convertir le courant secteur"],["Que signifie POST ?","Power-On Self-Test","Primary Operating System Transfer","Power Output System Test"],["Quel firmware initialise le matériel au démarrage ?","BIOS/UEFI","DNS","DHCP"],["À quoi sert Secure Boot ?","À vérifier les composants logiciels de démarrage autorisés","À chiffrer tous les fichiers personnels","À accélérer le ventilateur"],["Quel composant traite les calculs graphiques ?","GPU","NIC","PSU"],["Quelle précaution réduit les risques de décharge électrostatique ?","Utiliser une protection ESD adaptée","Travailler sur une moquette","Toucher les contacts dorés"],["Quel connecteur relie souvent un PC à un réseau filaire ?","RJ45 Ethernet","HDMI","DisplayPort"],["Quel outil Windows affiche les caractéristiques détaillées du PC ?","msinfo32","notepad","cleanmgr"],["Quel composant accueille le CPU, la RAM et les cartes d’extension ?","La carte mère","Le boîtier","Le moniteur"],["Quel type de mémoire perd son contenu sans alimentation ?","RAM","SSD","ROM/flash"],["Quel symptôme peut indiquer une surchauffe ?","Arrêts ou ralentissements thermiques","Une résolution DNS incorrecte","Un SSID masqué"],["Quel élément stocke le système d’exploitation de façon permanente ?","Le SSD/HDD","La RAM","Le registre CPU"],["Que faire avant d’ouvrir un ordinateur de bureau ?","L’éteindre, le débrancher et appliquer les précautions de sécurité","Retirer la RAM sous tension","Ouvrir le bloc d’alimentation"]];
+const form=document.querySelector('#module-quiz');
+const host=document.querySelector('#quiz-questions');
+const result=document.querySelector('#quiz-result');
+const next=document.querySelector('#next-step');
+const moduleNumber=1;
+const nextHref=moduleNumber<6?'comptia-a-plus-module-'+(moduleNumber+1)+'.html':'comptia-a-plus-programme.html';
+const nextLabel=moduleNumber<6?'Passer au module suivant':'Retourner au programme CompTIA A+';
+questions.forEach((q,i)=>{
+ const field=document.createElement('fieldset');field.className='quiz-question';
+ const legend=document.createElement('legend');legend.textContent=(i+1)+'. '+q[0];field.appendChild(legend);
+ const options=[q[1],q[2],q[3]];
+ const correct=q[1];
+ const rotate=i%3;const shuffled=options.slice(rotate).concat(options.slice(0,rotate));
+ shuffled.forEach((option,j)=>{
+  const label=document.createElement('label');const input=document.createElement('input');
+  input.type='radio';input.name='q'+i;input.value=option;
+  label.appendChild(input);label.appendChild(document.createTextNode(' '+option));field.appendChild(label);
+ });
+ field.dataset.correct=correct;host.appendChild(field);
+});
+form.addEventListener('submit',event=>{
+ event.preventDefault();let score=0,missing=0;
+ [...host.querySelectorAll('fieldset')].forEach((field,i)=>{
+  const chosen=field.querySelector('input:checked');
+  if(!chosen)missing++;else if(chosen.value===questions[i][1])score++;
+ });
+ result.hidden=false;next.hidden=true;
+ if(missing){result.textContent='Évaluation incomplète : réponds aux 20 questions. Questions sans réponse : '+missing+'.';return;}
+ const passed=score>=17;
+ result.textContent='Résultat : '+score+'/20 ('+Math.round(score/20*100)+' %). '+(passed?'Étape validée ! Tu as atteint le seuil de 17/20.':'Étape non validée. Il faut au moins 17/20. Reprends les leçons et retente le QCM.');
+ if(passed){
+  try{localStorage.setItem('a-plus-module-'+moduleNumber+'-passed','true');localStorage.setItem('a-plus-module-'+moduleNumber+'-score',String(score));}catch(e){}
+  next.hidden=false;const link=document.createElement('a');link.className='button button-primary';link.href=nextHref;link.textContent=nextLabel;next.appendChild(link);
+ }
+});
+form.addEventListener('reset',()=>{result.hidden=true;result.textContent='';next.hidden=true;next.textContent='';});
+})();
+</script>
+<script src="app.js" defer></script>
 <style>.course{max-width:980px;margin:auto}.lesson{padding:22px;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#112b4d,#0d203d)}.lesson h2{margin:6px 0 14px}.lesson h3{margin:18px 0 8px}.lesson p,.lesson li{color:var(--muted);line-height:1.7}.lesson li{margin:7px 0}.command{padding:14px;border-radius:9px;background:#061326;color:#d7e9ff;overflow-x:auto;font:.9rem/1.6 ui-monospace,monospace;white-space:pre}.practice{border-left:3px solid var(--accent);padding:12px 16px;margin:16px 0;background:rgba(255,255,255,.035)}.lesson-nav{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.lesson-nav a{padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}@media(max-width:650px){.lesson{padding:16px}.command{font-size:.78rem}}</style></head>
-<body><header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button><nav class="main-nav" id="main-nav"><a href="index.html">Accueil</a><a href="apprendre.html">Apprentissage</a><a href="comptia-a-plus-programme.html">Programme IA A+</a></nav></div></header>
-<main><section class="learning-hero"><div class="container course"><p class="eyebrow">IA A+ · MODULE 1</p><h1>Matériel et <span>composants PC</span></h1><p class="hero-copy">Apprendre à identifier les composants d'un ordinateur, comprendre leur rôle et établir un diagnostic matériel méthodique.</p><div class="learning-pills"><span>8 leçons</span><span>Fondamentaux matériels</span><span>Pratique sur PC</span></div></div></section>
+<body><header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button><nav class="main-nav" id="main-nav"><a href="index.html">Accueil</a><a href="apprendre.html">Apprentissage</a><a href="comptia-a-plus-programme.html">Programme CompTIA A+</a></nav></div></header>
+<main><section class="learning-hero"><div class="container course"><p class="eyebrow">CompTIA A+ · MODULE 1</p><h1>Matériel et <span>composants PC</span></h1><p class="hero-copy">Apprendre à identifier les composants d'un ordinateur, comprendre leur rôle et établir un diagnostic matériel méthodique.</p><div class="learning-pills"><span>8 leçons</span><span>Fondamentaux matériels</span><span>Pratique sur PC</span></div></div></section>
 <section class="section"><div class="container course">
 <article class="lesson"><p class="eyebrow">OBJECTIFS DU MODULE</p><h2>À la fin, tu dois pouvoir :</h2><ol><li>Identifier les composants internes et externes d'un PC.</li><li>Expliquer le rôle du CPU, de la RAM, du stockage et de la carte mère.</li><li>Comprendre les connecteurs et la compatibilité de base.</li><li>Décrire le démarrage, le POST et le rôle du BIOS/UEFI.</li><li>Appliquer les précautions de sécurité avant une intervention.</li><li>Établir une première démarche de diagnostic matériel.</li></ol></article>
 <nav class="lesson-nav"><a href="#s1">Carte mère</a><a href="#s2">CPU</a><a href="#s3">RAM</a><a href="#s4">Stockage</a><a href="#s5">Alimentation</a><a href="#s6">GPU et ports</a><a href="#s7">BIOS/UEFI</a><a href="#s8">Diagnostic</a></nav>
@@ -19,7 +60,8 @@
 Windows : devmgmt.msc
 Windows : taskmgr
 Windows : dxdiag</pre><p>Ne démonte aucun matériel sans autorisation, outils adaptés et supervision appropriée.</p></article>
-<p><a class="button button-secondary" href="comptia-a-plus-programme.html">Retour au programme IA A+</a> <a class="button button-primary" href="apprendre.html">Espace d'apprentissage</a></p>
+<article class="lesson" id="evaluation"><p class="eyebrow">ÉVALUATION DE FIN D'ÉTAPE</p><h2>QCM de validation — 20 questions</h2><p>Réponds aux 20 questions. Chaque bonne réponse vaut 1 point. Il faut obtenir au moins <strong>17/20 (85 %)</strong> pour valider cette étape. En dessous de 17/20, révise le cours et recommence.</p><form id="module-quiz"><div id="quiz-questions"></div><button class="button button-primary" type="submit">Corriger mes réponses</button> <button class="button button-secondary" type="reset">Réinitialiser</button><p id="quiz-result" class="quiz-result" role="status" aria-live="polite" hidden></p><p id="next-step" hidden></p></form></article>
+<p><a class="button button-secondary" href="comptia-a-plus-programme.html">Retour au programme CompTIA A+</a></p>
 </div></section></main>
 <footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
 </body></html>

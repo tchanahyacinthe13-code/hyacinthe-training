@@ -52,6 +52,19 @@ Les QCM de domaine utilisent un seuil pédagogique de 22/25 (88 %), sauf le QCM 
 - Une page web ne peut pas vérifier automatiquement le contenu d'un fichier Cisco Packet Tracer (.pkt). Les fichiers de simulation et les sorties de commandes doivent être conservés comme preuves de pratique.
 - Aucun compte utilisateur ni tableau de bord cloud de progression n'est annoncé comme fonction disponible.
 
+## Parcours CompTIA A+ — Administration système
+
+Le parcours pédagogique est distinct du CCNA 200-301. Il est organisé en six modules qui regroupent les neuf domaines officiels de CompTIA A+ V15 :
+- **Core 1 (220-1201)** : appareils mobiles (13 %), réseaux (23 %), matériel (25 %), virtualisation et cloud (11 %), dépannage matériel et réseau (28 %).
+- **Core 2 (220-1202)** : systèmes d'exploitation (28 %), sécurité (28 %), dépannage logiciel (23 %), procédures opérationnelles (21 %).
+
+Les deux examens sont requis pour obtenir la certification. Les cours de la plateforme sont des supports originaux de préparation et doivent être complétés par une vérification détaillée de chaque objectif officiel, des travaux pratiques et des examens blancs. Ils ne reproduisent pas les questions officielles.
+
+Pages :
+- `comptia-a-plus-programme.html` : référentiel et programme ;
+- `comptia-a-plus-module-1.html` à `comptia-a-plus-module-6.html` : cours, travaux pratiques et quiz formatifs.
+- Chaque module CompTIA A+ comprend un QCM de 20 questions ; la validation exige 17/20 (85 %). Le résultat actuel est enregistré dans le navigateur ; un contrôle d'accès sécurisé côté serveur reste à développer.
+
 ## Structure du dépôt
 
 - `index.html` : accueil ;

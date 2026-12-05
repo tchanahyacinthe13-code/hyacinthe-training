@@ -1,0 +1,25 @@
+name: CompTIA A+ module browser tests
+
+on:
+  push:
+    branches: ["feature/ia-a-plus-module-2-review"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  comptia-a-plus-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install test dependencies
+        run: npm install --no-save @playwright/test http-server
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run CompTIA A+ browser tests
+        run: npx playwright test tests/browser/comptia-a-plus.spec.js

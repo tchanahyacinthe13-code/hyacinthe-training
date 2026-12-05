@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CompTIA A+ — Module 2 : réseaux, connectivité et périphériques informatiques.">
+<meta name="theme-color" content="#071a3a">
+<title>CompTIA A+ — Module 2 : Réseaux et périphériques | Hyacinthe TPH Training</title>
+<link rel="stylesheet" href="styles.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<style>
+.course{max-width:980px;margin:auto}.lesson{padding:22px;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#112b4d,#0d203d)}.lesson h2{margin:6px 0 14px}.lesson h3{margin:18px 0 8px}.lesson p,.lesson li{color:var(--muted);line-height:1.7}.lesson li{margin:7px 0}.practice{border-left:3px solid var(--accent);padding:12px 16px;margin:16px 0;background:rgba(255,255,255,.035)}.lesson-nav{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}.lesson-nav a{padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}.command{padding:14px;border-radius:9px;background:#061326;color:#d7e9ff;overflow-x:auto;font:.9rem/1.6 ui-monospace,monospace;white-space:pre}.quiz-question{padding:16px;margin:12px 0;border:1px solid var(--line);border-radius:10px}.quiz-question legend{font-weight:750}.quiz-question label{display:block;margin:9px 0;color:var(--muted)}.quiz-actions{display:flex;gap:10px;flex-wrap:wrap}.quiz-result{margin-top:16px;padding:14px;border-radius:9px;background:rgba(255,211,78,.1);color:var(--text)}.quiz-result[hidden]{display:none}@media(max-width:650px){.lesson{padding:16px}.command{font-size:.78rem}}
+</style></head>
+<body>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button><nav class="main-nav" id="main-nav"><a href="index.html">Accueil</a><a href="apprendre.html">Apprentissage</a><a href="comptia-a-plus-programme.html">Programme CompTIA A+</a></nav></div></header>
+<main>
+<section class="learning-hero"><div class="container course"><p class="eyebrow">CompTIA A+ · MODULE 2</p><h1>Réseaux et <span>périphériques</span></h1><p class="hero-copy">Comprendre comment un ordinateur se connecte, communique avec un réseau et utilise ses périphériques. Ce module est consacré au support informatique de premier niveau.</p><div class="learning-pills"><span>6 leçons</span><span>Windows et connectivité</span><span>Diagnostic pratique</span></div></div></section>
+<section class="section"><div class="container course">
+<article class="lesson"><p class="eyebrow">OBJECTIFS DU MODULE</p><h2>Compétences à acquérir</h2><ul><li>Différencier réseau local, Internet, Ethernet et Wi-Fi.</li><li>Identifier les équipements réseau et les périphériques d'un poste.</li><li>Lire une configuration IP simple sous Windows.</li><li>Utiliser des commandes de diagnostic adaptées.</li><li>Suivre une méthode logique pour résoudre une panne de connectivité.</li><li>Documenter les vérifications et leurs résultats.</li></ul><div class="practice"><strong>Règle de sécurité :</strong> ne réinitialise pas un routeur, ne modifie pas une configuration réseau professionnelle et ne débranche aucun équipement partagé sans autorisation.</div></article>
+<nav class="lesson-nav"><a href="#s1">Réseaux</a><a href="#s2">Ethernet</a><a href="#s3">Wi-Fi</a><a href="#s4">Périphériques</a><a href="#s5">Commandes</a><a href="#s6">Dépannage</a><a href="#lab">Travaux pratiques</a><a href="#quiz">Évaluation</a></nav>
+<article class="lesson" id="s1"><p class="eyebrow">LEÇON 1 · NOTIONS DE RÉSEAU</p><h2>Pourquoi connecter un ordinateur ?</h2><p>Un <strong>réseau informatique</strong> relie des équipements afin qu'ils échangent des données et partagent des ressources : fichiers, imprimantes, applications ou accès Internet.</p><ul><li><strong>LAN (Local Area Network) :</strong> réseau local d'une maison, d'un bureau ou d'un établissement.</li><li><strong>WAN (Wide Area Network) :</strong> réseau couvrant une zone géographique étendue. Internet est le WAN public le plus connu.</li><li><strong>Routeur :</strong> relie des réseaux IP différents et choisit où transmettre les paquets.</li><li><strong>Commutateur (switch) :</strong> relie des appareils dans un réseau local Ethernet.</li><li><strong>Point d'accès (access point) :</strong> permet aux appareils Wi-Fi de rejoindre un réseau.</li><li><strong>Modem/ONT :</strong> termine une liaison fournie par un opérateur selon la technologie d'accès.</li></ul><p>Un ordinateur peut être connecté au réseau local sans avoir accès à Internet. Il faut donc distinguer le problème de liaison locale du problème d'accès à Internet.</p></article>
+<article class="lesson" id="s2"><p class="eyebrow">LEÇON 2 · ETHERNET ET ADRESSAGE</p><h2>La connexion filaire</h2><p>Ethernet est une famille de technologies de réseau local filaire. Sur un poste, le câble utilise généralement un connecteur RJ45 (8P8C) relié à une interface réseau et à un switch ou routeur.</p><ul><li>Vérifier l'état du câble et l'enclenchement des connecteurs.</li><li>Observer les voyants de liaison sur le port, s'ils existent.</li><li>Vérifier que l'interface Ethernet est activée dans le système.</li><li>Une adresse IPv4, un masque, une passerelle et souvent un DNS permettent la communication IP.</li></ul><h3>Exemple de configuration privée</h3><pre class="command">Adresse IPv4 : 192.168.1.25
+Masque       : 255.255.255.0
+Passerelle   : 192.168.1.1
+DNS          : 192.168.1.1</pre><p>Dans cet exemple, le poste appartient au réseau 192.168.1.0/24. La passerelle est l'équipement utilisé pour joindre d'autres réseaux. Les valeurs réelles dépendent de l'installation.</p><div class="practice"><strong>À retenir :</strong> une adresse commençant par 169.254.x.x indique souvent qu'un poste Windows n'a pas obtenu de configuration IPv4 du serveur DHCP. C'est un indice de diagnostic, pas une preuve unique de panne du routeur.</div></article>
+<article class="lesson" id="s3"><p class="eyebrow">LEÇON 3 · WI-FI</p><h2>La connexion sans fil</h2><p>Le Wi-Fi permet à un appareil de communiquer avec un point d'accès par ondes radio. La qualité de connexion dépend notamment de la distance, des obstacles, des interférences, de la bande utilisée et des capacités des appareils.</p><ul><li><strong>SSID :</strong> nom du réseau sans fil affiché à l'utilisateur.</li><li><strong>Authentification :</strong> mécanisme qui contrôle l'accès au réseau, par exemple WPA2-Personal ou WPA3-Personal.</li><li><strong>2,4 GHz :</strong> portée souvent meilleure, mais davantage de congestion possible.</li><li><strong>5 GHz :</strong> débits potentiellement plus élevés et canaux plus nombreux, mais portée généralement plus courte à puissance comparable.</li><li><strong>6 GHz :</strong> disponible avec Wi-Fi 6E/7 et équipements compatibles, selon la réglementation locale.</li></ul><h3>Premiers contrôles</h3><ol><li>Vérifier que le Wi-Fi est activé et que le mode avion est désactivé.</li><li>Confirmer le bon SSID et saisir à nouveau le mot de passe si nécessaire.</li><li>Tester à proximité du point d'accès.</li><li>Comparer avec un autre appareil autorisé pour distinguer panne du poste et panne du réseau.</li></ol><p>Évite de communiquer le mot de passe Wi-Fi ou d'utiliser un réseau inconnu sans autorisation.</p></article>
+<article class="lesson" id="s4"><p class="eyebrow">LEÇON 4 · PÉRIPHÉRIQUES</p><h2>Identifier les périphériques et leurs connexions</h2><p>Un périphérique est un équipement qui ajoute une fonction à l'ordinateur ou permet une interaction avec lui.</p><ul><li><strong>Entrée :</strong> clavier, souris, scanner, microphone, webcam.</li><li><strong>Sortie :</strong> écran, imprimante, haut-parleurs, casque.</li><li><strong>Entrée/sortie et stockage :</strong> clé USB, disque externe, écran tactile, adaptateur réseau.</li><li><strong>USB :</strong> interface très répandue ; le type de connecteur (USB-A/USB-C) ne garantit pas à lui seul la vitesse ou les fonctions disponibles.</li><li><strong>Bluetooth :</strong> liaison radio de courte portée utilisée notamment par les souris, claviers, casques et téléphones.</li><li><strong>Imprimantes :</strong> connexion USB, Ethernet ou Wi-Fi ; vérifier file d'attente, papier, consommables et état de connexion avant de conclure à une panne.</li></ul><div class="practice"><strong>Réflexe technicien :</strong> lorsqu'un périphérique ne fonctionne pas, tester d'abord un port ou câble connu comme fonctionnel, vérifier l'alimentation, puis examiner le pilote et l'état du périphérique dans le système.</div></article>
+<article class="lesson" id="s5"><p class="eyebrow">LEÇON 5 · OUTILS WINDOWS</p><h2>Observer avant de modifier</h2><p>Windows fournit des commandes utiles pour recueillir des informations. Ouvre l'invite de commandes ou PowerShell. Certaines informations peuvent nécessiter des droits adaptés.</p><pre class="command">ipconfig
+ipconfig /all
+ping 127.0.0.1
+ping 192.168.1.1
+ping 8.8.8.8
+nslookup example.com
+tracert example.com</pre><ul><li><strong>ipconfig :</strong> affiche les paramètres IP principaux.</li><li><strong>ipconfig /all :</strong> donne des détails, notamment l'adresse physique, DHCP et DNS.</li><li><strong>ping :</strong> teste la réponse ICMP d'une destination ; un échec ne prouve pas toujours que l'hôte est hors service, car ICMP peut être filtré.</li><li><strong>nslookup :</strong> interroge le système DNS pour résoudre un nom.</li><li><strong>tracert :</strong> affiche les sauts observés vers une destination.</li></ul><p>Les adresses et noms de destination ci-dessus sont des exemples. Dans un environnement professionnel, respecte les consignes et les règles de sécurité avant tout test.</p></article>
+<article class="lesson" id="s6"><p class="eyebrow">LEÇON 6 · MÉTHODE DE DÉPANNAGE</p><h2>Suivre une démarche reproductible</h2><ol><li><strong>Définir le problème :</strong> quel appareil, quel service, depuis quand et quel message apparaît ?</li><li><strong>Vérifier le physique :</strong> alimentation, câble, port, voyants, mode avion et portée Wi-Fi.</li><li><strong>Comparer :</strong> un autre appareil rencontre-t-il le même problème sur le même réseau ?</li><li><strong>Examiner l'IP :</strong> adresse, masque, passerelle, DHCP et DNS avec <code>ipconfig /all</code>.</li><li><strong>Tester par étapes :</strong> pile TCP/IP locale, passerelle, adresse IP externe autorisée, puis résolution DNS.</li><li><strong>Formuler une hypothèse :</strong> ne modifier qu'un élément à la fois.</li><li><strong>Vérifier et documenter :</strong> confirmer le retour du service et consigner la solution.</li></ol><div class="practice"><strong>Exemple :</strong> un poste peut joindre 8.8.8.8 mais pas ouvrir un site par son nom. Cela oriente vers une piste DNS. Il faut confirmer avec <code>nslookup</code> et vérifier la configuration DNS avant de changer quoi que ce soit.</div></article>
+<article class="lesson" id="lab"><p class="eyebrow">TRAVAUX PRATIQUES · MODULE 2</p><h2>Fiche d'observation réseau sur ton ordinateur</h2><p>Sur ton propre ordinateur ou un poste pour lequel tu as l'autorisation, effectue les observations suivantes. Il n'est pas nécessaire de modifier la configuration.</p><ol><li>Ouvre l'invite de commandes et exécute <code>ipconfig /all</code>.</li><li>Repère l'interface active, l'adresse IPv4, le masque, la passerelle et les serveurs DNS. Ne publie pas ces informations si elles sont privées.</li><li>Exécute <code>ping 127.0.0.1</code> puis <code>nslookup example.com</code>.</li><li>Identifie deux périphériques d'entrée et deux périphériques de sortie connectés ou disponibles.</li><li>Rédige une courte fiche : objectif, commande, résultat observé et conclusion prudente.</li></ol><pre class="command">FICHE DE LABORATOIRE
+Nom du poste :
+Type de connexion : Ethernet / Wi-Fi
+IPv4 (facultatif, à garder privé) :
+Passerelle :
+DNS :
+Résultat du test local :
+Résultat de la résolution DNS :
+Périphériques identifiés :
+Conclusion :</pre><p>Si tu ne disposes pas d'un poste sur lequel faire le test, tu peux simplement étudier les commandes et réaliser le laboratoire plus tard.</p></article>
+
+<article class="lesson" id="evaluation"><p class="eyebrow">ÉVALUATION DE FIN D'ÉTAPE</p><h2>QCM de validation — 20 questions</h2><p>Réponds aux 20 questions. Chaque bonne réponse vaut 1 point. Il faut obtenir au moins <strong>17/20 (85 %)</strong> pour valider cette étape. En dessous de 17/20, révise le cours et recommence.</p><form id="module-quiz"><div id="quiz-questions"></div><button class="button button-primary" type="submit">Corriger mes réponses</button> <button class="button button-secondary" type="reset">Réinitialiser</button><p id="quiz-result" class="quiz-result" role="status" aria-live="polite" hidden></p><p id="next-step" hidden></p></form></article>
+<p><a class="button button-secondary" href="comptia-a-plus-module-1.html">Module précédent : Matériel PC</a> <a class="button button-secondary" href="comptia-a-plus-programme.html">Programme CompTIA A+</a></p>
+</div></section></main>
+<footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
+<script>
+(()=> {
+const questions=[["Quel équipement relie plusieurs appareils Ethernet dans un LAN ?","Un switch","Un modem analogique","Un écran"],["Que désigne le SSID ?","Le nom du réseau Wi-Fi","L’adresse IP du client","Le mot de passe du compte Windows"],["Quelle commande Windows affiche la configuration IP détaillée ?","ipconfig /all","dir /all","net user"],["À quoi sert nslookup ?","À interroger le DNS","À tester la RAM","À formater un disque"],["Que signifie une adresse IPv4 169.254.x.x sur un poste ?","Une adresse APIPA, souvent liée à l’échec DHCP","Une adresse loopback","Une adresse publique attribuée par DNS"],["Quel service attribue automatiquement les paramètres IP ?","DHCP","DNS","FTP"],["Quel service traduit les noms de domaine en adresses IP ?","DNS","DHCP","NTP"],["Quel protocole sécurise la navigation web ?","HTTPS","Telnet","TFTP"],["Quelle est la fonction d’un routeur ?","Acheminer les paquets entre réseaux","Relier uniquement des périphériques USB","Fournir de la mémoire vive"],["Quelle adresse identifie une interface réseau au niveau liaison ?","Adresse MAC","Nom DNS","Masque de sous-réseau"],["Quel outil Windows teste la connectivité IP vers une destination ?","ping","format","sfc"],["Quel port est associé à HTTPS ?","TCP 443","TCP 25","UDP 67"],["Quel port est associé à DNS dans le cas courant ?","53","110","3389"],["Quelle bande Wi-Fi offre généralement une meilleure portée à débit comparable ?","2,4 GHz","6 GHz","60 GHz"],["Quel équipement fournit généralement l’accès Wi-Fi aux clients ?","Point d’accès sans fil","Switch non administrable seul","Onduleur"],["Quel protocole permet une administration distante chiffrée ?","SSH","Telnet","HTTP"],["Que permet un VPN ?","Un tunnel réseau sécurisé à travers un réseau non fiable","Une augmentation automatique de la RAM","La réparation physique d’un câble"],["Quelle commande affiche le chemin réseau vers une destination sous Windows ?","tracert","tasklist","chkdsk"],["Quel est le rôle d’un pare-feu ?","Filtrer le trafic selon des règles","Attribuer des noms de domaine publics","Convertir un signal optique en cuivre"],["Que vérifier en premier si un poste ne rejoint pas le Wi-Fi ?","L’état du Wi-Fi, le SSID et les identifiants","La pâte thermique du CPU","Le niveau d’encre de l’imprimante"]];
+const form=document.querySelector('#module-quiz');
+const host=document.querySelector('#quiz-questions');
+const result=document.querySelector('#quiz-result');
+const next=document.querySelector('#next-step');
+const moduleNumber=2;
+const nextHref=moduleNumber<6?'comptia-a-plus-module-'+(moduleNumber+1)+'.html':'comptia-a-plus-programme.html';
+const nextLabel=moduleNumber<6?'Passer au module suivant':'Retourner au programme CompTIA A+';
+questions.forEach((q,i)=>{
+ const field=document.createElement('fieldset');field.className='quiz-question';
+ const legend=document.createElement('legend');legend.textContent=(i+1)+'. '+q[0];field.appendChild(legend);
+ const options=[q[1],q[2],q[3]];
+ const correct=q[1];
+ const rotate=i%3;const shuffled=options.slice(rotate).concat(options.slice(0,rotate));
+ shuffled.forEach((option,j)=>{
+  const label=document.createElement('label');const input=document.createElement('input');
+  input.type='radio';input.name='q'+i;input.value=option;
+  label.appendChild(input);label.appendChild(document.createTextNode(' '+option));field.appendChild(label);
+ });
+ field.dataset.correct=correct;host.appendChild(field);
+});
+form.addEventListener('submit',event=>{
+ event.preventDefault();let score=0,missing=0;
+ [...host.querySelectorAll('fieldset')].forEach((field,i)=>{
+  const chosen=field.querySelector('input:checked');
+  if(!chosen)missing++;else if(chosen.value===questions[i][1])score++;
+ });
+ result.hidden=false;next.hidden=true;
+ if(missing){result.textContent='Évaluation incomplète : réponds aux 20 questions. Questions sans réponse : '+missing+'.';return;}
+ const passed=score>=17;
+ result.textContent='Résultat : '+score+'/20 ('+Math.round(score/20*100)+' %). '+(passed?'Étape validée ! Tu as atteint le seuil de 17/20.':'Étape non validée. Il faut au moins 17/20. Reprends les leçons et retente le QCM.');
+ if(passed){
+  try{localStorage.setItem('a-plus-module-'+moduleNumber+'-passed','true');localStorage.setItem('a-plus-module-'+moduleNumber+'-score',String(score));}catch(e){}
+  next.hidden=false;const link=document.createElement('a');link.className='button button-primary';link.href=nextHref;link.textContent=nextLabel;next.appendChild(link);
+ }
+});
+form.addEventListener('reset',()=>{result.hidden=true;result.textContent='';next.hidden=true;next.textContent='';});
+})();
+</script>
+<script src="app.js" defer></script>
+</body></html>
