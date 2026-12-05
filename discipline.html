@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a3a">
+  <meta name="description" content="Développer sa discipline : apprendre à agir avec constance, même sans motivation. Hyacinthe TPH Training.">
+  <title>Discipline | Développement personnel — Hyacinthe TPH Training</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="app.js" defer></script>
+  <style>
+    .discipline-hero{padding:76px 0 58px;background:radial-gradient(ellipse at 84% 16%,rgba(255,211,78,.16),transparent 38%),linear-gradient(135deg,#102e52,#08162e 72%)}
+    .discipline-wrap{max-width:940px;margin:auto}
+    .discipline-hero h1{max-width:850px;font-size:clamp(2.7rem,7vw,5.3rem);line-height:1.02}
+    .discipline-hero h1 em{color:var(--accent);font-style:normal}
+    .discipline-lead{max-width:670px;color:var(--muted);font-size:1.08rem}
+    .discipline-body{padding:52px 0 90px}
+    .language-switch,.audio-switch{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+    .language-switch .button[aria-pressed="true"]{background:linear-gradient(135deg,#ffe27a,#f0ad22);color:#071a3a;border-color:transparent}
+    .audio-switch{padding:18px;border:1px solid rgba(255,211,78,.3);border-radius:15px;background:linear-gradient(135deg,rgba(255,211,78,.09),rgba(17,43,77,.55))}
+    .audio-switch .button{flex:1;min-width:190px}
+    .audio-button{border-color:rgba(255,211,78,.4);background:#152f50;color:#fff}
+    .audio-button::before{content:"▶";display:inline-grid;place-items:center;width:25px;height:25px;margin-right:9px;border-radius:50%;background:rgba(255,211,78,.16);color:var(--accent);font-size:.72rem}
+    .discipline-panel{padding:clamp(22px,4vw,38px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#112b4d,#0b1e39);box-shadow:0 20px 60px rgba(0,0,0,.18)}
+    .discipline-panel h2{max-width:700px;margin-bottom:12px;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12}
+    .discipline-definition{margin:24px 0;padding:22px;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;background:rgba(255,211,78,.09);font-size:clamp(1.12rem,2.5vw,1.45rem);font-weight:800;line-height:1.45}
+    .discipline-definition strong{color:var(--accent)}
+    .discipline-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:25px 0}
+    .discipline-point{padding:17px;border:1px solid var(--line);border-radius:12px;background:rgba(4,13,27,.28)}
+    .discipline-point span{color:var(--accent);font-size:.72rem;font-weight:900;letter-spacing:.1em}
+    .discipline-point h3{margin:7px 0;font-size:1.02rem}
+    .discipline-point p{margin:0;color:var(--muted);font-size:.88rem}
+    .challenge{margin-top:24px;padding:22px;border:1px solid rgba(92,190,255,.24);border-radius:13px;background:rgba(24,87,133,.14)}
+    .challenge h3{margin-bottom:7px}
+    .challenge p{margin:0;color:var(--muted)}
+    .discipline-quote{margin:24px 0 0;color:#dce8f6;font-size:1.05rem;font-weight:750}
+    .discipline-quote span{color:var(--accent)}
+    .audio-status{min-height:1.5em;margin:10px 2px 0;color:var(--muted);font-size:.82rem}
+    [hidden]{display:none!important}
+    @media(max-width:700px){.discipline-points{grid-template-columns:1fr}.discipline-hero{padding:60px 0 45px}.discipline-body{padding:36px 0 65px}.audio-switch{padding:13px}.audio-switch .button{width:100%}}
+  </style>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a>
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+  <nav class="main-nav" id="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="apprendre.html">Apprentissage</a></nav>
+</div></header>
+<main>
+  <section class="discipline-hero"><div class="container discipline-wrap">
+    <p class="eyebrow">DÉVELOPPEMENT PERSONNEL · MODULE 01</p>
+    <h1>La discipline.<br><em>Le pouvoir d'avancer.</em></h1>
+    <p class="discipline-lead" id="hero-copy">La motivation donne l'élan. La discipline te fait continuer.</p>
+  </div></section>
+  <section class="discipline-body"><div class="container discipline-wrap">
+    <div class="language-switch" role="group" aria-label="Choisir la langue">
+      <button class="button button-primary" id="lang-fr" type="button" aria-pressed="true">Version française</button>
+      <button class="button button-secondary" id="lang-en" type="button" aria-pressed="false">English version</button>
+    </div>
+    <div class="audio-switch" role="group" aria-label="Écouter le cours">
+      <button class="button audio-button" id="audio-fr" type="button">Écouter en français</button>
+      <button class="button audio-button" id="audio-en" type="button">Listen in English</button>
+    </div>
+    <p class="audio-status" id="audio-status" aria-live="polite"></p>
+
+    <article class="discipline-panel" id="content-fr" lang="fr">
+      <p class="eyebrow">L'ESSENTIEL · À RETENIR</p>
+      <h2>La discipline, c'est tenir parole envers soi-même.</h2>
+      <p>Elle ne dépend pas de ton humeur. Elle se construit par des décisions suivies d'actions.</p>
+      <div class="discipline-definition">La discipline est <strong>la force ou la capacité à faire ce qu'on doit faire, quand il faut le faire, que l'on en ait envie ou non.</strong></div>
+      <div class="discipline-points">
+        <div class="discipline-point"><span>01 · DÉCIDER</span><h3>Choisis ta priorité.</h3><p>Sache ce qui compte vraiment. Fixe un objectif clair.</p></div>
+        <div class="discipline-point"><span>02 · AGIR</span><h3>Fais le premier pas.</h3><p>Commence sans attendre le moment parfait.</p></div>
+        <div class="discipline-point"><span>03 · RÉPÉTER</span><h3>Reste constant.</h3><p>Les petites actions répétées créent de grands changements.</p></div>
+      </div>
+      <div class="challenge"><h3>Ton défi : 7 jours</h3><p>Choisis une action utile. Fais-la chaque jour à l'heure prévue. Coche tes réussites et reprends dès le lendemain si tu manques une journée.</p></div>
+      <p class="discipline-quote">« Ne négocie pas avec tes objectifs. <span>Organise-toi pour les respecter.</span> »</p>
+    </article>
+
+    <article class="discipline-panel" id="content-en" lang="en" hidden>
+      <p class="eyebrow">THE ESSENTIAL · REMEMBER THIS</p>
+      <h2>Discipline means keeping promises to yourself.</h2>
+      <p>It does not depend on your mood. It grows through decisions followed by action.</p>
+      <div class="discipline-definition">Discipline is <strong>the strength or ability to do what needs to be done, when it needs to be done, whether you feel like doing it or not.</strong></div>
+      <div class="discipline-points">
+        <div class="discipline-point"><span>01 · DECIDE</span><h3>Choose your priority.</h3><p>Know what matters. Set a clear goal.</p></div>
+        <div class="discipline-point"><span>02 · ACT</span><h3>Take the first step.</h3><p>Start without waiting for the perfect moment.</p></div>
+        <div class="discipline-point"><span>03 · REPEAT</span><h3>Stay consistent.</h3><p>Small actions, repeated daily, create lasting change.</p></div>
+      </div>
+      <div class="challenge"><h3>Your 7-day challenge</h3><p>Choose one useful action. Do it every day at the time you planned. Track your wins, and restart the next day if you miss one.</p></div>
+      <p class="discipline-quote">“Don't negotiate with your goals. <span>Build a routine that honors them.</span>”</p>
+    </article>
+    <p style="margin:20px 2px 0;color:var(--muted);font-size:.8rem" id="voice-note">Audio lu par la voix disponible sur ton appareil. La disponibilité des voix dépend du navigateur et du téléphone.</p>
+    <p style="margin:24px 2px 0"><a class="text-link" href="apprendre.html">← Retour à l'espace d'apprentissage</a></p>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
+<script>
+(() => {
+  const fr = document.getElementById('content-fr');
+  const en = document.getElementById('content-en');
+  const frButton = document.getElementById('lang-fr');
+  const enButton = document.getElementById('lang-en');
+  const status = document.getElementById('audio-status');
+  const heroCopy = document.getElementById('hero-copy');
+  let currentLanguage = 'fr';
+
+  function setLanguage(language) {
+    currentLanguage = language;
+    const french = language === 'fr';
+    fr.hidden = !french;
+    en.hidden = french;
+    frButton.setAttribute('aria-pressed', String(french));
+    enButton.setAttribute('aria-pressed', String(!french));
+    heroCopy.textContent = french
+      ? "La motivation donne l'élan. La discipline te fait continuer."
+      : "Motivation gets you started. Discipline keeps you moving.";
+    document.documentElement.lang = language;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    status.textContent = '';
+  }
+
+  function speak(language) {
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+      status.textContent = language === 'fr'
+        ? "La lecture audio n'est pas prise en charge par ce navigateur."
+        : "Audio playback is not supported by this browser.";
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const text = language === 'fr'
+      ? "La discipline, c'est tenir parole envers soi-même. La discipline est la force ou la capacité à faire ce qu'on doit faire, quand il faut le faire, que l'on en ait envie ou non. Premièrement, décide : choisis ta priorité et fixe un objectif clair. Deuxièmement, agis : commence sans attendre le moment parfait. Troisièmement, répète : les petites actions répétées créent de grands changements. Ton défi : choisis une action utile et fais-la chaque jour pendant sept jours. Ne négocie pas avec tes objectifs. Organise-toi pour les respecter."
+      : "Discipline means keeping promises to yourself. Discipline is the strength or ability to do what needs to be done, when it needs to be done, whether you feel like doing it or not. First, decide: choose your priority and set a clear goal. Second, act: start without waiting for the perfect moment. Third, repeat: small actions, repeated daily, create lasting change. Your challenge: choose one useful action and do it every day for seven days. Don't negotiate with your goals. Build a routine that honors them.";
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = language === 'fr' ? 'fr-FR' : 'en-US';
+    utterance.rate = 0.92;
+    utterance.onstart = () => { status.textContent = language === 'fr' ? 'Lecture audio en français…' : 'Playing English audio…'; };
+    utterance.onend = () => { status.textContent = language === 'fr' ? 'Fin de la lecture.' : 'Playback finished.'; };
+    utterance.onerror = () => { status.textContent = language === 'fr' ? "La lecture audio n'a pas pu démarrer." : 'Audio playback could not start.'; };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  frButton.addEventListener('click', () => setLanguage('fr'));
+  enButton.addEventListener('click', () => setLanguage('en'));
+  document.getElementById('audio-fr').addEventListener('click', () => speak('fr'));
+  document.getElementById('audio-en').addEventListener('click', () => speak('en'));
+})();
+</script>
+</body>
+</html>
