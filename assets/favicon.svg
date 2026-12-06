@@ -1,26 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">Hyacinthe TPH Training</title>
-  <desc id="desc">Monogramme TPH entouré de connexions réseau.</desc>
+  <title id="title">Hyacinthe TPH Training — Édition Noël</title>
+  <desc id="desc">Monogramme TPH entouré de connexions réseau et coiffé d'un bonnet de Noël.</desc>
   <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#fff0a1"/>
-      <stop offset="1" stop-color="#f0ad22"/>
-    </linearGradient>
-    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#72eaff"/>
-      <stop offset="1" stop-color="#0877ff"/>
-    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a1"/><stop offset="1" stop-color="#f0ad22"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#72eaff"/><stop offset="1" stop-color="#0877ff"/></linearGradient>
   </defs>
   <rect width="64" height="64" rx="15" fill="#071a3a"/>
   <rect x="2" y="2" width="60" height="60" rx="13" fill="none" stroke="#168bff" stroke-width="1.5"/>
-  <g fill="none" stroke="url(#blue)" stroke-width="2.2" stroke-linecap="round">
-    <path d="M12 17L23 25M52 17L41 25M12 47L23 39M52 47L41 39"/>
-  </g>
-  <g fill="#0b315d" stroke="url(#blue)" stroke-width="1.8">
-    <circle cx="11" cy="15" r="4"/>
-    <circle cx="53" cy="15" r="4"/>
-    <circle cx="11" cy="49" r="4"/>
-    <circle cx="53" cy="49" r="4"/>
-  </g>
-  <text x="32" y="37" fill="url(#gold)" font-family="Arial,sans-serif" font-size="19" font-weight="900" text-anchor="middle" letter-spacing="-1">TPH</text>
+  <g fill="none" stroke="url(#blue)" stroke-width="2.2" stroke-linecap="round"><path d="M12 25L22 31M52 25L42 31M12 49L23 41M52 49L41 41"/></g>
+  <g fill="#0b315d" stroke="url(#blue)" stroke-width="1.8"><circle cx="11" cy="23" r="4"/><circle cx="53" cy="23" r="4"/><circle cx="11" cy="51" r="4"/><circle cx="53" cy="51" r="4"/></g>
+  <text x="32" y="44" fill="url(#gold)" font-family="Arial,sans-serif" font-size="19" font-weight="900" text-anchor="middle" letter-spacing="-1">TPH</text>
+  <!-- Bonnet de Noël posé sur le monogramme -->
+  <path d="M18 22 Q25 7 42 13 L47 25 Q32 18 18 22Z" fill="#c92335" stroke="#fff4e8" stroke-width="1.5"/>
+  <path d="M18 22 Q31 17 47 25" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="43" cy="11" r="4.5" fill="#fff" stroke="#e8e8e8" stroke-width="1"/>
 </svg>
