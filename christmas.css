@@ -1,0 +1,60 @@
+/* Édition saisonnière de Noël — Hyacinthe TPH Training */
+:root {
+  --christmas-red: #b92335;
+  --christmas-green: #176b4a;
+  --christmas-gold: #f4d477;
+}
+.christmas-ribbon {
+  position: relative;
+  z-index: 9;
+  padding: 10px 16px;
+  text-align: center;
+  color: #fff8e8;
+  background: linear-gradient(90deg, #8e1728, #b92335 48%, #176b4a);
+  border-bottom: 1px solid rgba(244,212,119,.55);
+  font-size: .88rem;
+  font-weight: 750;
+  letter-spacing: .025em;
+}
+.christmas-ribbon span { color: #ffe39a; }
+.christmas-ribbon .christmas-small {
+  display: block;
+  margin-top: 1px;
+  color: rgba(255,248,232,.88);
+  font-size: .72rem;
+  font-weight: 500;
+}
+.site-header { border-bottom-color: rgba(244,212,119,.35); }
+.brand-mark {
+  border: 2px solid rgba(255,255,255,.5);
+  box-shadow: 0 0 0 3px rgba(185,35,53,.2), 0 0 24px rgba(244,212,119,.25);
+}
+.hero {
+  background:
+    radial-gradient(circle at 12% 12%, rgba(185,35,53,.16), transparent 23%),
+    radial-gradient(circle at 88% 30%, rgba(23,107,74,.24), transparent 35%),
+    radial-gradient(ellipse at 80% 30%, rgba(20,118,220,.2), transparent 38%),
+    linear-gradient(135deg, #0c2850, #08162e 68%);
+}
+.hero::before {
+  content: "✦  ✧  ❄  ✧  ✦";
+  position: absolute;
+  top: 24px;
+  right: max(24px, calc((100vw - 1120px) / 2));
+  color: rgba(255,227,154,.72);
+  font-size: 1.1rem;
+  letter-spacing: .7rem;
+  pointer-events: none;
+}
+.button-primary {
+  background: linear-gradient(135deg, #ffe7a2, #e7bd55);
+}
+.feature-card.featured { border-color: rgba(23,107,74,.8); }
+.site-footer { border-top: 2px solid rgba(185,35,53,.65); }
+@media (max-width: 640px) {
+  .christmas-ribbon { padding: 9px 12px; font-size: .82rem; }
+  .hero::before { right: 18px; top: 12px; font-size: .85rem; letter-spacing: .35rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .christmas-ribbon span { text-shadow: 0 0 12px rgba(255,227,154,.35); }
+}
