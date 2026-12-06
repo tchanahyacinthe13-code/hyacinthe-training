@@ -58,3 +58,43 @@
 @media (prefers-reduced-motion: no-preference) {
   .christmas-ribbon span { text-shadow: 0 0 12px rgba(255,227,154,.35); }
 }
+
+
+/* Neige visible et animée sur les pages de la plateforme */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -100vh 0 0;
+  height: 300vh;
+  z-index: 100;
+  pointer-events: none;
+  background-repeat: repeat;
+  will-change: transform;
+}
+body::before {
+  opacity: .78;
+  background-image:
+    radial-gradient(3px 3px at 35px 45px, rgba(255,255,255,.95) 98%, transparent),
+    radial-gradient(2px 2px at 105px 135px, rgba(255,255,255,.85) 98%, transparent),
+    radial-gradient(3px 3px at 185px 85px, rgba(255,255,255,.9) 98%, transparent),
+    radial-gradient(2px 2px at 245px 195px, rgba(255,255,255,.8) 98%, transparent);
+  background-size: 280px 240px;
+  animation: tph-snow-fall 16s linear infinite;
+}
+body::after {
+  opacity: .58;
+  background-image:
+    radial-gradient(4px 4px at 65px 75px, rgba(255,255,255,.9) 98%, transparent),
+    radial-gradient(2px 2px at 155px 185px, rgba(255,255,255,.85) 98%, transparent),
+    radial-gradient(3px 3px at 225px 35px, rgba(255,255,255,.8) 98%, transparent);
+  background-size: 320px 260px;
+  animation: tph-snow-fall 25s linear infinite;
+}
+@keyframes tph-snow-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-35px, 100vh, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+}
