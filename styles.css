@@ -172,3 +172,15 @@ h1 span { color: var(--accent); }
 .lesson-list{display:grid;gap:0;margin:18px 0;padding:0;list-style:none}.lesson-list li{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.lesson-list li:last-child{border-bottom:0}.lesson-list li>span{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.06);color:var(--muted);font-size:.75rem;font-weight:800}.lesson-list li.current>span{background:rgba(255,211,78,.16);color:var(--accent)}.lesson-list strong,.lesson-list small{display:block}.lesson-list strong{font-size:.82rem;line-height:1.35}.lesson-list small{margin-top:4px;color:var(--muted);font-size:.72rem}.sidebar-note{margin:0;color:var(--muted);font-size:.8rem}
 @media(max-width:900px){.course-layout{grid-template-columns:1fr}.course-sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.course-hero{padding:58px 0 48px}.course-body{padding:45px 0 65px}.concept-grid,.course-sidebar{grid-template-columns:1fr}.simple-topology{gap:4px;padding:16px 4px}.topology-node{min-width:60px}.topology-node small{max-width:70px;font-size:.58rem}.topology-link small{font-size:.58rem}.vocabulary-table div{grid-template-columns:1fr;gap:2px}}
+
+
+/* Official platform identity statement */
+.identity-section { padding: 76px 0; background: #f2f6fc; color: #102747; text-align: center; }
+.identity-content { max-width: 900px; }
+.identity-content .eyebrow { color: #35618f; }
+.identity-content h2 { max-width: 820px; margin: 0 auto 12px; font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1.18; letter-spacing: -.035em; }
+.identity-statement { margin: 0; color: #174b80; font-size: clamp(1.2rem, 2.4vw, 1.7rem); font-weight: 750; line-height: 1.45; }
+.identity-divider { width: 64px; height: 3px; margin: 28px auto; background: #2f6da5; border-radius: 3px; }
+.identity-english { margin: 0; color: #52657d; font-size: 1rem; line-height: 1.7; }
+.identity-english strong { color: #102747; }
+@media (max-width: 600px) { .identity-section { padding: 58px 0; } }
