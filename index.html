@@ -12,7 +12,12 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
+  <div class="home-language-bar" role="group" aria-label="Choisir la langue de la page d'accueil" style="background:#071a3a;color:#fff;padding:12px 16px;text-align:center;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap">
+    <span id="home-language-label" style="font-weight:700">Choisir la langue :</span>
+    <button type="button" class="button button-primary" id="home-fr" aria-pressed="true">Version française</button>
+    <button type="button" class="button button-secondary" id="home-en" aria-pressed="false">English version</button>
+  </div>
+\n  <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#accueil" aria-label="Hyacinthe TPH Training, accueil">
         <span class="brand-mark">TPH</span>
@@ -142,5 +147,102 @@
       <p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p>
     </div>
   </footer>
-</body>
+
+<script>
+(function () {
+  const translations = {
+    en: {
+      '.main-nav a[href="#accueil"]':'Home',
+      '.main-nav a[href="apprendre.html"]':'Learning hub',
+      '.main-nav a[href="#developpement"]':'Personal development',
+      '.main-nav a[href="#apropos"]':'About',
+      '.christmas-message':'✨ <span>Merry Christmas!</span> ✨ May this season bring peace, joy and new opportunities to learn.<span class="christmas-small">Joyeux Noël · Learn today, build tomorrow.</span>',
+      '.eyebrow':'HYACINTHE TPH TRAINING · LEARN · PRACTISE · SUCCEED',
+      '.hero h1':'Build your skills.<br><span>Build your future.</span>',
+      '.hero-copy':'A personal learning platform combining technical training and personal development. Here, we learn step by step, practise and develop the habits needed to achieve our goals.',
+      '.hero-actions .button-primary':'Enter the learning hub',
+      '.hero-actions .button-secondary':'Explore personal development',
+      '.hero-note p': 'Today, learn to connect computers.<br>Tomorrow, build machines.',
+      '.identity-content .eyebrow':'OUR IDENTITY',
+      '#identity-title':"Hyacinthe TPH Training is more than just a learning platform.",
+      '.identity-statement':'It reflects my professional growth.',
+      '.identity-english':'<strong>More than a learning platform,</strong><br>Hyacinthe TPH Training is a reflection of my professional growth.',
+      '#formations .section-heading .eyebrow':'PILLAR 01 · TECHNICAL SKILLS',
+      '#formations .section-heading h2':'Technical and IT training',
+      '#formations .section-heading > p:last-child':'Progressive learning, clear explanations and, above all, hands-on practice.',
+      '.feature-card:nth-child(1) .card-label':'IT · BRANCH 01',
+      '.feature-card:nth-child(1) h3':'Computer networking',
+      '.feature-card:nth-child(1) > p:nth-of-type(2)':'Progressive Cisco certifications, from fundamentals to professional specialisations.',
+      '.feature-card:nth-child(1) ul':'<li>CCST Networking — <span class="status">Coming soon</span></li><li>CCST Cybersecurity — <span class="status">Coming soon</span></li><li>CCST IT Support — <span class="status">Coming soon</span></li><li>CCNA 200-301 — <span class="status status-active">Available</span></li><li>CCNA 200-901 Automation — <span class="status status-active">Course published</span></li><li>CCNP Enterprise, Wireless and Automation — <span class="status">Coming soon</span></li><li>CCIE Enterprise, Wireless and Automation — <span class="status">Coming soon</span></li>',
+      '.feature-card:nth-child(1) .text-link':'Explore networking courses →',
+      '.feature-card:nth-child(2) .card-label':'IT · BRANCH 02',
+      '.feature-card:nth-child(2) h3':'Systems administration',
+      '.feature-card:nth-child(2) > p:nth-of-type(2)':'IT support, hardware, operating systems, maintenance and troubleshooting.',
+      '.feature-card:nth-child(2) > p:nth-of-type(3)':'<strong>CompTIA A+ / Systems Administration</strong>',
+      '.feature-card:nth-child(2) .status':'Course available',
+      '.feature-card:nth-child(2) .text-link':'Access the course →',
+      '.feature-card:nth-child(3) .card-label':'IT · BRANCH 03',
+      '.feature-card:nth-child(3) h3':'Programming',
+      '.feature-card:nth-child(3) > p:nth-of-type(2)':'Logic, algorithms, programming languages and the gradual creation of applications and tools.',
+      '.feature-card:nth-child(3) .status':'In development',
+      '.feature-card:nth-child(4) .card-label':'IT · BRANCH 04',
+      '.feature-card:nth-child(4) h3':'Cybersecurity',
+      '.feature-card:nth-child(4) > p:nth-of-type(2)':'Understand threats, protect systems and develop security practices.',
+      '.feature-card:nth-child(4) > p:nth-of-type(3)':'<strong>CompTIA Security+</strong>',
+      '.feature-card:nth-child(4) .status':'First course available',
+      '.feature-card:nth-child(4) .text-link':'Start Security+ →',
+      '.feature-card:nth-child(5) .card-label':'IT · BRANCH 05',
+      '.feature-card:nth-child(5) h3':'Automation and robotics',
+      '.feature-card:nth-child(5) > p:nth-of-type(2)':'Electronics, embedded systems, automation and robotics: a long-term project to be developed.',
+      '.feature-card:nth-child(5) .status':'Long-term project',
+      '.personal-section .section-heading .eyebrow':'PILLAR 02 · PERSONAL GROWTH',
+      '.personal-section .section-heading h2':'Personal development',
+      '.personal-section .section-heading > p:last-child':'Developing skills also means building the habits, values and mindset that help us make lasting progress.',
+      '.principles article:nth-child(1) h3':'Discipline and consistency',
+      '.principles article:nth-child(1) p':'Move forward consistently, even in small steps.',
+      '.principles article:nth-child(2) h3':'Organisation and time management',
+      '.principles article:nth-child(2) p':'Set priorities and organise your learning more effectively.',
+      '.principles article:nth-child(3) h3':'Confidence and perseverance',
+      '.principles article:nth-child(3) p':'Learn from mistakes and keep going despite difficulties.',
+      '.principles article:nth-child(4) h3':'Goals and continuous learning',
+      '.principles article:nth-child(4) p':'Turn ambitions into actions and tangible results.',
+      '.principles article:nth-child(5) h3':'Faith and values',
+      '.principles article:nth-child(5) p':'Make room for faith in Jesus Christ and the values that give meaning to your journey.',
+      '.principles article:nth-child(6) h3':'Success and happiness',
+      '.principles article:nth-child(6) p':'Build a balanced life, recognise your progress and celebrate your achievements.',
+      '.personal-layout > p .button':'Discover the Discipline module · FR / EN + audio',
+      '.roadmap-content .eyebrow':'OUR ROADMAP',
+      '.roadmap-content h2':'From CCNA to robotics,<br>from programming to space exploration.',
+      '.roadmap-content > p:not(.eyebrow)':'Hyacinthe TPH Training is a project that will grow step by step. Content and features will be developed as learning and experience progress.',
+      '.roadmap-content .text-link':'Back to home <span aria-hidden="true">↑</span>',
+      '.footer-content > p:first-child':'<strong>Hyacinthe TPH Training</strong><br><span>Learn today, build tomorrow.</span>'
+    }
+  };
+  const frButton=document.getElementById('home-fr');
+  const enButton=document.getElementById('home-en');
+  const label=document.getElementById('home-language-label');
+  const originals=new Map();
+  Object.keys(translations.en).forEach(selector=>{
+    const el=document.querySelector(selector);
+    if(el) originals.set(selector,el.innerHTML);
+  });
+  function setLanguage(lang){
+    const english=lang==='en';
+    originals.forEach((html,selector)=>{
+      const el=document.querySelector(selector);
+      if(el) el.innerHTML=english ? (translations.en[selector] || html) : html;
+    });
+    document.documentElement.lang=lang;
+    frButton.setAttribute('aria-pressed',String(!english));
+    enButton.setAttribute('aria-pressed',String(english));
+    frButton.className=english?'button button-secondary':'button button-primary';
+    enButton.className=english?'button button-primary':'button button-secondary';
+    label.textContent=english?'Choose your language:':'Choisir la langue :';
+  }
+  frButton.addEventListener('click',()=>setLanguage('fr'));
+  enButton.addEventListener('click',()=>setLanguage('en'));
+  setLanguage('fr');
+})();
+</script>
+\n</body>
 </html>
