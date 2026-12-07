@@ -195,3 +195,11 @@ h1 span { color: var(--accent); }
 .pt-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .pt-guide-grid>div{padding:18px;border:1px solid var(--line);border-radius:10px;background:rgba(4,13,27,.25)}
 @media(max-width:640px){.pt-banner-inner{align-items:flex-start}.pt-banner-actions{width:100%}.pt-banner-actions .button{flex:1}.pt-guide-grid{grid-template-columns:1fr}}
+
+
+/* Sélecteur bilingue global */
+.language-hub { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:24px; padding:18px; border:1px solid rgba(255,211,78,.28); border-radius:14px; background:rgba(4,13,27,.32); }
+.language-hub p { flex-basis:100%; margin:0 0 4px; color:var(--muted); }
+.language-hub p strong { color:var(--text); }
+.language-hub .button { min-height:42px; }
+@media(max-width:640px){ .language-hub { align-items:stretch; } .language-hub .button { width:100%; } }
