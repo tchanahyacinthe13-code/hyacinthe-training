@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "Hyacinthe TPH Training",
+  "short_name": "TPH Training",
+  "description": "Formation informatique, réseaux et développement personnel.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#061329",
+  "theme_color": "#071a3a",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
