@@ -22,3 +22,12 @@ const yearElement = document.querySelector("#current-year");
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
+
+// Enregistrement de la PWA uniquement sur une origine sécurisée (HTTPS).
+if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((error) => {
+      console.warn("Le service worker n'a pas pu être enregistré.", error);
+    });
+  });
+}
