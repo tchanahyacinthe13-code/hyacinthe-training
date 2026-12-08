@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#071a3a"/>
+  <rect x="18" y="18" width="476" height="476" rx="98" fill="none" stroke="#168bff" stroke-width="12"/>
+  <g fill="none" stroke="#168bff" stroke-width="14" stroke-linecap="round">
+    <path d="M90 170L170 220M422 170L342 220M90 342L170 292M422 342L342 292"/>
+  </g>
+  <g fill="#0b315d" stroke="#72eaff" stroke-width="10">
+    <circle cx="82" cy="162" r="28"/><circle cx="430" cy="162" r="28"/>
+    <circle cx="82" cy="350" r="28"/><circle cx="430" cy="350" r="28"/>
+  </g>
+  <text x="256" y="322" fill="#ffd34e" font-family="Arial,sans-serif" font-size="170" font-weight="900" text-anchor="middle" letter-spacing="-12">TPH</text>
+  <path d="M130 370H382" stroke="#ffd34e" stroke-width="12" stroke-linecap="round"/>
+</svg>
