@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a3a">
+  <title>Connexion sécurisée | Hyacinthe TPH Training</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .auth-wrap{max-width:620px;margin:56px auto;padding:0 20px}
+    .auth-card{background:#fff;border:1px solid #dce4f0;border-radius:18px;padding:30px;box-shadow:0 14px 40px #071a3a12}
+    .auth-card label{display:block;font-weight:700;margin:18px 0 7px}
+    .auth-card input{width:100%;padding:13px;border:1px solid #b9c7d9;border-radius:9px;font:inherit}
+    .auth-card button{margin-top:20px}
+    #auth-status,#private-status{padding:12px;border-radius:9px;background:#f0f4fa;margin-top:14px;overflow-wrap:anywhere}
+    [data-kind="success"]{background:#e8f7ee!important;color:#14532d}
+    [data-kind="error"]{background:#fff0f0!important;color:#991b1b}
+    [hidden]{display:none!important}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="supabase-auth.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a>
+      <nav class="main-nav"><a href="index.html">Accueil</a><a href="apprendre.html">Espace apprentissage</a></nav>
+    </div>
+  </header>
+  <main class="auth-wrap">
+    <section class="auth-card">
+      <p class="eyebrow">ESPACE PERSONNEL · AUTHENTIFICATION</p>
+      <h1>Connexion</h1>
+      <p>Connecte-toi avec le compte créé dans Supabase. La vérification des droits D.I.T.I.C. sera effectuée après connexion.</p>
+      <form id="login-form">
+        <label for="email">Adresse e-mail</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="button button-primary" id="login-button" type="submit">Se connecter</button>
+      </form>
+      <p id="auth-status" role="status" aria-live="polite">Initialisation de la connexion…</p>
+      <h2>Vérification de l'accès privé</h2>
+      <p id="private-status" role="status" aria-live="polite">En attente de connexion…</p>
+      <button class="button button-secondary" id="logout-button" type="button" hidden>Se déconnecter</button>
+    </section>
+    <p style="text-align:center;margin-top:24px"><a href="apprendre.html">← Retour à l'espace apprentissage</a></p>
+  </main>
+</body>
+</html>
