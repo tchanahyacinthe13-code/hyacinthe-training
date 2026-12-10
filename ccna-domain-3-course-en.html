@@ -1,23 +1,47 @@
-p!doctype html>phtml lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Domain 3 — IP Connectivity | Hyacinthe TPH Training</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script><script>(function(){let founderPreview=false,domainPassed=false;try{founderPreview=localStorage.getItem("htph-ccna-founder-preview")==="true";domainPassed=localStorage.getItem("htph-ccna-domain2-passed")==="true" && localStorage.getItem("htph-ccna-domain2-lab-passed")==="true";}catch(e){}if(!founderPreview&&!domainPassed){location.replace("ccna-domaine-3-fr.html");}})();</script><style>.course{max-width:950px;margin:auto}.lesson{padding:22px;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#112b4d,#0d203d)}.lesson p,.lesson li{color:var(--muted)}.lesson pre{overflow:auto;padding:14px;border-radius:10px;background:#061329}</style></head><body><header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><nav class="main-nav"><a href="apprendre.html">Parcours</a><a href="programme-ccna-v2.html">CCNA v2.0</a></nav></div></header><main><section class="pt-banner" aria-label="Packet Tracer — practice while you learn"><div class="pt-banner-inner"><div><strong>Packet Tracer — practice while you learn</strong><p>Build the topology, test the commands, observe packets and troubleshoot. Save each activity as a .pkt file.</p></div><div class="pt-banner-actions"><a class="button button-primary" href="packet-tracer.html">Packet Tracer guide</a><a class="button button-secondary" href="https://www.netacad.com/resources/lab-downloads" target="_blank" rel="noopener">Cisco download</a><a class="button button-secondary" href="lab-ccna-domaine-3-fr.html">Practical lab (FR)</a></div></div></section><section class="learning-hero"><div class="container course"><p class="eyebrow">CCNA 200-301 · VERSION 2.0 · DOMAIN 3 · 20%</p><h1>IP Connectivity</h1><p>Interpret routing, configure IPv4/IPv6 routes and OSPFv2, and understand gateway redundancy.</p><p><a href="ccna-domaine-3-cours-fr.html">🇫🇷 Français</a> · <a href="ccna-domain-3-course-en.html">🇬🇧 English</a></p></div></section><section class="section"><div class="container course"><article class="lesson"><h2>3.1 Read a routing table</h2><p>A routing table contains prefixes, route source, administrative distance, metric, and next hop. The router uses longest prefix match. Common codes: C connected, L local, S static, O OSPF.</p><h3>IOS commands</h3><pre><code>show ip route
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="CCNA 200-301 v2.0 Domain 3: routing tables, static route troubleshooting, single-area OSPFv2/OSPFv3 and FHRP."><title>CCNA 200-301 v2.0 — Domain 3: IP Routing | Hyacinthe TPH Training</title><link rel="stylesheet" href="styles.css"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><script src="app.js" defer></script><script>(function(){let preview=false,passed=false;try{preview=localStorage.getItem("htph-ccna-founder-preview")==="true";passed=localStorage.getItem("htph-ccna-domain2-passed")==="true"&&localStorage.getItem("htph-ccna-domain2-lab-passed")==="true"}catch(e){}if(!preview&&!passed)location.replace("ccna-domaine-3-fr.html")})();</script><style>.course{max-width:950px;margin:auto}.lesson{padding:22px;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#112b4d,#0d203d)}.lesson p,.lesson li{color:var(--muted);line-height:1.7}.lesson pre{overflow:auto;padding:14px;border-radius:10px;background:#061329;color:#d7e9ff}.note{padding:16px;border-left:4px solid var(--accent);background:#102748;border-radius:8px}</style></head>
+<body><header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><nav class="main-nav"><a href="apprendre.html">Learning hub</a><a href="programme-ccna-v2.html">CCNA v2.0</a><a href="espace-prive.html">Personal area</a></nav></div></header>
+<main><section class="pt-banner"><div class="pt-banner-inner"><div><strong>Packet Tracer — practise during the lesson</strong><p>Build the topology, test commands, observe traffic and troubleshoot. Save activities as .pkt files.</p></div><div class="pt-banner-actions"><a class="button button-primary" href="packet-tracer.html">User guide</a><a class="button button-secondary" href="https://www.netacad.com/resources/lab-downloads" target="_blank" rel="noopener">Cisco download</a><a class="button button-secondary" href="lab-ccna-domaine-3-fr.html">Practical lab /50</a></div></div></section>
+<section class="learning-hero"><div class="container course"><p class="eyebrow">CCNA 200-301 · VERSION 2.0 · DOMAIN 3 · 20%</p><h1>IP Routing</h1><p>Interpret routing tables, troubleshoot IPv4/IPv6 static routes, configure single-area OSPFv2/OSPFv3, and interpret FHRP operational status.</p><p><a href="ccna-domaine-3-cours-fr.html">🇫🇷 Français</a> · <a href="ccna-domain-3-course-en.html">🇬🇧 English</a></p></div></section>
+<section class="section"><div class="container course">
+<article class="lesson"><h2>3.1 Interpret a routing table</h2><p>A routing entry identifies the route source, prefix and mask/length, administrative distance, metric and next hop. The router first uses longest prefix match; route-selection criteria apply when multiple candidate routes exist. The default route is used when no more-specific route matches.</p><pre><code>show ip route
 show ipv6 route
-show ip interface brief</code></pre></article><article class="lesson"><h2>3.2 Router forwarding decision</h2><p>The router reads the destination IP, selects the most specific route, identifies the next hop and exit interface, resolves Layer 2, then re-encapsulates the packet. IP addresses normally remain unchanged; MAC addresses change at each hop.</p><h3>IOS commands</h3><pre><code>show ip route
-show arp
-show ipv6 neighbors
-traceroute 192.0.2.10</code></pre></article><article class="lesson"><h2>3.3 IPv4/IPv6 static routing</h2><p>Static routes are manually configured. A default route is a last resort. A floating static route uses a higher administrative distance as a backup.</p><h3>IOS commands</h3><pre><code>ip route 192.168.2.0 255.255.255.0 10.0.0.2
-ip route 0.0.0.0 0.0.0.0 10.0.0.2
+show ip route 192.0.2.10
+show ip protocols</code></pre><p>Common codes: C = connected, L = local, S = static, O = OSPF. Administrative distance and metric are different concepts.</p></article>
+<article class="lesson"><h2>3.2 Troubleshoot IPv4 and IPv6 static routing</h2><p>The v2.0 blueprint explicitly requires static-route troubleshooting. Check the prefix, mask or prefix length, next hop, exit interface, link state, return route and IPv6 routing enablement. Recognize default, network, host and floating static routes (a floating route uses a higher administrative distance as a backup).</p><pre><code>! IPv4 network, default and host routes
+ip route 192.168.20.0 255.255.255.0 10.0.12.2
+ip route 0.0.0.0 0.0.0.0 10.0.12.2
+ip route 192.168.20.10 255.255.255.255 10.0.12.2
+! IPv6
 ipv6 unicast-routing
-ipv6 route 2001:db8:2::/64 2001:db8:1::2
-ipv6 route ::/0 2001:db8:1::2</code></pre></article><article class="lesson"><h2>3.4 Single-area OSPFv2</h2><p>OSPF is a link-state dynamic routing protocol. Hello packets discover neighbors; SPF calculates best paths. Router IDs must be unique. Area 0 is the backbone. Process IDs are locally significant; wildcard masks invert subnet masks. DR/BDR election occurs on broadcast multiaccess Ethernet, not point-to-point links. Area and timers must be compatible.</p><h3>IOS commands</h3><pre><code>router ospf 10
- router-id 1.1.1.1
- network 10.1.1.0 0.0.0.255 area 0
- passive-interface g0/0
-show ip ospf neighbor
-show ip ospf interface brief
-show ip protocols
-show ip route ospf</code></pre></article><article class="lesson"><h2>3.5 First Hop Redundancy Protocols</h2><p>An FHRP provides a virtual gateway. If the active router fails, a standby router can take over. HSRP is Cisco, VRRP is an open standard, and GLBP is a Cisco load-balancing option. The goal is default-gateway continuity.</p><h3>IOS commands</h3><pre><code>show standby brief
-show vrrp brief
-show glbp brief</code></pre></article><article class="lesson"><h2>Packet Tracer lab — Three routers</h2><p>Build R1—R2—R3. LANs: 192.168.10.0/24, 192.168.20.0/24, 192.168.30.0/24. Transit links: 10.0.12.0/30 and 10.0.23.0/30. Configure interfaces and static routes so every LAN can reach the others. Verify with show ip route and ping. Remove static routes and configure OSPF process 10 in Area 0 with unique Router IDs.</p><pre><code>router ospf 10
+ipv6 route 2001:db8:20::/64 2001:db8:12::2
+ipv6 route ::/0 2001:db8:12::2
+! Verification
+show ip route
+show ipv6 route
+ping 192.168.20.10
+traceroute 192.168.20.10</code></pre><p class="note">If a route is present but traffic fails, also check the return path, ACLs, interface addressing and Layer 2 resolution.</p></article>
+<article class="lesson"><h2>3.3 Configure single-area OSPFv2 for IPv4 and OSPFv3 for IPv6</h2><p>Configure OSPFv2 for IPv4 and OSPFv3 for IPv6 in a single area. Required concepts include neighbor adjacencies (excluding authentication), point-to-point links, broadcast networks with DR/BDR selection, and Router ID. Parameters required for adjacency must be consistent. On a broadcast network, priority and Router ID influence DR/BDR election; point-to-point links do not elect a DR/BDR.</p><pre><code>! OSPFv2 — basic example
+router ospf 10
  router-id 1.1.1.1
  network 10.0.12.0 0.0.0.3 area 0
  network 192.168.10.0 0.0.0.255 area 0
- passive-interface g0/0</code></pre><ol><li>Interfaces are up/up and correctly addressed.</li><li>Expected neighbors appear in show ip ospf neighbor.</li><li>Remote routes appear with O in show ip route.</li><li>A PC on LAN-A can ping a PC on LAN-C.</li></ol><p><strong>Troubleshooting:</strong> Check IP addressing, reachability, Area ID, Hello/Dead timers, network type and passive-interface settings.</p></article><p><a class="button button-primary" href="quiz-ccna-domain-3-en.html">Take Domain 3 quiz →</a></p></div></section></main><footer class="site-footer"><div class="container footer-content"><strong>Hyacinthe TPH Training</strong></div></footer></body></html>
+ passive-interface g0/0
+show ip ospf neighbor
+show ip ospf interface brief
+show ip route ospf
+
+! OSPFv3 — IOS XE example (syntax depends on platform)
+ipv6 unicast-routing
+router ospfv3 10
+ router-id 1.1.1.1
+interface g0/1
+ ospfv3 10 ipv6 area 0
+show ospfv3 neighbor
+show ipv6 route ospf</code></pre><p>To troubleshoot an adjacency, check addressing, area, network type, timers, Router ID, interface state and OSPF interface configuration.</p></article>
+<article class="lesson"><h2>3.4 Interpret First Hop Redundancy Protocol (FHRP) operational status</h2><p>FHRPs provide default-gateway continuity through a virtual IP address. The v2.0 blueprint requires interpreting HSRP and VRRP operational status. Identify the active/master router, standby/backup router, group, priority and virtual address; decide whether gateway redundancy is operating correctly.</p><pre><code>show standby brief
+show standby
+show vrrp brief
+show vrrp</code></pre><p>HSRP is historically associated with Cisco; VRRP is a standard. Focus on reading operational states and command output, not only definitions.</p></article>
+<article class="lesson"><h2>Packet Tracer lab — routing and gateway redundancy</h2><p>Build three routers R1—R2—R3 with three LANs and two transit links. First interpret routing tables. Configure IPv4/IPv6 static routes and introduce an incorrect next hop or mask to troubleshoot. Replace static routing with single-area OSPFv2; observe neighbors and learned routes. Finally, study a redundant-gateway topology and interpret HSRP/VRRP output (if Packet Tracer does not simulate every command, use the sample output supplied in the task).</p><ol><li>Justify route selection from prefix, next hop, administrative distance and metric.</li><li>Identify and correct an incorrect static route.</li><li>Establish the expected OSPF adjacency and explain a non-operational state.</li><li>Interpret active/standby or master/backup roles in FHRP output.</li></ol></article>
+<p><a class="button button-primary" href="quiz-ccna-domain-3-en.html">Take Domain 3 quiz →</a> <a class="button button-secondary" href="lab-ccna-domaine-3-fr.html">Practical lab /50</a></p></div></section></main><footer class="site-footer"><div class="container footer-content"><strong>Hyacinthe TPH Training</strong></div></footer></body></html>
