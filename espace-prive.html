@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#071a3a">
+<title>Espace personnel | Hyacinthe TPH Training</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js" defer></script>
+<script src="espace-prive.js" defer></script>
+<style>
+.private-wrap{max-width:980px;margin:48px auto;padding:0 20px}.private-card{padding:24px;margin:18px 0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#112b4d,#0d203d)}.private-lesson{padding:18px;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:#091a31}.private-lesson pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:var(--muted);line-height:1.75}.private-status{padding:14px;border-radius:10px;background:#102748;margin:18px 0}.private-status[data-kind="error"]{background:#4b1d25;color:#ffe3e3}.private-status[data-kind="success"]{background:#123d2a;color:#d9ffe8}.private-actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><nav class="main-nav"><a href="apprendre.html">Parcours</a><a href="connexion.html">Connexion</a></nav></div></header>
+<main class="private-wrap"><p class="eyebrow">ESPACE PERSONNEL · FONDATEUR</p><h1>Mes cours privés</h1><p class="hero-copy">Ces contenus sont récupérés depuis Supabase après authentification. L'accès aux données est contrôlé par les politiques RLS de la base.</p>
+<div class="private-actions"><a class="button button-secondary" href="connexion.html">Page de connexion</a><button class="button button-secondary" id="logout-button" type="button" hidden>Se déconnecter</button></div>
+<p id="private-status" class="private-status" role="status" aria-live="polite">Vérification de la session…</p>
+<div id="private-courses" hidden></div>
+</main><footer class="site-footer"><div class="container footer-content"><strong>Hyacinthe TPH Training</strong><span>Contenus personnels — accès réservé.</span></div></footer>
+</body></html>
