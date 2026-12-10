@@ -6,6 +6,7 @@
   const loginButton = document.getElementById("login-button");
   const logoutButton = document.getElementById("logout-button");
   const privateStatus = document.getElementById("private-status");
+  const privateAreaLink = document.getElementById("private-area-link");
 
   function message(el, text, kind) {
     if (!el) return;
@@ -35,12 +36,14 @@
     if (!session) {
       message(status, "Tu n'es pas connecté. Connecte-toi avec ton compte Hyacinthe TPH Training.", "info");
       if (logoutButton) logoutButton.hidden = true;
+      if (privateAreaLink) privateAreaLink.hidden = true;
       message(privateStatus, "Accès privé non vérifié.", "info");
       return;
     }
 
     message(status, "Connecté avec : " + session.user.email, "success");
     if (logoutButton) logoutButton.hidden = false;
+    if (privateAreaLink) privateAreaLink.hidden = true;
 
     const { data, error: accessError } = await client
       .from("ditic_access")
@@ -51,7 +54,8 @@
     if (accessError) {
       message(privateStatus, "Connexion réussie, mais vérification des droits impossible. Vérifie la table ditic_access et ses politiques RLS : " + accessError.message, "error");
     } else if (data) {
-      message(privateStatus, "Accès D.I.T.I.C. autorisé pour ce compte. Les contenus privés doivent être chargés depuis les tables Supabase protégées par RLS.", "success");
+      message(privateStatus, "Accès personnel autorisé pour ce compte. Les cours privés sont chargés depuis Supabase avec les protections RLS.", "success");
+      if (privateAreaLink) privateAreaLink.hidden = false;
     } else {
       message(privateStatus, "Compte connecté, mais aucun droit D.I.T.I.C. n'est associé à ce compte.", "error");
     }
