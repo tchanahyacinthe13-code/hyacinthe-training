@@ -27,7 +27,7 @@
       const card=el("section","private-card");card.append(el("h2","",mod.title));card.append(el("p","",mod.description));
       const {data:lessons,error:lessonError}=await client.from("ditic_lessons").select("title,content_md,position").eq("module_id",mod.id).eq("is_published",true).order("position");
       if(lessonError){card.append(el("p","private-status", "Erreur de chargement des leçons : "+lessonError.message));}
-      else for(const lesson of lessons||[]){const article=el("article","private-lesson");article.append(el("h3","",lesson.title));const pre=el("pre","",lesson.content_md);article.append(pre);card.append(article);}
+      else for(const lesson of lessons||[]){const article=el("article","private-lesson");article.append(el("h3","",lesson.title));const pre=el("pre","",lesson.content_md.replace(/\\n/g,"\n"));article.append(pre);card.append(article);}
       list.append(card);
     }
     list.hidden=false;say("Accès autorisé. Tes cours personnels sont chargés depuis Supabase.","success");
