@@ -168,6 +168,26 @@
     </section>
   </main>
 
+  <aside class="mini-christmas" aria-label="Petit décor de Noël">
+    <span class="mini-christmas-title">Joyeux Noël</span>
+    <div class="mini-tree-scene" aria-hidden="true">
+      <span class="mini-star">✦</span>
+      <span class="mini-tree tree-one"></span><span class="mini-tree tree-two"></span><span class="mini-tree tree-three"></span>
+      <span class="mini-trunk"></span>
+      <span class="mini-ornament ornament-one"></span><span class="mini-ornament ornament-two"></span><span class="mini-ornament ornament-three"></span>
+      <span class="mini-light light-one"></span><span class="mini-light light-two"></span><span class="mini-light light-three"></span>
+      <span class="mini-snowball snowball-one"></span><span class="mini-snowball snowball-two"></span>
+      <span class="mini-gift" id="mini-christmas-gift"><i></i><b></b></span>
+    </div>
+  </aside>
+  <script>
+    (function(){
+      var now=new Date(), month=now.getMonth(), day=now.getDate();
+      var gift=document.getElementById('mini-christmas-gift');
+      if(gift && ((month===11 && day>=24) || month===0)) gift.classList.add('is-visible');
+    })();
+  </script>
+
   <footer class="site-footer">
     <div class="container footer-content">
       <p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p>
