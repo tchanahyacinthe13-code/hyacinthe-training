@@ -204,3 +204,43 @@
   .dovv-title-tag { margin:8px 0 0; font-size:.52em; }
 }
 @media(prefers-reduced-motion:reduce) { .brand-garland::before { animation:none; } }
+
+
+/* Petit tableau de Noël discret, fixé dans un coin sans gêner la navigation */
+.mini-christmas {
+  position:fixed; right:14px; bottom:14px; z-index:40; width:112px; height:142px;
+  border:1px solid rgba(255,230,170,.48); border-radius:16px;
+  background:linear-gradient(155deg,rgba(8,38,55,.94),rgba(8,24,48,.96));
+  box-shadow:0 8px 26px rgba(0,0,0,.28),inset 0 0 18px rgba(65,190,132,.12);
+  overflow:hidden; pointer-events:none;
+}
+.mini-christmas-title {
+  display:block; padding-top:8px; text-align:center; color:#ffe8a6;
+  font:700 10px/1.2 system-ui,sans-serif; letter-spacing:.08em;
+  text-shadow:0 0 8px rgba(255,211,105,.75);
+}
+.mini-tree-scene { position:relative; height:116px; }
+.mini-star { position:absolute; top:3px; left:51px; color:#ffe58a; font-size:16px; text-shadow:0 0 9px #ffe58a; animation:mini-twinkle 1.5s ease-in-out infinite alternate; }
+.mini-tree { position:absolute; left:50%; transform:translateX(-50%); width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #176b43; filter:drop-shadow(0 2px 2px #031b14); }
+.tree-one { --w:17px;--h:27px;top:19px;border-bottom-color:#237d4d; }
+.tree-two { --w:25px;--h:35px;top:32px;border-bottom-color:#176b43; }
+.tree-three { --w:33px;--h:39px;top:47px;border-bottom-color:#105538; }
+.mini-trunk { position:absolute; top:83px; left:51px; width:10px;height:12px;background:#80512d;border-radius:2px; }
+.mini-ornament,.mini-light { position:absolute; width:5px;height:5px;border-radius:50%; z-index:2; }
+.ornament-one { top:42px;left:39px;background:#e34d5b;box-shadow:0 0 6px #ff6977; }
+.ornament-two { top:59px;left:65px;background:#f4d36e;box-shadow:0 0 6px #ffe58a; }
+.ornament-three { top:72px;left:43px;background:#72c8ff;box-shadow:0 0 6px #72c8ff; }
+.light-one { top:34px;left:61px;background:#ffe58a;animation:mini-twinkle .9s infinite alternate; }
+.light-two { top:66px;left:31px;background:#ff7580;animation:mini-twinkle 1.2s infinite alternate; }
+.light-three { top:77px;left:68px;background:#a6f0bc;animation:mini-twinkle 1.05s infinite alternate; }
+.mini-snowball { position:absolute; width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0 18%,#d9f1ff 65%,#9fc8e0 100%);box-shadow:0 0 7px #d8f5ff; }
+.snowball-one { top:88px;left:22px; }.snowball-two { top:91px;right:17px;width:7px;height:7px; }
+.mini-gift { position:absolute; display:none; left:45px; top:91px; width:25px;height:18px;border-radius:2px;background:#c83d4b;box-shadow:0 2px 5px #061b20; }
+.mini-gift.is-visible { display:block; animation:gift-arrive .8s cubic-bezier(.2,.8,.3,1) both; }
+.mini-gift::before { content:"";position:absolute;left:10px;top:0;width:5px;height:100%;background:#f4d36e; }
+.mini-gift::after { content:"";position:absolute;left:7px;top:-5px;width:11px;height:7px;border:2px solid #f4d36e;border-radius:9px 9px 2px 2px; }
+.mini-gift i { position:absolute;left:0;top:-3px;width:25px;height:4px;background:#e85a65;border-radius:2px; }
+@keyframes mini-twinkle { from{opacity:.55;filter:brightness(.85)} to{opacity:1;filter:brightness(1.5) drop-shadow(0 0 4px currentColor)} }
+@keyframes gift-arrive { from{opacity:0;transform:translateY(-12px) scale(.65)} to{opacity:1;transform:translateY(0) scale(1)} }
+@media(max-width:480px) { .mini-christmas { right:8px;bottom:8px;width:88px;height:116px;transform:scale(.9);transform-origin:bottom right; } .mini-christmas-title{font-size:9px}.mini-tree-scene{height:91px}.mini-star{left:39px}.mini-gift{top:90px;left:32px}.mini-trunk{left:39px} }
+@media(prefers-reduced-motion:reduce) { .mini-star,.mini-light,.mini-gift.is-visible { animation:none; } }
