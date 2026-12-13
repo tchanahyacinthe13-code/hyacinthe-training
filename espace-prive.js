@@ -20,7 +20,7 @@
     if(!access){say("Ce compte ne possède pas l’autorisation d’accès à l’espace personnel.","error");return;}
     const {data:modules,error:moduleError}=await client.from("ditic_modules").select("id,slug,title,description,position").eq("is_published",true).order("position");
     if(moduleError){say("Lecture des cours impossible : "+moduleError.message+". Vérifie la migration SQL et les politiques RLS.","error");return;}
-    const personal=(modules||[]).filter(m=>["cables-pour-hyacinthe","videosurveillance-terrain-hyacinthe"].includes(m.slug));
+    const personal=(modules||[]).filter(m=>["cables-pour-hyacinthe","videosurveillance-terrain-hyacinthe","cameras-indoor-outdoor-hyacinthe"].includes(m.slug));
     if(!personal.length){say("Aucun cours personnel publié pour le moment. Exécute la migration SQL indiquée dans le dépôt GitHub.","info");return;}
     list.replaceChildren();
     for(const mod of personal){
