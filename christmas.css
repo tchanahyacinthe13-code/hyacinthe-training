@@ -18,10 +18,7 @@
   font-weight: 750;
   letter-spacing: .025em;
 }
-.christmas-ribbon > * {
-  position: relative;
-  z-index: 2;
-}
+.christmas-ribbon > * { position: relative; z-index: 2; }
 .christmas-ribbon::before,
 .christmas-ribbon::after {
   content: "";
@@ -63,38 +60,85 @@
   box-shadow: 0 0 0 3px rgba(185,35,53,.2), 0 0 24px rgba(244,212,119,.25);
 }
 .hero {
+  position: relative;
+  isolation: isolate;
   background:
-    radial-gradient(circle at 12% 12%, rgba(185,35,53,.16), transparent 23%),
+    radial-gradient(circle at 12% 12%, rgba(185,53,65,.16), transparent 23%),
     radial-gradient(circle at 88% 30%, rgba(23,107,74,.24), transparent 35%),
     radial-gradient(ellipse at 80% 30%, rgba(20,118,220,.2), transparent 38%),
     linear-gradient(135deg, #0c2850, #08162e 68%);
 }
+/* Neige animée et jeux de lumière dans la grande bannière d'accueil */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .76;
+  background-image:
+    radial-gradient(2px 2px at 24px 36px, rgba(255,255,255,.95) 98%, transparent),
+    radial-gradient(3px 3px at 115px 92px, rgba(220,242,255,.9) 98%, transparent),
+    radial-gradient(2px 2px at 205px 18px, rgba(255,255,255,.8) 98%, transparent),
+    radial-gradient(2px 2px at 72px 155px, rgba(255,255,255,.8) 98%, transparent),
+    linear-gradient(115deg, transparent 25%, rgba(117,202,255,.08) 43%, rgba(255,231,162,.16) 50%, rgba(117,202,255,.08) 57%, transparent 75%);
+  background-size: 240px 190px, 240px 190px, 240px 190px, 240px 190px, 240% 100%;
+  background-repeat: repeat, repeat, repeat, repeat, no-repeat;
+  animation: tph-hero-snow 16s linear infinite, tph-light-sweep 12s ease-in-out infinite alternate;
+}
+.hero-content { position: relative; z-index: 1; }
 .hero::before {
   content: "✦  ✧  ❄  ✧  ✦";
   position: absolute;
   top: 24px;
   right: max(24px, calc((100vw - 1120px) / 2));
-  color: rgba(255,227,154,.72);
+  z-index: 1;
+  color: rgba(255,227,154,.85);
   font-size: 1.1rem;
   letter-spacing: .7rem;
   pointer-events: none;
+  text-shadow: 0 0 12px rgba(255,227,154,.85), 0 0 28px rgba(117,202,255,.7);
+  animation: tph-star-glow 3.5s ease-in-out infinite alternate;
 }
-.button-primary {
-  background: linear-gradient(135deg, #ffe7a2, #e7bd55);
+.brand-visual {
+  position: relative;
+  filter:
+    drop-shadow(0 0 10px rgba(117,202,255,.35))
+    drop-shadow(0 0 24px rgba(255,227,154,.2));
+  animation: tph-brand-glow 5s ease-in-out infinite alternate;
 }
+.button-primary { background: linear-gradient(135deg, #ffe7a2, #e7bd55); }
 .feature-card.featured { border-color: rgba(23,107,74,.8); }
 .site-footer { border-top: 2px solid rgba(185,35,53,.65); }
+
 @keyframes tph-banner-snow {
   from { transform: translate3d(0, -20%, 0); }
   to { transform: translate3d(-25px, 80%, 0); }
 }
+@keyframes tph-hero-snow {
+  from { background-position: 0 -190px, 40px -220px, 90px -160px, 140px -250px, -110% 0; }
+  to { background-position: 40px 190px, 5px 220px, 120px 160px, 100px 250px, 110% 0; }
+}
+@keyframes tph-light-sweep {
+  from { filter: brightness(.96); }
+  to { filter: brightness(1.12); }
+}
+@keyframes tph-star-glow {
+  from { opacity: .58; text-shadow: 0 0 7px rgba(255,227,154,.5); }
+  to { opacity: 1; text-shadow: 0 0 16px rgba(255,227,154,1), 0 0 30px rgba(117,202,255,.8); }
+}
+@keyframes tph-brand-glow {
+  from { filter: drop-shadow(0 0 8px rgba(117,202,255,.25)) drop-shadow(0 0 15px rgba(255,227,154,.12)); }
+  to { filter: drop-shadow(0 0 17px rgba(117,202,255,.55)) drop-shadow(0 0 28px rgba(255,227,154,.32)); }
+}
 @media (max-width: 640px) {
   .christmas-ribbon { padding: 9px 12px; font-size: .82rem; }
   .hero::before { right: 18px; top: 12px; font-size: .85rem; letter-spacing: .35rem; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .christmas-ribbon span { text-shadow: 0 0 12px rgba(255,227,154,.35); }
+  .hero::after { opacity: .58; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .christmas-ribbon::before, .christmas-ribbon::after { animation: none; }
+  .christmas-ribbon::before, .christmas-ribbon::after,
+  .hero::after, .hero::before, .brand-visual {
+    animation: none !important;
+  }
 }
