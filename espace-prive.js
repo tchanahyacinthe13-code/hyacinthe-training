@@ -12,7 +12,7 @@
     say("Vérification de la session…");
     const {data:{session},error}=await client.auth.getSession();
     if(error){say("Erreur de session : "+error.message,"error");return;}
-    if(!session){say("Connexion requise. Cette zone n’est pas accessible sans compte autorisé.","error");list.hidden=true;return;}
+    if(!session){list.hidden=true;window.location.replace("connexion.html?next=espace-prive.html");return;}
     logout.hidden=false;
     say("Session ouverte. Vérification de ton autorisation personnelle…");
     const {data:access,error:accessError}=await client.from("ditic_access").select("user_id").eq("user_id",session.user.id).maybeSingle();
