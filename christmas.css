@@ -161,3 +161,46 @@
 }
 @keyframes tph-logo-snow { from {background-position:0 -170px} to {background-position:0 340px} }
 @media(max-width:640px){.brand-visual-wrap{margin-bottom:30px}.brand-snow{border-radius:12px}}
+
+
+/* Guirlande de sapin et petites ampoules autour du visuel TPH */
+.brand-visual-wrap { margin-top:22px; }
+.brand-garland {
+  position:absolute; inset:-19px; z-index:2; pointer-events:none; border-radius:25px;
+  background:
+    radial-gradient(ellipse 10px 5px at 10px 7px,#237c48 95%,transparent 100%) 0 0/25px 17px repeat-x,
+    radial-gradient(ellipse 10px 5px at 10px 7px,#1b683e 95%,transparent 100%) 0 100%/25px 17px repeat-x,
+    radial-gradient(ellipse 5px 10px at 7px 10px,#237c48 95%,transparent 100%) 0 0/17px 25px repeat-y,
+    radial-gradient(ellipse 5px 10px at 7px 10px,#1b683e 95%,transparent 100%) 100% 0/17px 25px repeat-y;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));
+}
+.brand-garland::before {
+  content:""; position:absolute; inset:-2px; border-radius:inherit;
+  background:
+    radial-gradient(circle at 8% 0%,#ffe58a 0 3px,transparent 4px),
+    radial-gradient(circle at 24% 0%,#ff5968 0 3px,transparent 4px),
+    radial-gradient(circle at 41% 0%,#ffe58a 0 3px,transparent 4px),
+    radial-gradient(circle at 59% 0%,#83e6ad 0 3px,transparent 4px),
+    radial-gradient(circle at 76% 0%,#ffe58a 0 3px,transparent 4px),
+    radial-gradient(circle at 92% 0%,#ff5968 0 3px,transparent 4px),
+    radial-gradient(circle at 8% 100%,#ff5968 0 3px,transparent 4px),
+    radial-gradient(circle at 27% 100%,#ffe58a 0 3px,transparent 4px),
+    radial-gradient(circle at 50% 100%,#83e6ad 0 3px,transparent 4px),
+    radial-gradient(circle at 73% 100%,#ffe58a 0 3px,transparent 4px),
+    radial-gradient(circle at 92% 100%,#ff5968 0 3px,transparent 4px);
+  animation:tph-garland-lights 2.4s ease-in-out infinite alternate;
+}
+@keyframes tph-garland-lights {
+  from { opacity:.65; filter:drop-shadow(0 0 2px rgba(255,220,130,.5)); }
+  to { opacity:1; filter:drop-shadow(0 0 7px rgba(255,220,130,.95)); }
+}
+.dovv-title-tag {
+  display:inline-block; vertical-align:middle; margin-left:10px; padding:5px 11px;
+  border:1px solid rgba(244,212,119,.6); border-radius:999px; background:#176b4a;
+  color:#fff4d1; font-size:.58em; letter-spacing:.02em; white-space:nowrap;
+}
+@media(max-width:640px) {
+  .brand-garland { inset:-12px; border-radius:17px; }
+  .dovv-title-tag { margin:8px 0 0; font-size:.52em; }
+}
+@media(prefers-reduced-motion:reduce) { .brand-garland::before { animation:none; } }
