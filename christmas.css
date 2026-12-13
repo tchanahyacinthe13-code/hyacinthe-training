@@ -142,3 +142,22 @@
     animation: none !important;
   }
 }
+
+/* Renforcement visible de la neige sur le visuel de marque */
+.brand-visual-wrap { position:relative; isolation:isolate; width:min(100%,880px); margin:0 auto 42px; }
+.brand-visual-wrap .brand-visual { width:100%; margin:0; position:relative; z-index:0; }
+.brand-snow {
+  position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; border-radius:18px;
+  background-image:
+    radial-gradient(3px 3px at 8% 12%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 22% 38%,rgba(255,255,255,.95) 98%,transparent),
+    radial-gradient(3px 3px at 39% 7%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 57% 28%,rgba(255,255,255,.95) 98%,transparent),
+    radial-gradient(3px 3px at 73% 15%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 91% 42%,rgba(255,255,255,.95) 98%,transparent);
+  background-size:100% 170px; background-repeat:repeat-y;
+  animation:tph-logo-snow 6s linear infinite;
+  filter:drop-shadow(0 0 3px rgba(255,255,255,.75));
+}
+@keyframes tph-logo-snow { from {background-position:0 -170px} to {background-position:0 340px} }
+@media(max-width:640px){.brand-visual-wrap{margin-bottom:30px}.brand-snow{border-radius:12px}}
