@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Notes techniques professionnelles temporaires : baie informatique, alimentation électrique et sonorisation.">
+<meta name="robots" content="noindex,nofollow">
+<title>Carnet de notes techniques TPH</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.notes-wrap{max-width:920px;margin:3rem auto;padding:0 1rem}.notes-card{background:#fff;border:1px solid #dbe3ef;border-radius:16px;padding:1.25rem;margin:1.2rem 0;color:#17233b}.notes-card h2{margin-top:0}.notes-card h3{margin-bottom:.35rem}.notes-alert{padding:1rem;border-left:4px solid #d59b28;background:#fff8e8;border-radius:8px}.notes-meta{color:#52627a;font-size:.92rem}.notes-wrap ul{padding-left:1.3rem}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><nav class="main-nav"><a href="index.html">Accueil</a><a href="apprendre.html">Espace apprentissage</a></nav></div></header>
+<main class="notes-wrap">
+<p class="eyebrow">CARNET DE NOTES · DOCUMENTATION TECHNIQUE</p>
+<h1>Notes techniques professionnelles TPH</h1>
+<p class="notes-meta">Publication temporaire demandée par le propriétaire. Expiration prévue : <time datetime="2026-12-15T10:25:51.272Z">15/12/2026 10:25:51 UTC</time>.</p>
+<div class="notes-alert"><strong>Information :</strong> cette page rassemble uniquement des notions techniques générales. Elle ne contient aucun projet personnel ni document confidentiel. La suppression automatique de cette page du site est programmée après la période de 24 heures ; cela ne supprime pas les copies ou l’historique GitHub.</div>
+<section class="notes-card">
+<h2>1. Baie de brassage et baie technique</h2>
+<h3>Baie de brassage</h3><p>Armoire généralement au format 19 pouces qui centralise et organise les connexions d’un réseau informatique. Elle peut accueillir des panneaux de brassage, switches, routeurs, guides-câbles et équipements d’alimentation.</p>
+<h3>Baie technique</h3><p>Armoire plus générale destinée à regrouper des équipements techniques : informatique, télécommunications, vidéosurveillance, contrôle d’accès, sonorisation et alimentation électrique.</p>
+<h3>Équipements courants</h3><ul><li><strong>Panneau de brassage (patch panel) :</strong> termine et organise les câbles venant des prises murales. Il est passif.</li><li><strong>Switch :</strong> relie les équipements d’un réseau local et commute les trames Ethernet.</li><li><strong>Routeur :</strong> achemine les paquets entre réseaux IP.</li><li><strong>Onduleur (UPS) :</strong> fournit une alimentation de secours temporaire grâce à sa batterie, selon sa capacité.</li><li><strong>Organisateur de câbles :</strong> maintient les cordons rangés et facilite la maintenance.</li></ul>
+<h3>Chaîne de raccordement simplifiée</h3><p>Ordinateur → prise RJ45 → câble horizontal → panneau de brassage → cordon de brassage → switch → routeur ou pare-feu → autres réseaux / Internet.</p><p>Le panneau de brassage ne commute pas les données : c’est le switch qui assure cette fonction.</p>
+</section>
+<section class="notes-card">
+<h2>2. Régulateur de tension</h2><p>Un régulateur de tension (AVR) corrige certaines variations de la tension électrique d’entrée afin de fournir une tension de sortie plus stable, dans les limites indiquées par le fabricant.</p>
+<ul><li>Peut corriger une sous-tension ou une surtension modérée, selon sa plage de fonctionnement.</li><li>Protège les appareils compatibles contre certaines variations de tension.</li><li>Ne fournit généralement pas d’énergie lors d’une coupure secteur, sauf s’il intègre une batterie.</li><li>Vérifier la tension, la puissance nominale (VA ou kVA), la plage d’entrée et la charge totale avant raccordement.</li></ul>
+<p><strong>Exemple :</strong> si la tension d’entrée baisse, un modèle adapté peut la corriger pour maintenir une sortie proche de la tension nominale. Il ne faut pas supposer qu’il peut corriger toute valeur anormale.</p>
+<h3>Différence avec un onduleur</h3><p>Le régulateur stabilise la tension. L’onduleur (UPS) peut aussi maintenir temporairement l’alimentation grâce à sa batterie. Certains onduleurs intègrent une régulation automatique de tension (AVR).</p>
+</section>
+<section class="notes-card">
+<h2>3. Console KVM pour baie informatique</h2><p>Une console KVM (Keyboard, Video, Mouse) regroupe généralement un écran, un clavier et un dispositif de pointage. Un commutateur KVM permet de piloter plusieurs serveurs avec un seul ensemble écran-clavier-souris.</p>
+<ul><li>Accéder directement à la console locale d’un serveur.</li><li>Voir les messages de démarrage et accéder au BIOS/UEFI.</li><li>Installer ou dépanner un système même si le réseau du serveur ne fonctionne pas.</li></ul>
+<p><strong>Attention :</strong> l’équipement décrit ensuite comme ressemblant à une table de mixage a été identifié par l’utilisateur comme une console amplifiée audio ; ce n’est donc pas la console KVM.</p>
+</section>
+<section class="notes-card">
+<h2>4. Console amplifiée de mixage audio</h2><p>Une console amplifiée de mixage combine le mélange de plusieurs sources audio et l’amplification du signal pour alimenter des haut-parleurs passifs compatibles.</p>
+<ul><li><strong>Entrées :</strong> microphones, lecteur audio, ordinateur ou autres sources compatibles.</li><li><strong>Réglages :</strong> niveau de chaque entrée, volume général et égalisation (graves/aigus), selon le modèle.</li><li><strong>Sorties :</strong> haut-parleurs ou autres équipements audio selon les connecteurs et caractéristiques.</li><li><strong>Usages au supermarché :</strong> musique d’ambiance, annonces aux clients et messages d’information.</li></ul>
+<p>Dans une installation plus vaste, des amplificateurs supplémentaires, un processeur audio et une distribution par zones peuvent être utilisés.</p>
+<h3>Sonorisation en ligne 100 V</h3><p>Les systèmes de sonorisation commerciale utilisent souvent une distribution dite 100 V avec des haut-parleurs équipés de transformateurs adaptés. Elle facilite la distribution du son sur de longues distances et vers de nombreux haut-parleurs. Il faut utiliser un amplificateur compatible, respecter la puissance totale des haut-parleurs et suivre les consignes du fabricant.</p>
+</section>
+<section class="notes-card">
+<h2>5. Terme « Spicon » à confirmer</h2><p>Le mot entendu n’a pas encore été identifié avec certitude. Il pourrait éventuellement s’agir d’un connecteur à épissure (splice-on connector) en fibre optique, mais aucune conclusion ne doit être prise sans photo ou vérification du nom exact sur l’équipement.</p>
+</section>
+<section class="notes-card">
+<h2>Rappels de sécurité et de maintenance</h2><ul><li>Ne jamais ouvrir un équipement électrique sous tension.</li><li>Ne pas dépasser la puissance nominale d’un régulateur, d’un onduleur ou d’un amplificateur.</li><li>Respecter la ventilation, la mise à la terre, le repérage des câbles et les consignes du fabricant.</li><li>Avant de débrancher un câble, identifier son origine et sa destination ; éviter toute interruption de service non autorisée.</li><li>Pour une installation audio, vérifier l’impédance ou le mode de distribution et la compatibilité des sorties avec les haut-parleurs.</li></ul>
+</section>
+<p><a class="button button-primary" href="index.html">Retour à Hyacinthe TPH Training</a></p>
+</main>
+<footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd’hui, construire demain.</span></p></div></footer>
+</body></html>
