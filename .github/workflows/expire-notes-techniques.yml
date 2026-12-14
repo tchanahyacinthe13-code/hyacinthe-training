@@ -1,0 +1,30 @@
+name: Retirer les notes techniques temporaires après 24 heures
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  expire-public-notes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Vérifier la date d’expiration et retirer la page du site
+        env:
+          EXPIRES_AT: "1797330351"
+        run: |
+          now=$(date -u +%s)
+          if [ "$now" -ge "$EXPIRES_AT" ] && [ -f "notes-techniques-temporaires.html" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git rm "notes-techniques-temporaires.html"
+            git commit -m "Retirer les notes techniques temporaires après 24 heures"
+            git push
+          else
+            echo "La page reste publiée jusqu’à l’expiration prévue."
+          fi
