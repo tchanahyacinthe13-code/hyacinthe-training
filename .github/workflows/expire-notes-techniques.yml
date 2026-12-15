@@ -24,7 +24,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git rm "notes-techniques-temporaires.html"
             sed -i '/href="notes-techniques-temporaires.html"/d' index.html
-git add index.html
+            git add index.html
             git commit -m "Retirer les notes techniques temporaires après 24 heures"
             git push
           else
