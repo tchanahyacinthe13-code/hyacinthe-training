@@ -2,7 +2,7 @@
 -- Les contenus sont servis dans l'espace D.I.T.I.C. protégé par RLS.
 BEGIN;
 INSERT INTO public.ditic_modules (slug,title,description,position,is_published)
-VALUES ('etude-cas-baie-technique-tph','Étude de cas TPH — Analyse d’une baie technique','Observation de terrain : réseau, vidéo/coaxial, alimentation, câblage, diagnostic et sécurité.',13,TRUE)
+VALUES ('etude-cas-baie-technique-tph','Étude de cas TPH — Analyse d’une baie technique','Observation de terrain : réseau, vidéo/coaxial, alimentation, câblage, diagnostic et sécurité.',(SELECT COALESCE(MAX(position),0)+1 FROM public.ditic_modules),TRUE)
 ON CONFLICT (slug) DO UPDATE SET title=EXCLUDED.title,description=EXCLUDED.description,is_published=TRUE;
 INSERT INTO public.ditic_lessons (module_id,slug,title,content_md,position,is_published)
 SELECT m.id,'etude-cas-baie-technique-tph-2026','Lire une baie technique : réseau, vidéo et alimentation',
