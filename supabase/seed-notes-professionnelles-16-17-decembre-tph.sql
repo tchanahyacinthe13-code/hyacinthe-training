@@ -5,7 +5,7 @@
 -- lecteur intégré à un All-in-One, pointeuse ZKTeco et lecteur code-barres.
 -- Les contenus sont servis via l'espace D.I.T.I.C. et ses politiques RLS.
 -- Vérifier que seul le compte de Hyacinthe figure dans public.ditic_access.
--- Réexécutable : les modules et leçons utilisent des slugs avec ON CONFLICT.
+-- Les modules et leçons utilisent des slugs avec ON CONFLICT pour faciliter la réexécution.
 BEGIN;
 
 
@@ -15,7 +15,7 @@ BEGIN;
 
 -- Étude de cas TPH. À exécuter dans Supabase SQL Editor après ditic-schema.sql.
 -- Les contenus sont servis dans l'espace D.I.T.I.C. protégé par RLS.
-BEGIN;
+
 INSERT INTO public.ditic_modules (slug,title,description,position,is_published)
 VALUES ('etude-cas-baie-technique-tph','Étude de cas TPH — Analyse d’une baie technique','Observation de terrain : réseau, vidéo/coaxial, alimentation, câblage, diagnostic et sécurité.',(SELECT COALESCE(MAX(position),0)+1 FROM public.ditic_modules),TRUE)
 ON CONFLICT (slug) DO UPDATE SET title=EXCLUDED.title,description=EXCLUDED.description,is_published=TRUE;
@@ -363,8 +363,6 @@ ON CONFLICT (slug) DO UPDATE SET module_id=EXCLUDED.module_id,title=EXCLUDED.tit
 -- Ce script publie uniquement ce module et cette leçon dans l'espace D.I.T.I.C. autorisé.
 -- Il ne modifie aucune page publique ni les autres modules.
 
-BEGIN;
-
 WITH module_row AS (
   INSERT INTO public.ditic_modules (slug, title, description, position, is_published)
   VALUES (
@@ -586,8 +584,6 @@ ON CONFLICT (slug) DO UPDATE
 -- À exécuter dans le SQL Editor du projet Supabase déjà relié au site.
 -- Ajoute une leçon au module de caisse existant ; ne supprime et ne remplace aucune autre leçon.
 -- La leçon reste privée via les politiques RLS D.I.T.I.C. déjà configurées.
-
-BEGIN;
 
 WITH module_row AS (
   INSERT INTO public.ditic_modules (slug, title, description, position, is_published)
@@ -918,7 +914,6 @@ ON CONFLICT (slug) DO UPDATE
 -- Hyacinthe TPH Training — cours privés : pointeuse biométrique et lecteur code-barres
 -- À exécuter une seule fois dans Supabase > SQL Editor du projet lié à la plateforme.
 -- Les cours sont stockés dans les tables DITIC privées. L'accès dépend de ditic_access et des politiques RLS.
-BEGIN;
 
 INSERT INTO public.ditic_modules (slug,title,description,position,is_published)
 VALUES ('pointeuse-biometrique-zkteco-tph','Équipements électroniques — Pointeuse biométrique ZKTeco','Identification biométrique, pointage, composants, alimentation, réseau, configuration et maintenance.',(SELECT COALESCE(MAX(position),0)+1 FROM public.ditic_modules),TRUE)
