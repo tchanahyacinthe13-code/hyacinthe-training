@@ -214,6 +214,162 @@ WHERE prix &gt; 1000;</code></pre>
         </ol>
       </article>
 
+
+      <article class="ditic-card">
+        <h2>11. Comprendre le circuit complet d'une vente informatisée</h2>
+        <p>Imagine une caisse de supermarché. Le caissier scanne un code-barres. Le lecteur transmet le code à l'application POS. L'application recherche l'article dans les données produits, récupère sa désignation et son prix, calcule le total, enregistre la vente puis demande à l'imprimante de produire le ticket.</p>
+        <ol>
+          <li><strong>Lecteur :</strong> capture le code-barres et transmet les caractères à la caisse, souvent comme un clavier.</li>
+          <li><strong>Application POS :</strong> reçoit le code, applique les règles de vente et affiche l'article.</li>
+          <li><strong>Base de données :</strong> fournit les informations de l'article et enregistre la transaction.</li>
+          <li><strong>Réseau :</strong> transporte les échanges si le serveur est distant.</li>
+          <li><strong>Imprimante :</strong> reçoit les données du ticket et les imprime.</li>
+        </ol>
+        <p>Si le scanner s'allume mais que l'article n'apparaît pas, ne conclus pas immédiatement que le scanner est défectueux. Vérifie le code lu, la configuration du lecteur, l'existence de l'article dans le catalogue, la connexion au serveur et les messages de l'application.</p>
+      </article>
+
+      <article class="ditic-card">
+        <h2>12. Savoir lire des requêtes SQL simples</h2>
+        <p>Pour les exercices, imagine une table fictive <code>produits</code> avec quatre colonnes : <code>id_produit</code>, <code>nom</code>, <code>prix</code> et <code>stock</code>. Toutes les manipulations ci-dessous doivent être réalisées dans une base de laboratoire, jamais sur une base réelle sans autorisation écrite, sauvegarde et procédure de changement.</p>
+        <h3>Lire toutes les lignes</h3>
+        <pre class="sql-example"><code>SELECT * FROM produits;</code></pre>
+        <p><code>SELECT</code> demande des données, <code>*</code> signifie toutes les colonnes, <code>FROM</code> indique la table source et le point-virgule termine l'instruction dans de nombreux outils SQL.</p>
+        <h3>Ne lire que certaines colonnes</h3>
+        <pre class="sql-example"><code>SELECT nom, prix FROM produits;</code></pre>
+        <p>Cette requête affiche uniquement le nom et le prix. C'est souvent préférable à <code>*</code>, car on ne récupère que les informations utiles.</p>
+        <h3>Filtrer les résultats</h3>
+        <pre class="sql-example"><code>SELECT nom, prix
+FROM produits
+WHERE prix &gt; 3000;</code></pre>
+        <p><code>WHERE</code> filtre les lignes : seuls les produits dont le prix est supérieur à 3 000 sont retournés.</p>
+        <h3>Trier les résultats</h3>
+        <pre class="sql-example"><code>SELECT nom, prix
+FROM produits
+ORDER BY prix ASC;</code></pre>
+        <p><code>ORDER BY</code> trie les résultats. <code>ASC</code> signifie ordre croissant ; <code>DESC</code> signifie ordre décroissant.</p>
+        <h3>Ajouter un produit fictif</h3>
+        <pre class="sql-example"><code>INSERT INTO produits (id_produit, nom, prix, stock)
+VALUES (104, 'Clé USB 32 Go', 5000, 18);</code></pre>
+        <p><code>INSERT INTO</code> ajoute une ligne. Les colonnes et les valeurs doivent correspondre dans le même ordre et respecter les types attendus.</p>
+        <h3>Modifier une valeur : attention à WHERE</h3>
+        <pre class="sql-example"><code>UPDATE produits
+SET prix = 7000
+WHERE id_produit = 101;</code></pre>
+        <p><code>UPDATE</code> modifie une table, <code>SET</code> indique la nouvelle valeur et <code>WHERE</code> cible le produit identifié. Sans <code>WHERE</code>, tu risques de modifier tous les produits.</p>
+        <h3>Supprimer une ligne de test</h3>
+        <pre class="sql-example"><code>DELETE FROM produits
+WHERE id_produit = 104;</code></pre>
+        <p>Sans <code>WHERE</code>, cette instruction peut supprimer toutes les lignes de la table. Vérifie toujours la condition avec un <code>SELECT</code> avant une modification ou suppression.</p>
+        <h3>Comprendre JOIN</h3>
+        <p>Une jointure relie des informations réparties dans plusieurs tables. Par exemple, une table <code>commandes</code> peut contenir un identifiant client. Une jointure avec la table <code>clients</code> permet d'afficher une commande avec le nom du client correspondant. Tu dois d'abord comprendre les clés primaires et étrangères avant d'écrire des jointures.</p>
+      </article>
+
+      <article class="ditic-card">
+        <h2>13. Sauvegarde, restauration et continuité de service</h2>
+        <p>Une sauvegarde est une copie récupérable des données ou configurations. Une restauration consiste à remettre ces éléments en service à partir d'une copie. Copier un fichier n'est pas suffisant : il faut contrôler la réussite de la sauvegarde et tester régulièrement la restauration.</p>
+        <ul>
+          <li><strong>Fréquence :</strong> déterminer avec le responsable à quelle fréquence les données changent et doivent être protégées.</li>
+          <li><strong>Rétention :</strong> définir combien de temps conserver les copies.</li>
+          <li><strong>Protection :</strong> limiter les accès, protéger les supports et séparer les sauvegardes du système principal.</li>
+          <li><strong>Test :</strong> restaurer dans un environnement isolé et vérifier que les données sont lisibles et cohérentes.</li>
+          <li><strong>RPO :</strong> quantité maximale de données que l'organisation accepte de perdre, exprimée en durée.</li>
+          <li><strong>RTO :</strong> durée cible pour remettre le service en fonctionnement après une interruption.</li>
+        </ul>
+        <p>Exemple pédagogique : si le RPO défini est de quatre heures, l'organisation cherche à limiter la perte de données à une période maximale de quatre heures. Si le RTO est de deux heures, le service doit viser un rétablissement dans ce délai. Les valeurs réelles sont fixées par l'organisation, pas devinées par le technicien.</p>
+      </article>
+
+      <article class="ditic-card">
+        <h2>14. Méthode professionnelle de dépannage en sept étapes</h2>
+        <ol>
+          <li><strong>Décrire :</strong> noter le message d'erreur, le poste concerné et le moment d'apparition.</li>
+          <li><strong>Délimiter :</strong> déterminer si un seul utilisateur, un poste, plusieurs caisses ou tout le service est touché.</li>
+          <li><strong>Collecter :</strong> relever les faits utiles : voyants, connectivité, changements récents, journaux et disponibilité des services.</li>
+          <li><strong>Formuler une hypothèse :</strong> choisir une cause possible à tester, sans présenter une supposition comme un fait.</li>
+          <li><strong>Tester sans risque :</strong> effectuer un test réversible et autorisé, en préservant les données.</li>
+          <li><strong>Corriger et vérifier :</strong> appliquer la correction autorisée, puis refaire le test fonctionnel avec l'utilisateur.</li>
+          <li><strong>Documenter :</strong> noter le symptôme, la cause confirmée, les actions, les résultats et les recommandations.</li>
+        </ol>
+        <div class="ditic-callout"><strong>Cas pratique :</strong> trois caisses ne retrouvent plus les prix, mais leurs écrans démarrent et les scanners s'allument. Comme plusieurs postes sont touchés, examine d'abord les éléments communs : réseau, serveur applicatif, service de base de données ou catalogue partagé. Ne réinstalle pas les trois caisses avant d'avoir isolé la cause.</div>
+      </article>
+
+      <article class="ditic-card">
+        <h2>15. Travaux pratiques guidés et résultats attendus</h2>
+        <h3>TP 1 — Cartographier une solution de caisse</h3>
+        <p>Sur papier ou dans un schéma, représente le lecteur de codes-barres, le poste caisse, le réseau, le serveur ou service cloud, la base de données et l'imprimante. Trace les échanges et indique les points de panne possibles.</p>
+        <p><strong>Résultat attendu :</strong> tu peux expliquer le trajet d'un article depuis son scan jusqu'à l'impression du ticket.</p>
+        <h3>TP 2 — Construire une table fictive</h3>
+        <p>Dans un outil de base de données local de laboratoire, crée une table de produits avec un identifiant, un nom, un prix et une quantité en stock. Insère trois produits fictifs puis affiche-les avec <code>SELECT</code>.</p>
+        <p><strong>Résultat attendu :</strong> tu sais distinguer table, colonne, ligne et identifiant unique.</p>
+        <h3>TP 3 — Interroger et filtrer</h3>
+        <p>Affiche les noms et prix, filtre les produits au-dessus d'un prix choisi, puis trie les résultats en ordre croissant. Compare le résultat avec les données saisies.</p>
+        <p><strong>Résultat attendu :</strong> tu sais expliquer <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code> et <code>ORDER BY</code>.</p>
+        <h3>TP 4 — Préparer une installation</h3>
+        <p>À partir d'une application de démonstration autorisée, relève son nom, sa version, la source officielle, les prérequis, les droits nécessaires, la procédure de sauvegarde et le test à réaliser après installation. N'installe rien sur un poste de production sans autorisation.</p>
+        <p><strong>Résultat attendu :</strong> une fiche d'installation complète et vérifiable.</p>
+        <h3>TP 5 — Définir les rôles</h3>
+        <p>Pour une entreprise fictive, propose les droits d'un caissier, d'un superviseur, d'un gestionnaire de stock et d'un administrateur. Justifie pourquoi un caissier ne doit pas avoir les mêmes droits qu'un administrateur.</p>
+        <p><strong>Résultat attendu :</strong> une matrice de droits appliquant le moindre privilège.</p>
+        <h3>TP 6 — Diagnostiquer une panne</h3>
+        <p>Simule dans un laboratoire une perte de connexion à une application de démonstration. Note le symptôme, vérifie la connectivité, examine les services autorisés, teste une hypothèse et rédige un compte rendu.</p>
+        <p><strong>Résultat attendu :</strong> un diagnostic fondé sur des preuves, pas sur des suppositions.</p>
+      </article>
+
+      <article class="ditic-card">
+        <h2>16. Exercices d'application avec corrigés</h2>
+        <h3>Exercice A</h3>
+        <p>Une entreprise veut suivre ses clients, ses ventes, ses stocks et sa comptabilité dans un environnement intégré. Quel type de solution peut répondre à ce besoin ?</p>
+        <p><strong>Correction :</strong> un ERP peut intégrer ces fonctions. Un POS reste spécialisé dans les opérations de caisse ; il peut être connecté à l'ERP.</p>
+        <h3>Exercice B</h3>
+        <p>Un utilisateur peut ouvrir l'application, mais ne peut pas consulter le rapport des ventes. Quelle différence faut-il examiner ?</p>
+        <p><strong>Correction :</strong> l'authentification confirme son identité ; l'autorisation détermine les actions permises. Vérifie son rôle et les permissions du rapport.</p>
+        <h3>Exercice C</h3>
+        <p>Tu dois afficher le nom et le prix des articles dont le stock est inférieur à cinq unités. Quelle requête de lecture écrirais-tu ?</p>
+        <pre class="sql-example"><code>SELECT nom, prix
+FROM produits
+WHERE stock &lt; 5;</code></pre>
+        <h3>Exercice D</h3>
+        <p>Une application est lente sur plusieurs postes en même temps. Pourquoi ne faut-il pas commencer par remplacer chaque ordinateur ?</p>
+        <p><strong>Correction :</strong> un problème commun est possible : serveur, réseau, base de données ou service applicatif. Il faut comparer les symptômes et tester les dépendances partagées.</p>
+      </article>
+
+      <article class="ditic-card">
+        <h2>17. Examen blanc — 25 questions</h2>
+        <p>Choisis une seule bonne réponse par question. Chaque question vaut 4 points. Le seuil de validation est de <strong>85 %</strong>, soit au moins <strong>22 bonnes réponses sur 25</strong> (88 %). Le corrigé se trouve sous le questionnaire : réponds d'abord sans le consulter.</p>
+        <ol>
+          <li>Quel est le rôle principal d'un logiciel de gestion ?<br>A. Alimenter un ordinateur · B. Organiser et traiter les opérations d'une organisation · C. Remplacer le réseau · D. Refroidir le serveur</li>
+          <li>Quel système est principalement destiné aux opérations de caisse ?<br>A. POS/TPV · B. CRM · C. BIOS · D. Hyperviseur</li>
+          <li>Que signifie ERP ?<br>A. External Router Protocol · B. Enterprise Resource Planning · C. Electronic Repair Program · D. Ethernet Routing Port</li>
+          <li>Quel outil gère principalement la relation client ?<br>A. WMS · B. CRM · C. DHCP · D. RAID</li>
+          <li>Dans une architecture client-serveur, le serveur :<br>A. Fournit des services ou données aux clients · B. Est toujours un écran · C. Remplace les comptes utilisateurs · D. N'utilise jamais le réseau</li>
+          <li>Avant une installation en entreprise, il faut d'abord :<br>A. Désactiver la sécurité · B. Obtenir l'autorisation et vérifier les prérequis · C. Supprimer les sauvegardes · D. Partager le mot de passe admin</li>
+          <li>L'authentification sert à :<br>A. Identifier l'utilisateur · B. Augmenter le stock · C. Imprimer un ticket · D. Trier une table</li>
+          <li>Le principe du moindre privilège consiste à :<br>A. Donner tous les droits à tous · B. Donner seulement les droits nécessaires · C. Interdire tous les comptes · D. Utiliser un seul compte partagé</li>
+          <li>Dans une table, une ligne représente généralement :<br>A. Un enregistrement · B. Une colonne · C. Un serveur · D. Un mot de passe</li>
+          <li>Une clé primaire permet :<br>A. D'identifier de façon unique un enregistrement · B. D'éteindre une base · C. De connecter le Wi-Fi · D. De compresser un PDF</li>
+          <li>Quel élément est un SGBD ?<br>A. PostgreSQL · B. HDMI · C. RJ45 · D. UEFI</li>
+          <li>SQL est :<br>A. Un câble · B. Un langage de requête et de manipulation de données · C. Un antivirus · D. Un système d'exploitation</li>
+          <li>Quelle instruction lit des données ?<br>A. DELETE · B. UPDATE · C. SELECT · D. DROP</li>
+          <li>Quel mot-clé sert à filtrer les lignes ?<br>A. WHERE · B. PRINT · C. POWER · D. FORMAT</li>
+          <li>Que fait ORDER BY ?<br>A. Trie les résultats · B. Supprime une table · C. Crée un compte · D. Sauvegarde Windows</li>
+          <li>Que risque-t-on avec UPDATE sans WHERE ?<br>A. Modifier toutes les lignes · B. Rien ne se passe toujours · C. Le réseau s'éteint · D. L'écran se verrouille</li>
+          <li>Que fait INSERT INTO ?<br>A. Ajoute des enregistrements · B. Supprime un serveur · C. Change le DNS · D. Crée un câble</li>
+          <li>Une jointure JOIN sert à :<br>A. Combiner des données de plusieurs tables liées · B. Redémarrer un poste · C. Créer une sauvegarde électrique · D. Installer un pilote</li>
+          <li>Une sauvegarde fiable doit :<br>A. Être créée puis jamais vérifiée · B. Être protégée et sa restauration testée · C. Être stockée uniquement sur le poste en panne · D. Être partagée publiquement</li>
+          <li>Le RTO représente :<br>A. Un objectif de délai de rétablissement · B. Le prix d'un produit · C. Un type de câble · D. Une clé primaire</li>
+          <li>Plusieurs caisses perdent simultanément l'accès aux prix. Quelle piste commune examiner ?<br>A. Le serveur ou le réseau partagé · B. La couleur des écrans · C. Le clavier de chaque utilisateur en premier · D. Le fond d'écran</li>
+          <li>Un scanner s'allume mais aucun article ne s'affiche. Quelle démarche est correcte ?<br>A. Remplacer immédiatement tous les scanners · B. Vérifier le code lu, le catalogue et la communication avec l'application · C. Effacer la base · D. Désactiver le pare-feu sans diagnostic</li>
+          <li>Après une correction, le technicien doit :<br>A. Partir sans test · B. Vérifier le fonctionnement et documenter · C. Effacer les journaux · D. Partager ses identifiants</li>
+          <li>Pourquoi utiliser une base de test pour apprendre SQL ?<br>A. Pour éviter d'endommager les données réelles · B. Pour supprimer la nécessité de sauvegardes · C. Pour rendre SQL inutile · D. Pour contourner les autorisations</li>
+          <li>Quel est le meilleur réflexe face à une panne inconnue ?<br>A. Deviner et modifier plusieurs paramètres · B. Collecter les faits, isoler la cause et tester prudemment · C. Réinstaller tout le système immédiatement · D. Utiliser le compte d'un collègue</li>
+        </ol>
+        <h3>Corrigé et explications</h3>
+        <p><strong>1-B :</strong> un logiciel de gestion organise les opérations. <strong>2-A :</strong> le POS gère la caisse. <strong>3-B :</strong> ERP signifie Enterprise Resource Planning. <strong>4-B :</strong> CRM concerne la relation client. <strong>5-A :</strong> le serveur fournit des services aux clients.</p>
+        <p><strong>6-B :</strong> autorisation et prérequis sont indispensables. <strong>7-A :</strong> l'authentification vérifie l'identité. <strong>8-B :</strong> les droits doivent être limités au besoin. <strong>9-A :</strong> une ligne est un enregistrement. <strong>10-A :</strong> la clé primaire identifie une ligne.</p>
+        <p><strong>11-A :</strong> PostgreSQL est un SGBD. <strong>12-B :</strong> SQL sert à interroger et manipuler les données. <strong>13-C :</strong> SELECT lit les données. <strong>14-A :</strong> WHERE filtre. <strong>15-A :</strong> ORDER BY trie.</p>
+        <p><strong>16-A :</strong> sans filtre, toutes les lignes peuvent être modifiées. <strong>17-A :</strong> INSERT ajoute. <strong>18-A :</strong> JOIN relie des tables. <strong>19-B :</strong> la restauration doit être testée. <strong>20-A :</strong> RTO est le délai cible de rétablissement.</p>
+        <p><strong>21-A :</strong> recherche d'abord une dépendance commune. <strong>22-B :</strong> il faut suivre le chemin du code jusqu'au catalogue. <strong>23-B :</strong> tester et documenter terminent l'intervention. <strong>24-A :</strong> la base d'essai protège les données réelles. <strong>25-B :</strong> un diagnostic professionnel repose sur des faits et des tests prudents.</p>
+      </article>
+
       <article class="ditic-card">
         <h2>Évaluation de maîtrise — Chapitre 1</h2>
         <p>Le chapitre sera validé lorsque tu sauras expliquer les notions, réaliser les travaux pratiques et obtenir au moins <strong>85 %</strong> à l'évaluation finale.</p>
