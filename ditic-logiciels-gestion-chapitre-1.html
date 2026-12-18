@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="D.I.T.I.C. — Bloc chapitre 1 : maîtriser les logiciels de gestion, leur administration et les bases de données.">
+  <meta name="theme-color" content="#071a3a">
+  <title>Bloc chapitre 1 · Logiciels de gestion | Hyacinthe TPH Training</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="christmas.css">
+  <script src="app.js" defer></script>
+  <style>
+    .ditic-hero{background:linear-gradient(135deg,#071a3a,#123d78);color:#fff;padding:64px 0}
+    .ditic-hero h1,.ditic-hero p{color:#fff}.ditic-hero h1 span{color:#ffd447}
+    .ditic-content{max-width:1000px;margin:auto}
+    .ditic-card{background:#fff;border:1px solid #dce5f0;border-radius:16px;padding:24px;margin:22px 0;box-shadow:0 8px 24px rgba(7,26,58,.06)}
+    .ditic-card h2{color:#123d78;margin-top:0}
+    .ditic-card h3{color:#123d78}
+    .ditic-card li{margin:8px 0;line-height:1.55}
+    .ditic-kicker{color:#b88600;font-weight:800;letter-spacing:.08em}
+    .ditic-callout{border-left:5px solid #ffd447;background:#fff9e5;padding:16px 18px;border-radius:8px;margin:18px 0}
+    .ditic-table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}
+    .ditic-table th,.ditic-table td{border:1px solid #dce5f0;padding:11px;text-align:left;vertical-align:top}
+    .ditic-table th{background:#eef4fb;color:#123d78}
+    .sql-example{background:#071a3a;color:#e8f1ff;padding:18px;border-radius:10px;overflow-x:auto}
+    .ditic-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .ditic-checklist{list-style:none;padding-left:0}.ditic-checklist li:before{content:"□";color:#b88600;font-weight:900;margin-right:10px}
+    @media(max-width:640px){.ditic-card{padding:17px}.ditic-hero{padding:42px 0}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="Hyacinthe TPH Training, accueil"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="apprendre.html">Espace apprentissage</a><a href="connexion.html">Connexion personnelle</a><a href="branche-administration-systemes.html">Administration Systèmes</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="ditic-hero">
+    <div class="container">
+      <p class="eyebrow">D.I.T.I.C. · ADMINISTRATION DES SYSTÈMES ET SUPPORT UTILISATEURS</p>
+      <p class="ditic-kicker">BLOC 01 · CHAPITRE 1</p>
+      <h1>Maîtriser les <span>logiciels de gestion</span></h1>
+      <p>Comprendre leur rôle dans l'entreprise, les installer, les configurer, administrer les accès, exploiter les bases de données et diagnostiquer les incidents.</p>
+      <div class="ditic-actions">
+        <a class="button button-primary" href="#objectifs">Commencer le chapitre</a>
+        <a class="button button-secondary" href="apprendre.html">Retour aux parcours</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container ditic-content">
+      <article class="ditic-card" id="objectifs">
+        <p class="ditic-kicker">OBJECTIF PROFESSIONNEL</p>
+        <h2>Ce que tu dois être capable de faire</h2>
+        <p>À la fin de ce chapitre, tu dois pouvoir expliquer le rôle d'un logiciel de gestion, identifier son architecture, préparer son installation, créer et gérer des comptes, comprendre les bases de données, exécuter des requêtes SQL simples, protéger les données et traiter les pannes courantes.</p>
+        <div class="ditic-callout"><strong>À retenir :</strong> utiliser un logiciel, l'administrer et le programmer sont trois métiers ou niveaux de responsabilité différents. L'administrateur ne doit pas nécessairement écrire le logiciel, mais il doit comprendre son fonctionnement et son environnement technique.</div>
+      </article>
+
+      <article class="ditic-card">
+        <h2>1. Comprendre les logiciels de gestion</h2>
+        <p>Un logiciel de gestion est une application qui aide une organisation à enregistrer, organiser, traiter et suivre ses opérations. Il centralise des informations et facilite les tâches quotidiennes ainsi que la production de rapports.</p>
+        <h3>Exemple concret : un supermarché</h3>
+        <ul>
+          <li>À la caisse, le POS enregistre les ventes, les articles scannés et les paiements.</li>
+          <li>Le système de stock met à jour les quantités disponibles.</li>
+          <li>Le logiciel de comptabilité suit les opérations financières.</li>
+          <li>Le système RH gère les employés, les horaires et les présences.</li>
+          <li>Un ERP peut relier plusieurs de ces fonctions dans un même environnement.</li>
+        </ul>
+      </article>
+
+      <article class="ditic-card">
+        <h2>2. Identifier les grandes familles</h2>
+        <table class="ditic-table">
+          <thead><tr><th>Famille</th><th>Fonction principale</th><th>Exemple d'usage</th></tr></thead>
+          <tbody>
+            <tr><td>ERP</td><td>Gestion intégrée de plusieurs activités</td><td>Achats, ventes, stocks, comptabilité</td></tr>
+            <tr><td>POS / TPV</td><td>Gestion des ventes au point de vente</td><td>Caisse, scanner, ticket et paiement</td></tr>
+            <tr><td>CRM</td><td>Gestion de la relation client</td><td>Contacts, demandes et suivi commercial</td></tr>
+            <tr><td>HRM / SIRH</td><td>Gestion des ressources humaines</td><td>Employés, congés, horaires et paie</td></tr>
+            <tr><td>WMS</td><td>Gestion d'entrepôt</td><td>Réception, emplacement et préparation des commandes</td></tr>
+            <tr><td>Comptabilité / facturation</td><td>Suivi financier et documents commerciaux</td><td>Factures, règlements et rapports</td></tr>
+            <tr><td>Gestion des présences</td><td>Suivi des entrées et sorties</td><td>Pointeuse biométrique et horaires</td></tr>
+          </tbody>
+        </table>
+        <p>Exemples de produits à découvrir pendant la formation : Odoo, MySQL, PostgreSQL et Microsoft SQL Server. Leur présence dans ce cours ne signifie pas qu'ils sont tous utilisés chez Dôvv : il faudra identifier les outils réellement déployés dans l'entreprise.</p>
+      </article>
+
+      <article class="ditic-card">
+        <h2>3. Comprendre l'architecture d'une application</h2>
+        <ul>
+          <li><strong>Application locale :</strong> le programme fonctionne principalement sur un poste.</li>
+          <li><strong>Application client-serveur :</strong> les postes clients communiquent avec un serveur qui fournit l'application ou les données.</li>
+          <li><strong>Application web :</strong> l'utilisateur accède au service depuis un navigateur via le réseau.</li>
+          <li><strong>Application cloud :</strong> une partie ou la totalité de l'infrastructure est hébergée chez un fournisseur distant.</li>
+        </ul>
+        <p>Dans une architecture client-serveur, l'administrateur vérifie notamment le réseau, la résolution DNS, les ports nécessaires, les services applicatifs, les identifiants et la disponibilité de la base de données.</p>
+      </article>
+
+      <article class="ditic-card">
+        <h2>4. Installer et mettre en service un logiciel</h2>
+        <ol>
+          <li>Identifier le besoin et obtenir l'autorisation d'installation.</li>
+          <li>Vérifier la licence, la source officielle et l'intégrité du programme.</li>
+          <li>Lire la documentation et vérifier les prérequis matériels et logiciels.</li>
+          <li>Préparer le système, les mises à jour, l'espace disque et les dépendances.</li>
+          <li>Installer l'application et ses composants nécessaires.</li>
+          <li>Configurer le serveur, les postes clients ou les paramètres locaux.</li>
+          <li>Créer les comptes et attribuer les droits selon les responsabilités.</li>
+          <li>Effectuer des tests fonctionnels avec des données de test.</li>
+          <li>Documenter l'installation et organiser les sauvegardes.</li>
+        </ol>
+        <div class="ditic-callout"><strong>Règle professionnelle :</strong> ne jamais installer un logiciel inconnu ou modifier une application en production sans autorisation, sauvegarde et procédure de retour arrière.</div>
+      </article>
+
+      <article class="ditic-card">
+        <h2>5. Administrer les utilisateurs et les permissions</h2>
+        <ul>
+          <li>Créer, modifier, désactiver et supprimer les comptes selon la procédure de l'entreprise.</li>
+          <li>Attribuer des rôles : caissier, gestionnaire de stock, comptable, superviseur ou administrateur.</li>
+          <li>Appliquer le principe du moindre privilège : chaque personne reçoit uniquement les droits nécessaires.</li>
+          <li>Activer l'authentification multifacteur lorsqu'elle est disponible.</li>
+          <li>Retirer rapidement les accès qui ne sont plus justifiés.</li>
+          <li>Consulter les journaux pour suivre les connexions et les opérations sensibles.</li>
+        </ul>
+      </article>
+
+      <article class="ditic-card">
+        <h2>6. Comprendre les bases de données</h2>
+        <p>Une base de données organise les informations afin qu'une application puisse les enregistrer, les retrouver et les mettre à jour.</p>
+        <ul>
+          <li><strong>Table :</strong> ensemble organisé d'informations sur un sujet, par exemple les produits.</li>
+          <li><strong>Colonne :</strong> caractéristique, par exemple le nom ou le prix.</li>
+          <li><strong>Ligne :</strong> un enregistrement, par exemple un produit précis.</li>
+          <li><strong>Clé primaire :</strong> identifiant unique d'un enregistrement.</li>
+          <li><strong>Clé étrangère :</strong> champ qui établit un lien avec une autre table.</li>
+          <li><strong>SGBD :</strong> système qui permet de créer et administrer les bases, par exemple MySQL, PostgreSQL ou SQL Server.</li>
+        </ul>
+        <p>Une base relationnelle peut contenir une table <em>clients</em>, une table <em>commandes</em> et une table <em>produits</em>. Les relations permettent de retrouver quel client a passé quelle commande.</p>
+      </article>
+
+      <article class="ditic-card">
+        <h2>7. Découvrir SQL et les requêtes</h2>
+        <p>SQL (Structured Query Language) est un langage utilisé pour interroger et gérer les données d'une base relationnelle. Une requête est une instruction envoyée au SGBD.</p>
+        <table class="ditic-table">
+          <thead><tr><th>Instruction</th><th>Utilité</th></tr></thead>
+          <tbody>
+            <tr><td>SELECT</td><td>Lire ou afficher des données</td></tr>
+            <tr><td>INSERT</td><td>Ajouter un enregistrement</td></tr>
+            <tr><td>UPDATE</td><td>Modifier des données existantes</td></tr>
+            <tr><td>DELETE</td><td>Supprimer des enregistrements</td></tr>
+            <tr><td>CREATE</td><td>Créer une table ou un autre objet</td></tr>
+            <tr><td>ALTER</td><td>Modifier la structure d'un objet</td></tr>
+            <tr><td>WHERE</td><td>Filtrer les résultats</td></tr>
+            <tr><td>JOIN</td><td>Combiner des données de plusieurs tables</td></tr>
+          </tbody>
+        </table>
+        <h3>Première requête de lecture</h3>
+        <pre class="sql-example"><code>SELECT * FROM produits;</code></pre>
+        <p>Cette requête demande d'afficher toutes les colonnes et toutes les lignes de la table <code>produits</code>. En pratique, on limite souvent les résultats et on sélectionne uniquement les colonnes utiles.</p>
+        <pre class="sql-example"><code>SELECT nom, prix
+FROM produits
+WHERE prix &gt; 1000;</code></pre>
+        <div class="ditic-callout"><strong>Prudence :</strong> UPDATE et DELETE peuvent modifier ou supprimer des données. On les pratique d'abord dans une base d'essai, avec une sauvegarde et une clause WHERE vérifiée. Ne jamais tester ces commandes directement sur une base de production.</div>
+      </article>
+
+      <article class="ditic-card">
+        <h2>8. Sauvegarder, restaurer et sécuriser</h2>
+        <ul>
+          <li>Définir ce qui doit être sauvegardé : base, fichiers joints, configuration et clés nécessaires.</li>
+          <li>Planifier les sauvegardes et définir leur fréquence avec le responsable.</li>
+          <li>Conserver des copies protégées, séparées du système principal.</li>
+          <li>Contrôler les journaux et les résultats des sauvegardes.</li>
+          <li>Tester périodiquement une restauration dans un environnement contrôlé.</li>
+          <li>Protéger les accès, chiffrer les sauvegardes lorsque cela est approprié et appliquer les mises à jour.</li>
+        </ul>
+        <p>Une sauvegarde n'est réellement fiable que si sa restauration a été testée.</p>
+      </article>
+
+      <article class="ditic-card">
+        <h2>9. Diagnostiquer les incidents courants</h2>
+        <table class="ditic-table">
+          <thead><tr><th>Symptôme</th><th>Vérifications initiales</th></tr></thead>
+          <tbody>
+            <tr><td>L'application ne démarre pas</td><td>Message d'erreur, mises à jour, dépendances, espace disque et journaux.</td></tr>
+            <tr><td>Connexion au serveur impossible</td><td>Adresse IP, DNS, connectivité, port, pare-feu et disponibilité du service.</td></tr>
+            <tr><td>Utilisateur refusé</td><td>Compte actif, identifiants, rôle, permissions et verrouillage.</td></tr>
+            <tr><td>Imprimante de tickets indisponible</td><td>Alimentation, câble ou réseau, file d'impression, pilote et configuration de l'application.</td></tr>
+            <tr><td>Données absentes ou incorrectes</td><td>Filtres, période, droits, synchronisation et journaux ; préserver les données avant toute correction.</td></tr>
+            <tr><td>Application lente</td><td>Ressources du poste et du serveur, réseau, stockage, charge et journaux.</td></tr>
+          </tbody>
+        </table>
+        <p>Une intervention professionnelle suit une méthode : recueillir le symptôme, reproduire si possible sans risque, isoler la cause, corriger avec autorisation, tester, puis documenter.</p>
+      </article>
+
+      <article class="ditic-card">
+        <h2>10. Travaux pratiques à réaliser</h2>
+        <ol>
+          <li>Identifier les logiciels de gestion présents dans un environnement de test ou autorisé.</li>
+          <li>Décrire leur fonction et les services dont ils dépendent.</li>
+          <li>Installer un ERP de démonstration dans un environnement de laboratoire.</li>
+          <li>Créer une entreprise fictive et quelques produits de test.</li>
+          <li>Créer des comptes avec des rôles différents et vérifier leurs permissions.</li>
+          <li>Effectuer une vente fictive et observer les changements dans les données.</li>
+          <li>Créer une petite base d'essai et exécuter des SELECT avec WHERE.</li>
+          <li>Réaliser une sauvegarde puis une restauration de cette base d'essai.</li>
+          <li>Simuler un incident de connexion dans le laboratoire et établir un diagnostic.</li>
+          <li>Rédiger un rapport d'intervention avec les tests effectués et le résultat.</li>
+        </ol>
+      </article>
+
+      <article class="ditic-card">
+        <h2>Évaluation de maîtrise — Chapitre 1</h2>
+        <p>Le chapitre sera validé lorsque tu sauras expliquer les notions, réaliser les travaux pratiques et obtenir au moins <strong>85 %</strong> à l'évaluation finale.</p>
+        <ul class="ditic-checklist">
+          <li>Je distingue ERP, POS, CRM, HRM et WMS.</li>
+          <li>Je comprends la différence entre application locale, client-serveur et cloud.</li>
+          <li>Je sais préparer une installation et vérifier son fonctionnement.</li>
+          <li>Je sais créer des utilisateurs et appliquer le moindre privilège.</li>
+          <li>Je comprends tables, lignes, colonnes et relations.</li>
+          <li>Je sais lire et écrire des requêtes SQL simples en laboratoire.</li>
+          <li>Je sais expliquer une sauvegarde et une restauration.</li>
+          <li>Je sais suivre une méthode de diagnostic et rédiger un rapport.</li>
+        </ul>
+        <div class="ditic-callout"><strong>Seuil pédagogique :</strong> 85 % minimum. Toute notion non maîtrisée sera reprise avant de passer au chapitre suivant.</div>
+      </article>
+      <div class="ditic-actions"><a class="button button-primary" href="branche-administration-systemes.html">Retour à Administration Systèmes</a><a class="button button-secondary" href="apprendre.html">Espace apprentissage</a></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
+</body>
+</html>
