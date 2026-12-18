@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Cours détaillés du carnet professionnel Hyacinthe TPH Training."><meta name="theme-color" content="#071a3a"><title>Cours détaillés du carnet professionnel | Hyacinthe TPH Training</title><link rel="stylesheet" href="styles.css">
+<style>
+body{background:#f4f7fb}.hero-notes{background:linear-gradient(135deg,#071a3a,#123d78);color:#fff;padding:46px 0}.hero-notes h1,.hero-notes p{color:#fff}.hero-notes h1 span{color:#ffd447}.wrap-notes{max-width:1050px;margin:auto;padding:24px 18px}.notice{background:#fff8df;border-left:5px solid #ffd447;padding:16px;border-radius:9px;margin:16px 0}.nav-notes{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}.nav-notes a{background:#fff;border:1px solid #dce5f0;padding:9px 13px;border-radius:24px;color:#123d78;text-decoration:none;font-weight:700}.unit{background:#fff;border:1px solid #dce5f0;border-radius:16px;padding:22px;margin:22px 0}.unit h2,.lesson-body h3{color:#123d78}.unit>p{color:#53657b}.lesson{border:1px solid #dce5f0;border-radius:10px;margin:12px 0}.lesson summary{cursor:pointer;padding:14px;font-weight:800;color:#123d78}.lesson-body{padding:0 18px 18px;line-height:1.65;color:#25364a}.lesson-body h3{margin-top:18px}.lesson-body li{margin:6px 0}.lesson-body pre{background:#071a3a;color:#e8f1ff;padding:14px;border-radius:8px;overflow:auto}.lesson-body table{border-collapse:collapse;width:100%;display:block;overflow:auto}.lesson-body td,.lesson-body th{border:1px solid #dce5f0;padding:8px;text-align:left}.lesson-body th{background:#edf3fa}.lesson-body code{background:#edf3fa;padding:2px 4px;border-radius:4px}.footnote{font-size:.94rem;color:#53657b}
+@media(max-width:620px){.unit{padding:14px}.lesson-body{padding:0 12px 14px}}
+</style></head><body>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><nav class="main-nav"><a href="index.html">Accueil</a><a href="apprendre.html">Formation</a><a href="carnet-professionnel.html">Carnet professionnel</a></nav></div></header>
+<main><section class="hero-notes"><div class="container"><p class="eyebrow">CARNET PROFESSIONNEL · VERSION PUBLIQUE TEMPORAIRE</p><h1>Les cours détaillés <span>et fiches de terrain</span></h1><p>Leçons techniques, procédures, ateliers, diagnostic et bonnes pratiques d'administration.</p><a class="button button-primary" href="carnet-professionnel.html">Retour au sommaire</a></div></section>
+<div class="wrap-notes"><div class="notice"><strong>Publication pédagogique :</strong> ces cours sont des versions générales. Ils ne révèlent ni mots de passe, ni adresses internes, ni plans d'infrastructure réels, ni données d'employés ou de clients. Pour toute intervention réelle, respecter les autorisations, les notices des fabricants et les règles de sécurité.</div>
+<nav class="nav-notes"><a href="#cables">Câblage</a><a href="#cctv">Vidéosurveillance</a><a href="#electricite">Électricité</a><a href="#python">Programmation</a><a href="#biometrie">Pointeuse</a><a href="#terrain">Autres fiches</a><a href="ditic-logiciels-gestion-chapitre-1.html">Logiciels de gestion</a></nav>
+
+<section class="unit" id="cables"><h2>1. Câblage informatique et réseaux</h2><p>Identifier le câble, comprendre son signal, choisir le bon connecteur et valider la liaison avant de conclure à une panne.</p>
+<details class="lesson" open><summary>Leçon 1 — Panorama des câbles</summary><div class="lesson-body">
+<h3>Ethernet cuivre</h3><p>Les câbles à paires torsadées (Cat 5e, Cat 6, Cat 6A) relient notamment PC, imprimantes réseau, switches, routeurs et points d'accès. Le connecteur courant est le 8P8C, souvent appelé RJ45.</p>
+<h3>Fibre optique</h3><ul><li>Multimode : généralement adaptée aux liaisons plus courtes.</li><li>Monomode : adaptée aux liaisons plus longues.</li><li>Connecteurs fréquents : LC et SC, selon les équipements.</li></ul><p>Ne jamais regarder dans une fibre ou un port optique. Nettoyer avec le matériel prévu, protéger les extrémités et respecter le rayon de courbure.</p>
+<h3>Autres câbles</h3><ul><li>Coaxial : radiofréquence, télévision et certains systèmes vidéo analogiques.</li><li>USB : données et/ou alimentation selon le câble et la norme.</li><li>HDMI, DisplayPort, VGA : affichage vidéo.</li><li>SATA : données entre carte mère et stockage ; alimentation séparée.</li><li>Câble console : administration locale d'un routeur ou switch.</li></ul>
+</div></details>
+<details class="lesson"><summary>Leçon 2 — RJ45, T568A et T568B</summary><div class="lesson-body">
+<p>Les deux schémas de câblage normalisés sont T568A et T568B. En regardant la fiche avec les contacts vers soi et le clip à l'arrière, repérer les broches 1 à 8 dans l'ordre de la notice de sertissage.</p>
+<table><tr><th>Broche</th><th>T568A</th><th>T568B</th></tr><tr><td>1</td><td>Blanc-vert</td><td>Blanc-orange</td></tr><tr><td>2</td><td>Vert</td><td>Orange</td></tr><tr><td>3</td><td>Blanc-orange</td><td>Blanc-vert</td></tr><tr><td>4</td><td>Bleu</td><td>Bleu</td></tr><tr><td>5</td><td>Blanc-bleu</td><td>Blanc-bleu</td></tr><tr><td>6</td><td>Orange</td><td>Vert</td></tr><tr><td>7</td><td>Blanc-marron</td><td>Blanc-marron</td></tr><tr><td>8</td><td>Marron</td><td>Marron</td></tr></table>
+<p><strong>Câble droit :</strong> même norme aux deux extrémités (A-A ou B-B). <strong>Câble croisé :</strong> une extrémité T568A et l'autre T568B. Les équipements modernes gèrent souvent Auto-MDI/MDIX, mais il faut connaître les deux montages.</p>
+<p>La longueur maximale courante d'un canal Ethernet cuivre est 100 m, selon la catégorie et l'installation. Utiliser un testeur pour contrôler continuité, ordre des fils et défauts.</p>
+</div></details>
+<details class="lesson"><summary>Leçon 3 — Fibre optique et câble console</summary><div class="lesson-body">
+<p>Pour la fibre, vérifier le type (monomode/multimode), le connecteur, les modules SFP/SFP+ et la polarité Tx/Rx. Ne pas toucher les faces optiques et ne jamais regarder dans une extrémité.</p>
+<p>Pour une console réseau : relier le port console au PC avec le câble compatible, identifier le port COM, ouvrir PuTTY ou un terminal équivalent et utiliser les paramètres constructeur. Sur de nombreux équipements Cisco classiques : 9600 bauds, 8 bits, aucune parité, 1 bit d'arrêt, aucun contrôle de flux.</p>
+</div></details>
+<details class="lesson"><summary>Leçon 4 — Diagnostic d'une liaison</summary><div class="lesson-body">
+<ol><li>Décrire le symptôme : absence de lien, débit faible, pertes ou intermittence.</li><li>Vérifier alimentation, ports et voyants Link/Act.</li><li>Essayer un câble connu fonctionnel.</li><li>Contrôler catégorie, longueur, connecteurs et cheminement.</li><li>Examiner vitesse/duplex et compteurs d'erreurs.</li><li>Tester le segment avec un testeur adapté.</li><li>Documenter l'anomalie et l'action corrective.</li></ol>
+<p>Windows : <code>ipconfig /all</code>, <code>ping</code>, <code>tracert</code>. Cisco IOS : <code>show interfaces status</code>, <code>show interfaces</code>, <code>show ip interface brief</code>, <code>show logging</code>. Un ping échoué ne prouve pas à lui seul que le câble est défectueux : vérifier aussi IP, VLAN, port et équipement distant.</p>
+</div></details>
+<details class="lesson"><summary>Leçon 5 — Atelier pratique</summary><div class="lesson-body">
+<p>Sur une maquette autorisée : relier un PC à un switch, vérifier le voyant de liaison, relever l'adresse IP, tester la passerelle, remplacer temporairement le câble par un câble connu fonctionnel et comparer les résultats.</p>
+<p><strong>Fiche d'intervention :</strong> date, équipements et ports, catégorie et longueur du câble, état du lien, tests réalisés, résultat, anomalie et action corrective.</p>
+</div></details></section>
+
+<section class="unit" id="cctv"><h2>2. Vidéosurveillance : installation et maintenance</h2><p>Comprendre la chaîne caméra–transport–enregistreur–stockage–visualisation.</p>
+<details class="lesson" open><summary>Leçon 1 — Caméras analogiques et IP</summary><div class="lesson-body">
+<p>Un système CCTV capture, transporte, enregistre et permet de consulter des images.</p><ul><li><strong>Caméra analogique HD :</strong> transmet généralement un signal vidéo par coaxial avec connecteur BNC vers un DVR. Les formats peuvent inclure TVI, CVI, AHD ou CVBS.</li><li><strong>Caméra IP :</strong> communique sur Ethernet, possède une adresse IP et peut être alimentée en PoE si caméra et switch sont compatibles.</li></ul>
+<p>Formes courantes : dôme, tourelle, bullet, PTZ (orientation et zoom motorisés), fisheye/panoramique. La forme ne suffit pas au choix : vérifier résolution, focale, angle, vision nocturne, indices IP/IK, température et compatibilité enregistreur.</p>
+<p><strong>DVR :</strong> reçoit généralement les signaux analogiques. <strong>NVR :</strong> reçoit les flux des caméras IP sur le réseau. Certains modèles sont hybrides : lire la fiche technique.</p>
+</div></details>
+<details class="lesson"><summary>Leçon 2 — Outils, vis et fixations</summary><div class="lesson-body">
+<p>Outils possibles : perceuse-visseuse, perforateur, forets adaptés, tournevis, embouts Torx/Phillips/Allen, pince coupante, pince à dénuder, pince à sertir RJ45, testeur réseau, mètre, niveau et marqueur.</p>
+<p>Fixations : vis à bois, vis mécanique, vis autoforeuse, tirefond, boulon, écrou, rondelle, cheville nylon, cheville à expansion, ancrage métallique, cheville pour cloison creuse, support et boîte de jonction.</p>
+<p>Le choix dépend du matériau, du poids, de la charge au vent et des prescriptions du fabricant. Avant de percer, faire valider l'emplacement et vérifier l'absence de câbles électriques ou de tuyaux derrière la zone.</p>
+</div></details>
+<details class="lesson"><summary>Leçon 3 — Câbles et connecteurs</summary><div class="lesson-body">
+<ul><li>Caméra IP : câble Ethernet cuivre, généralement Cat 5e ou supérieur, RJ45 ; PoE uniquement si compatible.</li><li>Caméra analogique : coaxial adapté, souvent connecteur BNC, alimentation selon le matériel.</li><li>Les câbles extérieurs doivent être adaptés à l'environnement et protégés mécaniquement.</li></ul>
+<p>Étiqueter les deux extrémités, respecter les rayons de courbure, protéger les passages et éviter les sources d'interférences. Ne jamais deviner la tension ni la polarité d'une alimentation.</p>
+</div></details>
+<details class="lesson"><summary>Leçon 4 — Étude du site et pose</summary><div class="lesson-body">
+<ol><li>Définir le besoin et les zones autorisées à surveiller.</li><li>Identifier les points d'alimentation, chemins de câbles et réseau.</li><li>Choisir une caméra adaptée à l'intérieur ou à l'extérieur.</li><li>Vérifier le champ de vision, les contre-jours et les obstacles.</li><li>Faire valider les emplacements.</li><li>Fixer le support selon le matériau et la notice.</li><li>Protéger, étiqueter et tester le câblage.</li></ol>
+</div></details>
+<details class="lesson"><summary>Leçon 5 — Switch, PoE, IP, DVR et NVR</summary><div class="lesson-body">
+<p>Une caméra IP peut être reliée à un switch PoE compatible ou à un injecteur PoE. Vérifier la norme PoE, la puissance par port et le budget PoE total. L'adressage doit être cohérent : DHCP réservé ou IP statique documentée, masque, passerelle et DNS si nécessaire. Un VLAN dédié peut isoler les caméras.</p>
+<p>Une caméra analogique se relie à l'entrée vidéo du DVR par coaxial compatible. Vérifier le format vidéo et l'alimentation. Ne pas supposer qu'une caméra IP est automatiquement compatible avec tous les NVR.</p>
+</div></details>
+<details class="lesson"><summary>Leçon 6 — Configuration et tests de réception</summary><div class="lesson-body">
+<ol><li>Vérifier alimentation, disque et connexions.</li><li>Créer un mot de passe administrateur robuste et unique.</li><li>Régler date, heure et fuseau horaire ; activer NTP si disponible.</li><li>Ajouter les caméras IP et vérifier IP, identifiants et compatibilité.</li><li>Régler résolution, fréquence d'images, codec et qualité.</li><li>Définir les plages d'enregistrement selon le besoin.</li><li>Définir des comptes utilisateurs avec droits minimaux.</li><li>Tester image, lecture, enregistrement, horodatage et alertes.</li></ol>
+</div></details>
+<details class="lesson"><summary>Leçon 7 — Maintenance et dépannage</summary><div class="lesson-body">
+<table><tr><th>Symptôme</th><th>Contrôles initiaux</th></tr><tr><td>Pas d'image</td><td>Alimentation, câble, connecteur, port, compatibilité vidéo, IP ou identifiants.</td></tr><tr><td>Image intermittente</td><td>Faux contact, alimentation insuffisante, connectique ou réseau.</td></tr><tr><td>Pas d'enregistrement</td><td>Disque, planning, stockage, date et heure.</td></tr><tr><td>Caméra IP inaccessible</td><td>VLAN, IP en conflit, DHCP, PoE, route et pare-feu.</td></tr></table>
+<p>Contrôler périodiquement fixation, boîtier, objectif, connecteurs, stockage, horloge, mises à jour et comptes.</p>
+</div></details>
+<details class="lesson"><summary>Leçon 8 — Sécurité, documentation et évaluation</summary><div class="lesson-body">
+<p>Installer uniquement dans les zones autorisées, informer les personnes concernées selon les règles applicables, limiter les angles de vue, restreindre les accès, protéger les enregistrements et définir une durée de conservation. Ne jamais partager des images ou identifiants sans autorisation.</p>
+<p>Le rapport doit indiquer date, matériel et modèles vérifiés, type de câbles, tests image/enregistrement, anomalies, actions restantes et validation du responsable. Ne consigner que des opérations réellement effectuées.</p>
+</div></details></section>
+
+<section class="unit" id="electricite"><h2>3. Électricité et alimentation des équipements</h2><p>Comprendre les grandeurs électriques et reconnaître les alimentations utilisées par les équipements informatiques.</p>
+<details class="lesson" open><summary>Leçon 1 — Grandeurs fondamentales</summary><div class="lesson-body">
+<ul><li><strong>Tension U (volt, V) :</strong> différence de potentiel.</li><li><strong>Intensité I (ampère, A) :</strong> courant qui traverse un circuit.</li><li><strong>Résistance R (ohm, Ω) :</strong> opposition au courant.</li><li><strong>Puissance P (watt, W) :</strong> rythme de transfert ou consommation d'énergie.</li><li><strong>Énergie (Wh/kWh) :</strong> quantité consommée pendant une durée.</li></ul>
+<p>Loi d'Ohm : U = R × I. Puissance en DC : P = U × I. Les unités ne sont pas interchangeables.</p>
+</div></details>
+<details class="lesson"><summary>Leçon 2 — Courant continu (DC) et alternatif (AC)</summary><div class="lesson-body">
+<p>Le courant continu circule dans un seul sens ; on le trouve notamment dans les piles, batteries et sorties DC des adaptateurs. Le courant alternatif change périodiquement de sens ; c'est le type de courant fourni par le réseau électrique domestique.</p>
+<p>Sur un multimètre : V⎓ désigne une tension continue, V~ une tension alternative, A⎓ un courant continu, A~ un courant alternatif. Une alimentation d'ordinateur convertit le secteur AC en tensions DC adaptées aux composants.</p>
+</div></details>
+<details class="lesson"><summary>Leçon 3 — Multimètre : contrôles simples et sécurité</summary><div class="lesson-body">
+<p>Pour une mesure de tension sur une batterie basse tension intacte et isolée : cordon noir sur COM, rouge sur V/Ω, sélectionner V⎓, choisir une plage adaptée, placer les pointes sans les court-circuiter et lire la valeur.</p>
+<p>La résistance et la continuité se mesurent uniquement sur un circuit hors tension et isolé. Ne jamais placer le multimètre en mode ampèremètre directement aux bornes d'une source de tension : cela peut provoquer un court-circuit. Ne pas effectuer de mesure secteur sans qualification et matériel adapté.</p>
+</div></details>
+<details class="lesson"><summary>Leçon 4 — Alimentations et protection</summary><div class="lesson-body">
+<ul><li><strong>PSU :</strong> convertit le secteur AC en plusieurs tensions DC régulées pour le PC.</li><li><strong>Adaptateur secteur :</strong> fournit la sortie demandée par l'appareil.</li><li><strong>PoE :</strong> transporte données et alimentation sur Ethernet compatible.</li><li><strong>Onduleur UPS :</strong> autonomie temporaire et arrêt contrôlé.</li><li><strong>Régulateur :</strong> corrige certaines variations de tension dans ses limites.</li><li><strong>PDU :</strong> distribue l'alimentation dans un rack.</li></ul>
+<p>Vérifier tension, courant, polarité, connecteur, puissance et mise à la terre selon la notice. Un régulateur, un onduleur et une multiprise ne remplissent pas la même fonction.</p>
+</div></details></section>
+
+<section class="unit" id="python"><h2>4. Programmation et initiation à Python</h2><p>Premiers concepts pour apprendre à décomposer un problème et écrire des instructions exécutables.</p>
+<details class="lesson" open><summary>Leçon 1 — Comprendre la programmation</summary><div class="lesson-body">
+<p>Programmer consiste à écrire des instructions précises qu'un ordinateur peut exécuter. Le programmeur analyse un besoin, décompose le problème, conçoit une solution, écrit le code, teste et corrige.</p>
+<p>Vocabulaire : algorithme (suite logique d'étapes), langage (syntaxe et règles), code source (instructions écrites), interpréteur/compilateur (outils qui exécutent ou traduisent le programme), débogage (recherche et correction d'erreurs).</p>
+</div></details>
+<details class="lesson"><summary>Leçon 2 — Séquence, condition et répétition</summary><div class="lesson-body">
+<ul><li><strong>Séquence :</strong> exécuter les instructions dans l'ordre.</li><li><strong>Condition :</strong> choisir une action selon un test vrai/faux.</li><li><strong>Boucle :</strong> répéter une action tant qu'une condition est vraie ou pour chaque élément.</li></ul>
+<p>Exemple d'algorithme : lire la température ; si elle dépasse le seuil, afficher une alerte ; sinon afficher « normal ».</p>
+</div></details>
+<details class="lesson"><summary>Leçon 3 — Préparer Python et lancer un script</summary><div class="lesson-body">
+<p>Installer Python depuis une source officielle, vérifier l'installation dans un terminal avec <code>python --version</code> ou <code>py --version</code> sous Windows, créer un fichier <code>premier_script.py</code> et lancer <code>python premier_script.py</code>.</p>
+<pre><code>print("Bonjour, Hyacinthe TPH !")
+</code></pre>
+</div></details>
+<details class="lesson"><summary>Leçon 4 — Variables et types</summary><div class="lesson-body">
+<p>Une variable associe un nom à une valeur. Types courants : entier (<code>int</code>), nombre décimal (<code>float</code>), texte (<code>str</code>), booléen (<code>bool</code>).</p>
+<pre><code>nom = "TPH"
+age = 35
+connecte = True
+print(nom, age, connecte)
+</code></pre>
+<p>La fonction <code>input()</code> lit une saisie clavier et renvoie du texte. Convertir explicitement avec <code>int()</code> ou <code>float()</code> si un calcul numérique est nécessaire.</p>
+</div></details>
+<details class="lesson"><summary>Leçon 5 — Conditions et boucles</summary><div class="lesson-body">
+<pre><code>temperature = 29
+if temperature > 30:
+    print("Alerte chaleur")
+else:
+    print("Température normale")
+
+for numero in range(1, 4):
+    print("Test", numero)
+</code></pre>
+<p>Respecter l'indentation. Tester les cas normaux, limites et erreurs de saisie. Les automatismes doivent être testés sur une maquette avant d'agir sur des équipements réels.</p>
+</div></details></section>
+
+<section class="unit" id="biometrie"><h2>5. Pointeuse biométrique</h2><p>Étude générale d'un terminal de pointage de la famille des équipements biométriques. Le modèle exact doit toujours être confirmé sur l'étiquette.</p>
+<details class="lesson" open><summary>Fonctionnement, réseau et maintenance</summary><div class="lesson-body">
+<h3>Principe</h3><p>Une pointeuse enregistre des événements de présence. Selon le modèle, l'identification peut se faire par empreinte, code PIN, carte, visage ou combinaison. Le terminal compare les caractéristiques capturées à un modèle de référence ; il ne stocke pas nécessairement une photo brute de l'empreinte.</p>
+<h3>Composants</h3><ul><li>Écran et clavier : menus et saisie.</li><li>Capteur : capture biométrique.</li><li>Carte électronique et mémoire : traitement et conservation des profils/événements.</li><li>USB et/ou Ethernet : transfert selon modèle.</li><li>Alimentation : tension et polarité propres à la référence.</li></ul>
+<h3>Connexion</h3><p>Sur un modèle Ethernet TCP/IP, topologie type : ordinateur de gestion → switch → pointeuse. Vérifier IP, masque, passerelle, DHCP ou IP statique, VLAN éventuel, synchronisation de l'heure et compatibilité du logiciel. Les adresses de laboratoire doivent être fictives.</p>
+<h3>Mise en service</h3><ol><li>Identifier modèle et notice.</li><li>Vérifier alimentation et fixation.</li><li>Régler date, heure et fuseau.</li><li>Configurer les méthodes d'identification autorisées.</li><li>Configurer le réseau si disponible.</li><li>Associer au logiciel compatible.</li><li>Tester avec un compte de démonstration autorisé.</li><li>Documenter et transmettre au responsable.</li></ol>
+<h3>Diagnostic</h3><p>Pas d'allumage : contrôler adaptateur et câble selon notice. Empreinte non reconnue : vérifier capteur, doigt et qualité d'enrôlement. Heure fausse : date, fuseau et NTP. Pas de communication : câble, port, IP, masque, VLAN et logiciel. Ne jamais réinitialiser ou supprimer des pointages sans autorisation.</p>
+<h3>Protection des données</h3><p>Les gabarits biométriques et les pointages sont sensibles. Restreindre les administrateurs, protéger les exports et sauvegardes, éviter l'exposition directe à Internet et ne jamais copier les empreintes ou journaux sur un appareil personnel. La collecte et la conservation doivent respecter les règles applicables.</p>
+</div></details></section>
+
+<section class="unit" id="terrain"><h2>6. Autres fiches de terrain et d'administration</h2>
+<details class="lesson" open><summary>Baie de brassage et baie technique</summary><div class="lesson-body"><p>Une baie regroupe panneaux de brassage, switches, routeurs, tiroirs optiques, organiseurs, PDU, onduleur et parfois serveurs ou équipements audio/vidéo. Le panneau termine les câbles fixes ; le switch relie les appareils ; le routeur assure le routage.</p><p>Étiqueter les deux extrémités, documenter les ports, respecter ventilation et charge, éviter les courbures serrées et ne jamais débrancher un cordon inconnu sans autorisation. Sur une maquette, construire un tableau prise murale → panneau → port switch → VLAN de test.</p></div></details>
+<details class="lesson"><summary>Coaxial et câble réseau : ne pas les confondre</summary><div class="lesson-body"><p>Le coaxial possède un conducteur central, un isolant, un blindage et une gaine ; il transporte un signal radiofréquence/vidéo. Le câble Ethernet contient des paires torsadées et transporte des données réseau. En vidéo analogique, le coaxial et les connecteurs BNC sont courants ; pour une caméra IP, l'Ethernet RJ45 est habituel.</p></div></details>
+<details class="lesson"><summary>Sonorisation, console, amplificateur et micro sans fil</summary><div class="lesson-body"><p>Chaîne type : microphone → récepteur sans fil → console de mixage → amplificateur de puissance → enceintes passives. Une enceinte active intègre son amplificateur et peut recevoir directement le signal ligne de la console. Deux antennes sur un récepteur peuvent servir à la diversité radio, mais ne suffisent pas à identifier le modèle. Vérifier connecteurs, niveaux, impédance et puissance ; baisser les volumes avant branchement.</p></div></details>
+<details class="lesson"><summary>Caisse de supermarché et logiciel POS</summary><div class="lesson-body"><p>Un POS regroupe terminal tout-en-un ou PC, lecteur code-barres, imprimante tickets, tiroir-caisse, afficheur, terminal de paiement éventuel et logiciel relié à une base d'articles. Le scanner fournit un identifiant ; le logiciel recherche l'article, son prix et son stock, calcule le total et déclenche l'impression du ticket.</p><p>En diagnostic : vérifier alimentation, câble, port USB/réseau, pilote, logiciel et messages d'erreur. Ne pas modifier prix, paiements, comptes ou données clients sans autorisation.</p></div></details>
+<details class="lesson"><summary>Lecteur de codes-barres : modes et configuration</summary><div class="lesson-body"><p>Modes fréquents : USB HID (agit comme un clavier), USB COM (port série virtuel), RS-232, Bluetooth ou radio propriétaire. Identifier le modèle, connecter selon la notice, ouvrir un champ de test, scanner un code et vérifier la chaîne reçue. Configurer suffixe Entrée ou préfixe seulement avec les codes fabricant. Si rien ne s'affiche, vérifier le focus, le mode HID/COM, le pilote et la disposition clavier.</p></div></details>
+<details class="lesson"><summary>FTP et SFTP</summary><div class="lesson-body"><p>FTP est un protocole historique qui peut transmettre identifiants et données en clair. SFTP fonctionne via SSH et chiffre le transfert. FTPS est une autre variante. Pour un service de transfert, utiliser comptes dédiés, permissions minimales, clés SSH si possible, empreinte de clé hôte vérifiée, journaux et pare-feu strict. Ne jamais publier les identifiants ni adresses internes.</p></div></details>
+<details class="lesson"><summary>Installation et préparation d'un ordinateur</summary><div class="lesson-body"><ol><li>Obtenir l'autorisation et sauvegarder les données.</li><li>Vérifier RAM, stockage et compatibilité.</li><li>Identifier UEFI/BIOS, GPT/MBR, Secure Boot et ordre de démarrage.</li><li>Préparer un support d'installation fiable.</li><li>Démarrer sur le support et choisir les partitions avec prudence.</li><li>Installer pilotes et mises à jour depuis des sources fiables.</li><li>Configurer compte, réseau, sécurité et sauvegarde.</li></ol><p>Sur certains PC HP, F9 ouvre le menu de démarrage temporaire ; vérifier le modèle et les indications à l'écran.</p></div></details>
+<details class="lesson"><summary>Vidéoprojecteur et affichage</summary><div class="lesson-body"><p>Relier la source au projecteur avec un câble compatible (HDMI, DisplayPort ou VGA), sélectionner l'entrée, choisir Dupliquer ou Étendre sous Windows, puis régler une résolution/fréquence supportée. Ajuster mise au point et zoom. En cas d'absence d'image, tester câble, entrée et résolution.</p></div></details>
+</section>
+<section class="unit"><h2>7. Logiciels de gestion et bases de données</h2><p>Le cours complet sur ERP, POS, CRM, WMS, architecture, utilisateurs, permissions, SQL, sauvegardes, laboratoires et QCM de 25 questions est publié dans son chapitre dédié.</p><p><a class="button button-primary" href="ditic-logiciels-gestion-chapitre-1.html">Ouvrir le chapitre détaillé sur les logiciels de gestion</a></p></section>
+<p class="footnote">Les fiches publiques constituent un support pédagogique. Les observations spécifiques à un site, les configurations réelles, les identifiants, les données de présence, les données clients et les schémas internes restent exclus de cette publication.</p>
+</div></main><footer class="site-footer"><div class="container"><p>Hyacinthe TPH Training · Apprendre aujourd'hui, construire demain.</p></div></footer></body></html>
