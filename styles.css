@@ -203,3 +203,61 @@ h1 span { color: var(--accent); }
 .language-hub p strong { color:var(--text); }
 .language-hub .button { min-height:42px; }
 @media(max-width:640px){ .language-hub { align-items:stretch; } .language-hub .button { width:100%; } }
+
+
+/* Lisibilité renforcée — typographie plus généreuse sur ordinateur et mobile */
+body {
+  font-size: 18px;
+  line-height: 1.75;
+}
+.main-nav { font-size: 1rem; }
+.brand { font-size: 1.05rem; }
+.button { font-size: 1rem; min-height: 52px; padding: 12px 20px; }
+.hero-copy { font-size: 1.18rem; line-height: 1.75; }
+.hero-note { font-size: 1.05rem; }
+.eyebrow { font-size: .84rem; }
+.card-label { font-size: .78rem; }
+.feature-card h3 { font-size: 1.3rem; }
+.feature-card p:not(.card-label) { font-size: 1.04rem; line-height: 1.7; }
+.status { font-size: .84rem; padding: 5px 11px; }
+.principles h3 { font-size: 1.18rem; }
+.principles p { font-size: 1.02rem; line-height: 1.7; }
+.learning-course > p,
+.module-grid ul,
+.method-grid p,
+.resource-note { font-size: 1.02rem; line-height: 1.75; }
+.module-grid summary { font-size: 1.08rem; }
+.course-tag,
+.lesson-meta span { font-size: .92rem; }
+.breadcrumb { font-size: 1rem; }
+.lesson-block h3 { font-size: 1.28rem; }
+.lesson-block p,
+.objective-list,
+.numbered-steps { font-size: 1.08rem; line-height: 1.8; }
+.concept-grid article p,
+.question-card p { font-size: 1.02rem; line-height: 1.75; }
+.topology-node strong { font-size: 1rem; }
+.topology-node small,
+.topology-link small,
+.caption-note { font-size: .78rem; }
+.vocabulary-table div { font-size: 1.02rem; }
+.sidebar-card h2 { font-size: 1.3rem; }
+.lesson-list strong { font-size: .98rem; }
+.lesson-list small,
+.sidebar-note { font-size: .88rem; }
+.identity-statement { font-size: clamp(1.35rem, 2.6vw, 1.85rem); }
+.identity-english { font-size: 1.12rem; }
+@media (max-width: 640px) {
+  body { font-size: 17px; line-height: 1.75; }
+  .main-nav a { font-size: 1.05rem; }
+  .brand { font-size: .95rem; }
+  .hero-copy { font-size: 1.08rem; }
+  .feature-card h3 { font-size: 1.32rem; }
+  .feature-card p:not(.card-label) { font-size: 1.05rem; }
+  .button { font-size: 1.02rem; min-height: 54px; }
+  .eyebrow { font-size: .78rem; }
+  .course-hero h1 { font-size: clamp(2.25rem, 8vw, 3.4rem); }
+  .lesson-block p,
+  .objective-list,
+  .numbered-steps { font-size: 1.04rem; }
+}
