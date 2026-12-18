@@ -261,3 +261,51 @@ body {
   .objective-list,
   .numbered-steps { font-size: 1.04rem; }
 }
+
+
+/* Deuxième ajustement de lisibilité — textes encore plus confortables */
+body { font-size: 19px; line-height: 1.8; }
+.main-nav { font-size: 1.08rem; }
+.brand { font-size: 1.1rem; }
+.hero-copy { font-size: 1.25rem; }
+.hero-note { font-size: 1.12rem; }
+.eyebrow { font-size: .9rem; letter-spacing: .12em; }
+.card-label { font-size: .84rem; }
+.feature-card h3 { font-size: 1.42rem; }
+.feature-card p:not(.card-label) { font-size: 1.12rem; line-height: 1.78; }
+.status { font-size: .9rem; }
+.principles h3 { font-size: 1.28rem; }
+.principles p { font-size: 1.1rem; line-height: 1.78; }
+.learning-course > p,
+.module-grid ul,
+.method-grid p,
+.resource-note { font-size: 1.1rem; line-height: 1.8; }
+.module-grid summary { font-size: 1.16rem; }
+.course-tag, .lesson-meta span { font-size: 1rem; }
+.breadcrumb { font-size: 1.08rem; }
+.lesson-block h2 { font-size: clamp(1.8rem, 3.3vw, 2.4rem); }
+.lesson-block h3 { font-size: 1.38rem; }
+.lesson-block p,
+.objective-list,
+.numbered-steps { font-size: 1.14rem; line-height: 1.85; }
+.concept-grid article p,
+.question-card p { font-size: 1.1rem; line-height: 1.8; }
+.vocabulary-table div { font-size: 1.1rem; }
+.sidebar-card h2 { font-size: 1.4rem; }
+.lesson-list strong { font-size: 1.05rem; }
+.lesson-list small, .sidebar-note { font-size: .94rem; }
+.identity-english { font-size: 1.18rem; }
+@media (max-width: 640px) {
+  body { font-size: 18px; line-height: 1.8; }
+  .main-nav a { font-size: 1.1rem; }
+  .brand { font-size: 1rem; }
+  .hero-copy { font-size: 1.15rem; }
+  .feature-card h3 { font-size: 1.4rem; }
+  .feature-card p:not(.card-label) { font-size: 1.12rem; }
+  .button { font-size: 1.08rem; min-height: 56px; }
+  .eyebrow { font-size: .84rem; }
+  .lesson-block p,
+  .objective-list,
+  .numbered-steps { font-size: 1.1rem; }
+  .module-grid summary { font-size: 1.12rem; }
+}
