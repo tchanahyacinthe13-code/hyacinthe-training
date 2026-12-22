@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cours public débutant sur le multimètre numérique : symboles AC/DC, tension, intensité, résistance, continuité, sécurité, exercices et quiz corrigé.">
+<meta name="theme-color" content="#071a3a">
+<title>Cours 01 — Utilisation du multimètre numérique | Hyacinthe TPH Training</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<style>
+.meter-course{--ink:#122a47;--paper:#f3f7fc;--border:#d6e1ed;--blue:#1c4778;--warn:#982d38}
+.meter-course .learning-hero h1{max-width:19ch;font-size:clamp(2rem,5.8vw,4.2rem)}
+.meter-course .hero-copy{max-width:760px}
+.meter-reading{background:var(--paper);color:var(--ink);color-scheme:light;padding:35px 0 64px;font-size:clamp(1rem,1.1vw + .4rem,1.18rem);line-height:1.75}
+.meter-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+.meter-toc{position:sticky;top:96px;padding:18px;border:1px solid var(--border);border-radius:14px;background:white;font-size:.95rem}
+.meter-toc h2{font-size:1.18rem;margin-bottom:10px}
+.meter-toc a{display:block;padding:7px 0;border-bottom:1px solid var(--border);color:var(--blue)}
+.meter-toc a:last-child{border:0}.meter-toc a:hover,.meter-toc a:focus-visible{text-decoration:underline}
+.meter-body{min-width:0}.meter-unit{background:white;border:1px solid var(--border);border-radius:16px;margin:0 0 20px;padding:clamp(19px,3.5vw,32px);scroll-margin-top:100px;box-shadow:0 7px 20px #16325209}
+.meter-unit h2{color:var(--blue);font-size:clamp(1.45rem,2.2vw,2rem);line-height:1.25;margin:0 0 15px;letter-spacing:-.025em}
+.meter-unit h3{font-size:1.2rem;margin:24px 0 8px;color:#223e60}
+.meter-unit p{margin:0 0 13px}.meter-unit ul,.meter-unit ol{padding-left:1.4em;margin:8px 0 14px}.meter-unit li{margin:6px 0}
+.meter-note{background:#eaf2fe;border-left:4px solid #286bb0;padding:14px 16px;border-radius:6px;margin:16px 0}
+.meter-warning{background:#fff1f2;border-color:var(--warn);color:#711d26}
+.meter-note p:last-child{margin-bottom:0}
+.meter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.meter-panel{background:#f5f8fc;border:1px solid var(--border);border-radius:12px;padding:15px;min-width:0}
+.meter-panel h3{margin:4px 0 7px}.meter-symbol{display:block;font-size:2.35rem;font-weight:800;color:var(--blue);line-height:1.25}
+.meter-panel figure{margin:12px 0 6px}.meter-panel canvas{display:block;width:100%;height:auto;background:white;border:1px solid var(--border);border-radius:7px}.meter-panel figcaption{font-size:.84rem;line-height:1.45;color:#42607c;margin-top:7px}
+.meter-scroll{overflow-x:auto}.meter-table{width:100%;border-collapse:collapse;line-height:1.5;font-size:.95em}.meter-table th,.meter-table td{text-align:left;vertical-align:top;padding:11px 8px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}.meter-table th{background:#e9f0f8;color:#183e65}.meter-table td:first-child{font-weight:750;white-space:nowrap}
+.ports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#1d2b40;padding:14px;border-radius:12px;text-align:center;color:white;margin:14px 0}
+.jack{display:grid;justify-items:center;gap:5px;border-radius:8px;background:#253851;padding:9px 3px;font-size:.85rem;line-height:1.3}.jack small{font-size:.76rem}.hole{display:block;width:28px;height:28px;border:5px solid #cf3742;border-radius:50%;background:#101926}.hole.black{border-color:#a0afbf}
+.meter-diagram{display:block;background:#142948;color:#fff1b5;padding:16px;border-radius:9px;overflow-x:auto;font:clamp(.75rem,1.9vw,1rem)/1.45 ui-monospace,Consolas,monospace;white-space:pre}
+.meter-form fieldset{margin:15px 0;padding:14px;border:1px solid var(--border);border-radius:10px;min-width:0}.meter-form legend{font-weight:750;padding:0 5px}.meter-form label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}.meter-form input{flex:none;width:1.15rem;height:1.15rem;margin-top:.28rem;accent-color:#1c4778}.meter-form .button{cursor:pointer;font:inherit;font-weight:750}.meter-form .button-secondary{color:var(--blue);border-color:#91abc6}.meter-result{margin-top:16px;padding:14px;border:1px solid #91abc6;border-radius:10px;background:#eaf2fe}.meter-result:empty{display:none}.meter-result li{margin:7px 0}
+.meter-links a{color:#1d5590;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.meter-unit details{margin:12px 0;border:1px solid var(--border);border-radius:9px;padding:10px 13px}.meter-unit summary{cursor:pointer;font-weight:700;color:var(--blue)}.meter-unit details p{margin:8px 0 0}
+@media(max-width:780px){.meter-layout{grid-template-columns:1fr}.meter-toc{position:static}.meter-reading .container{width:calc(100% - 28px)}}
+@media(max-width:510px){.meter-grid{grid-template-columns:1fr}.meter-table th,.meter-table td{padding:8px 5px}.meter-form .button{width:100%;margin:5px 0}}
+@media print{.site-header,.meter-toc,.site-footer,.meter-form button{display:none}.meter-layout{display:block}.meter-unit{box-shadow:none;break-inside:avoid}.meter-reading{background:white;color:black}}
+</style>
+</head>
+<body class="meter-course">
+<header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="index.html" aria-label="Hyacinthe TPH Training, accueil"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a>
+<button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+<nav class="main-nav" id="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="apprendre.html">Apprentissage</a><a href="branche-automatisation-robotique.html">Électricité et électronique</a><a href="#quiz">Évaluation</a></nav></div></header>
+<main>
+<section class="learning-hero"><div class="container">
+<p class="eyebrow">BRANCHE 05 · ÉLECTRICITÉ ET ÉLECTRONIQUE · COURS 01</p>
+<h1>Utilisation du <span>multimètre numérique.</span></h1>
+<p class="hero-copy">Lire les symboles AC et DC, choisir la bonne fonction, mesurer une pile et vérifier un fil sans danger. Un cours de base pour comprendre l’électricité avant de pratiquer.</p>
+<div class="learning-pills"><span>Débutant</span><span>Français</span><span>Accès libre</span><span>Théorie + atelier + QCM</span></div>
+<div class="hero-actions"><a class="button button-primary" href="#securite">Commencer le cours</a><a class="button button-secondary" href="#quiz">Faire le QCM</a></div>
+</div></section>
+<section class="meter-reading"><div class="container meter-layout">
+<nav class="meter-toc" aria-label="Sommaire du cours">
+<h2>Sommaire</h2>
+<a href="#securite">1. Sécurité et objectifs</a><a href="#grandeurs">2. Grandeurs électriques</a><a href="#ac-dc">3. Courant continu / alternatif</a><a href="#symboles">4. Symboles et bornes</a><a href="#tension">5. Mesurer une tension</a><a href="#resistance">6. Résistance et continuité</a><a href="#intensite">7. Mesurer une intensité</a><a href="#lecture">8. Lire les résultats</a><a href="#atelier">9. Atelier pratique</a><a href="#quiz">10. QCM corrigé</a><a href="#sources">Sources</a>
+</nav>
+<div class="meter-body">
+<article class="meter-unit" id="securite">
+<h2>1. Sécurité et objectifs</h2>
+<div class="meter-note meter-warning"><strong>Attention : l’électricité peut être mortelle.</strong><p>Ce cours pratique est limité à une pile ordinaire de 1,5 V et à des composants isolés. Ne teste pas les prises secteur, tableaux, onduleurs, condensateurs, batteries de véhicule, circuits de forte puissance ni appareils ouverts reliés au secteur. Pour ces installations, fais intervenir un professionnel qualifié.</p></div>
+<p>Un multimètre rassemble plusieurs appareils de mesure : voltmètre, ampèremètre et ohmmètre. À la fin de cette leçon, tu sauras choisir la bonne position du sélecteur, identifier les bornes et expliquer pourquoi on mesure une tension en dérivation et une intensité en série.</p>
+<ul><li>Consulte la notice de ton modèle. Vérifie l’état des cordons, l’isolant, les bornes, les limites et les fusibles avant utilisation.</li><li>Garde les doigts derrière les protections des pointes. Ne touche jamais leur partie métallique pendant une mesure.</li><li>Vérifie la position du sélecteur et la borne rouge avant chaque mesure. Ne mesure jamais une tension avec le cordon dans une entrée A ou mA.</li><li>Les fonctions Ω, continuité et diode s’utilisent uniquement sur un composant isolé et hors tension, sans énergie stockée.</li><li>La catégorie CAT et la tension assignée des cordons et du multimètre indiquent leur environnement d’utilisation ; elles ne constituent pas une autorisation pour un débutant à travailler sous tension.</li></ul>
+</article>
+<article class="meter-unit" id="grandeurs"><h2>2. Les trois grandeurs essentielles</h2>
+<div class="meter-scroll"><table class="meter-table"><thead><tr><th scope="col">Grandeur</th><th scope="col">Unité</th><th scope="col">Rôle</th></tr></thead><tbody>
+<tr><td>Tension (U)</td><td>Volt (V)</td><td>Différence de potentiel entre deux points.</td></tr>
+<tr><td>Intensité (I)</td><td>Ampère (A)</td><td>Débit de charge électrique qui traverse un circuit.</td></tr>
+<tr><td>Résistance (R)</td><td>Ohm (Ω)</td><td>Opposition au passage du courant, dans un conducteur ou composant résistif.</td></tr>
+</tbody></table></div>
+<p>Pour un conducteur ohmique, la loi d’Ohm donne <strong>U = R × I</strong>. Par exemple, avec 1,5 V aux bornes d’une résistance de 1 000 Ω, on attend environ 0,0015 A, soit 1,5 mA.</p>
+<p>1 kΩ = 1 000 Ω ; 1 mA = 0,001 A ; 1 mV = 0,001 V.</p></article>
+<article class="meter-unit" id="ac-dc"><h2>3. Courant continu et courant alternatif</h2>
+<div class="meter-grid">
+<section class="meter-panel"><span class="meter-symbol" aria-label="Ligne droite au-dessus d’une ligne discontinue">⎓</span><h3>DC / CC · Continu</h3><p>Le courant garde le même sens ; son intensité peut varier. Une pile fournit une tension de polarité stable.</p><figure><canvas id="dc-graph" width="460" height="180" role="img" aria-label="Graphique de tension continue constante et positive en fonction du temps">Le tracé est une ligne horizontale au-dessus de zéro.</canvas><figcaption>Exemple de tension continue constante (V en fonction du temps).</figcaption></figure><p><strong>Exemples :</strong> piles, batteries, sorties USB 5 V.</p></section>
+<section class="meter-panel"><span class="meter-symbol" aria-label="Tilde, ligne ondulée">~</span><h3>AC / CA · Alternatif</h3><p>Le courant change périodiquement de sens. Une tension alternative sinusoïdale change de polarité.</p><figure><canvas id="ac-graph" width="460" height="180" role="img" aria-label="Graphique de tension alternative sinusoïdale avec alternances positives et négatives">Le tracé oscille de part et d’autre de zéro.</canvas><figcaption>Exemple de tension alternative sinusoïdale (V en fonction du temps).</figcaption></figure><p><strong>Exemple :</strong> réseau électrique (souvent 230 V, 50 Hz ; ne pas mesurer en débutant).</p></section>
+</div><p>Pour mesurer une <strong>tension</strong>, sélectionne V⎓ en continu ou V~ en alternatif. Pour une <strong>intensité</strong>, sélectionne A⎓ ou A~, si la fonction est prévue sur ton appareil. Le symbole de la forme du courant accompagne donc la grandeur à mesurer.</p><p>En alternatif, le nombre affiché est normalement une valeur efficace prévue par l’appareil, selon sa bande de fréquence et sa forme d’onde ; ce n’est pas la valeur de crête de la sinusoïde.</p>
+</article>
+<article class="meter-unit" id="symboles"><h2>4. Identifier les symboles, le sélecteur et les bornes</h2>
+<div class="meter-scroll"><table class="meter-table"><thead><tr><th scope="col">Symbole</th><th scope="col">Fonction</th><th scope="col">Exemple</th></tr></thead><tbody>
+<tr><td>V⎓ / DCV</td><td>Tension continue</td><td>Pile</td></tr>
+<tr><td>V~ / ACV</td><td>Tension alternative</td><td>Source de laboratoire CA isolée</td></tr>
+<tr><td>A⎓ / DCA</td><td>Intensité continue</td><td>Petit circuit sur pile</td></tr>
+<tr><td>A~ / ACA</td><td>Intensité alternative, si disponible</td><td>Équipement de formation adapté</td></tr>
+<tr><td>Ω / kΩ</td><td>Résistance</td><td>Résistance isolée</td></tr>
+<tr><td>))) / bip</td><td>Continuité</td><td>Fil isolé et déconnecté</td></tr>
+<tr><td>Diode (▷|)</td><td>Test diode, symbole possible selon modèle</td><td>Diode isolée ; chute de tension directe</td></tr>
+<tr><td>Hz</td><td>Fréquence</td><td>Nombre de cycles par seconde</td></tr>
+<tr><td>OFF</td><td>Arrêt</td><td>Après retrait des pointes</td></tr>
+</tbody></table></div>
+<h3>Les entrées des cordons</h3>
+<div class="ports" role="img" aria-label="Exemple schématique d'un multimètre à trois bornes : A, COM et V ohms. L'ordre réel varie selon le modèle.">
+<div class="jack"><strong>A / 10 A</strong><span class="hole"></span><small>Intensité uniquement</small></div>
+<div class="jack"><strong>COM</strong><span class="hole black"></span><small>Cordon noir</small></div>
+<div class="jack"><strong>V Ω</strong><span class="hole"></span><small>Cordon rouge pour tension et résistance</small></div>
+</div>
+<p>COM est la borne commune (noir). Le rouge va habituellement sur VΩ pour tension, résistance, continuité ou diode. Certains appareils disposent d’une borne mA/µA séparée ou partagée : pour une intensité, seules les indications et limites du modèle font foi.</p>
+<p>Le sélecteur peut être manuel (200 mV, 2 V, 20 V, etc.) ou à gamme automatique. Sur certains multimètres, une touche SELECT fait basculer entre AC/DC ou Ω/bip/diode.</p></article>
+<article class="meter-unit" id="tension"><h2>5. Mesurer la tension d’une pile en continu</h2>
+<p>Une tension se mesure <strong>en dérivation (en parallèle)</strong>, entre deux points. Le multimètre garde une grande résistance interne pour perturber le moins possible le circuit.</p>
+<ol><li>Utilise une seule pile AA de 1,5 V non endommagée, posée sur une surface sèche et non conductrice.</li><li>Multimètre déconnecté : noir dans COM, rouge dans VΩ ; sélectionne V⎓.</li><li>Si le calibre est manuel, choisis un calibre supérieur à 1,5 V, par exemple 2 V ou 20 V suivant l’appareil. En cas de mesure inconnue sur une source d’exercice sûre, commence au calibre supérieur adapté.</li><li>Place la pointe noire sur le pôle − de la pile et la rouge sur le pôle +. Empêche les pointes de se toucher.</li><li>Lis la valeur et retire les pointes. Une pile neuve peut afficher environ 1,5 à 1,6 V à vide selon son type. Une mesure à vide ne suffit pas à déterminer son état sous charge.</li></ol>
+<pre class="meter-diagram" aria-label="Voltmètre branché entre les bornes positive et négative de la pile">       Multimètre : V⎓
+      ┌────( V )────┐
+      │             │
+     (+)   PILE    (−)
+           1,5 V</pre>
+<div class="meter-note"><strong>Exemple :</strong> −1,52 V indique ici que les deux pointes sont inversées par rapport à la polarité de la pile.</div>
+<h3>Et en alternatif ?</h3><p>Le mode V~ mesure la tension alternative. Sur un banc d’apprentissage isolé et de très basse tension, sous supervision, le voltmètre se branche également en parallèle. N’effectue pas cet essai sur une prise murale.</p>
+</article>
+<article class="meter-unit" id="resistance"><h2>6. Résistance, continuité et diode</h2>
+<div class="meter-note meter-warning">Ces tests sont réservés à des composants isolés, entièrement hors tension et sans énergie stockée. Ne les utilise pas sur une installation secteur.</div>
+<h3>Résistance (Ω)</h3><ol><li>Prends une résistance détachée de tout circuit.</li><li>Noir sur COM, rouge sur VΩ, sélecteur Ω. Calibre manuel : choisis un calibre supérieur à la valeur attendue.</li><li>Place les pointes aux deux extrémités. Une résistance de 1 kΩ de tolérance ±5 % peut afficher entre 950 et 1 050 Ω.</li></ol>
+<h3>Continuité (bip)</h3><ol><li>Choisis un fil seul, déconnecté aux deux extrémités.</li><li>Avec noir sur COM et rouge sur VΩ, sélectionne le symbole du buzzer. Rapproche les deux pointes pour vérifier le fonctionnement du bip.</li><li>Touche une extrémité avec chaque pointe. Un bip indique un passage électrique de faible résistance selon le seuil du modèle. OL ou absence de bip peut indiquer un circuit ouvert ou une résistance trop élevée.</li></ol>
+<p>Le bip ne prouve pas qu’un câble peut supporter une charge ni que son isolation est bonne.</p>
+<h3>Diode</h3><p>Cette fonction applique un petit courant de test à une diode isolée. Une diode au silicium en bon état affiche fréquemment environ 0,5 à 0,8 V dans le sens passant et OL dans l’autre sens ; les valeurs varient selon le composant et l’appareil.</p></article>
+<article class="meter-unit" id="intensite"><h2>7. Comprendre la mesure d’intensité</h2>
+<p>L’ampèremètre doit être placé <strong>en série</strong> : le courant qui traverse le composant traverse aussi l’appareil. Pour apprendre, utilise le schéma et le calcul ci-dessous plutôt qu’un test sur une installation réelle.</p>
+<pre class="meter-diagram" aria-label="Ampèremètre en série dans une boucle comprenant une pile et une résistance">  ┌────( A⎓ )────[ R ]────┐
+  │                       │
+  └──── (+)  PILE  (−) ───┘
+            1,5 V</pre>
+<p>Dans cet exemple théorique, R = 1 kΩ : I = 1,5 / 1 000 = 1,5 mA. Un ampèremètre adapté, avec son entrée de courant protégée et son calibre approprié, devrait afficher un résultat proche.</p>
+<p>Lors d’un futur atelier supervisé, il faudra couper l’alimentation avant d’insérer l’appareil en série, sélectionner le mode et la borne de courant conforme à la notice, vérifier le fusible et n’alimenter ensuite qu’un montage limité en courant. À la fin, couper l’alimentation, retirer le multimètre et remettre le cordon rouge sur VΩ.</p>
+<div class="meter-note meter-warning"><strong>Erreur dangereuse :</strong> ne place jamais un multimètre en mode A ou mA directement entre les deux pôles d’une pile ou d’une autre source de tension. Sa faible impédance crée un court-circuit, avec risque de brûlure, d’arc, de dommages ou d’incendie. N’utilise pas une prise domestique pour apprendre cette mesure.</div></article>
+<article class="meter-unit" id="lecture"><h2>8. Interpréter l’affichage et les erreurs</h2>
+<div class="meter-scroll"><table class="meter-table"><thead><tr><th scope="col">Affichage</th><th scope="col">Interprétation possible</th></tr></thead><tbody><tr><td>1,52 V</td><td>Tension positive de 1,52 volt dans l’exemple de la pile.</td></tr><tr><td>−1,52 V</td><td>Polarité inversée par rapport aux pointes, en continu.</td></tr><tr><td>OL / 1</td><td>Hors calibre ou circuit ouvert en Ω/continuité, selon le mode et le modèle.</td></tr><tr><td>0,00</td><td>Grandeur nulle ou trop faible pour la résolution, mauvais contact ou réglage erroné. Ne prouve pas l’absence de danger électrique.</td></tr><tr><td>1,00 kΩ</td><td>1 000 Ω.</td></tr><tr><td>2,5 mA</td><td>0,0025 A.</td></tr></tbody></table></div>
+<p>À chaque mesure, vérifie le type de grandeur, le symbole AC/DC, l’unité affichée, le calibre, les bornes et la plausibilité de la valeur. Note le résultat avec son unité. Si quelque chose est inattendu, arrête et vérifie la notice sans passer à une source plus dangereuse.</p></article>
+<article class="meter-unit" id="atelier"><h2>9. Atelier pratique sûr</h2>
+<p>Prépare une pile AA de 1,5 V, un fil isolé déconnecté aux deux bouts, une résistance de 1 kΩ isolée, un multimètre et ses cordons en bon état.</p>
+<ol><li>Identifie COM, VΩ, le sélecteur V⎓, V~ et Ω sans brancher les pointes à une source.</li><li>Mesure la tension de la pile en V⎓ et note le résultat avec l’unité ; inverse les pointes uniquement sur cette pile pour observer le signe.</li><li>Mesure la résistance isolée en Ω et compare avec sa valeur nominale.</li><li>Enlève la pile du montage et utilise uniquement le fil déconnecté pour tester la continuité. Compare fil intact et pointes séparées.</li><li>Sur papier, calcule l’intensité théorique pour 1,5 V et 1 kΩ. Dessine le branchement de l’ampèremètre en série ; ne fais pas de test d’intensité non supervisé.</li></ol>
+<details><summary>Correction et résultats attendus</summary><p>Une tension proche de 1,5 V (selon l’état de la pile), signe négatif lorsque les pointes sont inversées ; résistance proche de 1 kΩ ; bip pour un fil de faible résistance, pas de bip lorsque les pointes sont séparées ; intensité théorique 1,5 mA. Aucune mesure secteur n’est nécessaire.</p></details>
+</article>
+<article class="meter-unit" id="quiz"><h2>10. Évaluation formative · QCM</h2><p>Choisis une réponse par question. Tu peux recommencer autant de fois que nécessaire. Résultat uniquement affiché sur cette page, sans inscription.</p>
+<form class="meter-form" id="meter-quiz">
+<fieldset><legend>1. Quel symbole représente la tension continue ?</legend><label><input type="radio" name="q1" value="a" required> V~</label><label><input type="radio" name="q1" value="b"> V⎓</label><label><input type="radio" name="q1" value="c"> Ω</label></fieldset>
+<fieldset><legend>2. Quel symbole représente la tension alternative ?</legend><label><input type="radio" name="q2" value="a" required> V~</label><label><input type="radio" name="q2" value="b"> V⎓</label><label><input type="radio" name="q2" value="c"> A⎓</label></fieldset>
+<fieldset><legend>3. Dans quelle borne branche-t-on généralement le cordon noir ?</legend><label><input type="radio" name="q3" value="a" required> A</label><label><input type="radio" name="q3" value="b"> VΩ</label><label><input type="radio" name="q3" value="c"> COM</label></fieldset>
+<fieldset><legend>4. Pour mesurer une tension sur une pile, le cordon rouge est sur :</legend><label><input type="radio" name="q4" value="a" required> VΩ</label><label><input type="radio" name="q4" value="b"> 10 A</label><label><input type="radio" name="q4" value="c"> mA</label></fieldset>
+<fieldset><legend>5. Le voltmètre se place :</legend><label><input type="radio" name="q5" value="a" required> En série</label><label><input type="radio" name="q5" value="b"> En parallèle</label><label><input type="radio" name="q5" value="c"> En court-circuit</label></fieldset>
+<fieldset><legend>6. Avant de mesurer la résistance d’un composant, il faut :</legend><label><input type="radio" name="q6" value="a" required> L’alimenter</label><label><input type="radio" name="q6" value="b"> Le brancher au secteur</label><label><input type="radio" name="q6" value="c"> L’isoler, hors tension et sans énergie stockée</label></fieldset>
+<fieldset><legend>7. Le test de continuité émet généralement un bip lorsque :</legend><label><input type="radio" name="q7" value="a" required> La résistance est suffisamment faible</label><label><input type="radio" name="q7" value="b"> Le conducteur est nécessairement isolé électriquement</label><label><input type="radio" name="q7" value="c"> Le secteur est présent</label></fieldset>
+<fieldset><legend>8. Pourquoi ne faut-il jamais brancher le mode A directement aux bornes d’une source ?</legend><label><input type="radio" name="q8" value="a" required> Cela améliore la précision</label><label><input type="radio" name="q8" value="b"> Cela crée un court-circuit dangereux</label><label><input type="radio" name="q8" value="c"> Le résultat serait simplement négatif</label></fieldset>
+<fieldset><legend>9. Avec 1,5 V et 1 kΩ, quelle intensité théorique obtient-on ?</legend><label><input type="radio" name="q9" value="a" required> 15 A</label><label><input type="radio" name="q9" value="b"> 150 mA</label><label><input type="radio" name="q9" value="c"> 1,5 mA</label></fieldset>
+<fieldset><legend>10. Quel exercice est adapté à un débutant ?</legend><label><input type="radio" name="q10" value="a" required> Mesurer une seule pile AA de 1,5 V</label><label><input type="radio" name="q10" value="b"> Contrôler un tableau sous tension</label><label><input type="radio" name="q10" value="c"> Ouvrir un onduleur relié au secteur</label></fieldset>
+<button class="button button-primary" type="submit">Corriger mes réponses</button> <button class="button button-secondary" type="reset">Recommencer</button>
+<div id="meter-result" class="meter-result" role="status" aria-live="polite" tabindex="-1"></div>
+</form>
+<noscript><p>JavaScript est désactivé. Correction : 1 B, 2 A, 3 C, 4 A, 5 B, 6 C, 7 A, 8 B, 9 C, 10 A.</p></noscript>
+</article>
+<article class="meter-unit meter-links" id="sources"><h2>Sources et suite du cours</h2>
+<ul><li><a href="https://www.fluke.com/fr-fr/apprendre/blog/securite/guide-multimetre" target="_blank" rel="noopener noreferrer">Fluke — Guide de sécurité des multimètres numériques</a></li><li><a href="https://www.fluke.com/fr-fr/apprendre/blog/multimetres-numeriques/comment-mesurer-la-tension-ac" target="_blank" rel="noopener noreferrer">Fluke — Principes de mesure de la tension alternative</a></li><li><a href="https://assets.fluke.com/manuals/78______umfre0100.pdf" target="_blank" rel="noopener noreferrer">Fluke — Exemple de notice et de précautions d’utilisation (modèle 78)</a></li></ul>
+<p>Les symboles et bornes varient selon les modèles. La prochaine démonstration pourra s’appuyer sur la notice et les marquages de l’appareil réellement utilisé. Ce support ne remplace pas une formation habilitante en sécurité électrique.</p>
+<p><a class="button button-secondary" style="color:#1c4778;border-color:#91abc6;text-decoration:none" href="branche-automatisation-robotique.html">← Retour à Électricité et électronique</a></p>
+</article>
+</div></div></section>
+</main>
+<footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Aujourd’hui, apprendre à connecter des ordinateurs. Demain, construire des machines.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
+<script>
+(function(){
+  function graph(id, alternating){
+    const el=document.getElementById(id),c=el.getContext('2d');
+    if(!c)return;
+    const w=el.width,h=el.height,left=43,right=w-14,base=alternating?89:145;
+    c.fillStyle='#ffffff';c.fillRect(0,0,w,h);
+    c.strokeStyle='#e1e9f2';c.lineWidth=1;
+    for(let x=left;x<=right;x+=40){c.beginPath();c.moveTo(x,12);c.lineTo(x,h-27);c.stroke();}
+    for(let y=16;y<h-25;y+=25){c.beginPath();c.moveTo(left,y);c.lineTo(right,y);c.stroke();}
+    c.strokeStyle='#59728b';c.lineWidth=1.5;c.beginPath();c.moveTo(left,10);c.lineTo(left,h-26);c.moveTo(left,base);c.lineTo(right,base);c.stroke();
+    c.fillStyle='#385576';c.font='15px system-ui';c.fillText('V',8,16);c.fillText('0',22,base+5);c.fillText('+',22,alternating?base-49:41);if(alternating)c.fillText('−',22,base+49);c.fillText('Temps',w-71,h-7);
+    c.strokeStyle=alternating?'#2168b1':'#14805e';c.lineWidth=4;c.beginPath();
+    for(let x=left;x<=right;x++){const y=alternating?base-54*Math.sin((x-left)/(right-left)*Math.PI*6):42;if(x===left)c.moveTo(x,y);else c.lineTo(x,y);}c.stroke();
+  }
+  graph('dc-graph',false);graph('ac-graph',true);
+  const form=document.getElementById('meter-quiz'),out=document.getElementById('meter-result');
+  const answers=[['b','V⎓ désigne la tension continue.'],['a','V~ désigne la tension alternative.'],['c','COM est la borne commune du cordon noir.'],['a','La borne VΩ convient à la mesure de tension sur ce modèle-type ; vérifier la notice.'],['b','La tension se mesure en parallèle.'],['c','La résistance se mesure sur un composant isolé et hors tension.'],['a','Le bip indique une résistance inférieure au seuil du modèle.'],['b','Le mode A présente une faible impédance : le connecter à la source provoque un court-circuit.'],['c','1,5 / 1 000 = 0,0015 A = 1,5 mA.'],['a','Commencer par une pile AA ordinaire, pas une installation secteur.']];
+  form.addEventListener('submit',function(e){e.preventDefault();if(!form.reportValidity())return;
+    const data=new FormData(form);let score=0;const list=document.createElement('ol');
+    answers.forEach(function(a,i){const right=data.get('q'+(i+1))===a[0];if(right)score++;const item=document.createElement('li');item.textContent=(right?'Correct — ':'À revoir — ')+a[1];list.appendChild(item);});
+    const title=document.createElement('strong');title.textContent='Résultat : '+score+'/10 — '+(score>=8?'Bonne compréhension !':'Relis les sections concernées et réessaie.');
+    out.replaceChildren(title,list);out.focus();
+  });
+  form.addEventListener('reset',function(){out.replaceChildren();});
+})();
+</script>
+</body></html>
