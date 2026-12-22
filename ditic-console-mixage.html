@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Apprendre à utiliser une console de mixage, suivre le signal audio et diagnostiquer les pannes de sonorisation courantes.">
+<meta name="theme-color" content="#071a3a">
+<title>Console de mixage : réglages et dépannage | Hyacinthe TPH Training</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<style>
+  .audio-course{--red:#b4232f;--red-light:#ff929b;--yellow:#fff0a6;--ink:#172b46;--soft:#f5f8fc;--border:#d8e1ec}
+  .audio-hero{padding:56px 0 64px;background:radial-gradient(ellipse at 85% 20%,#21466e,transparent 55%),#081b34}
+  .audio-hero .eyebrow{font-size:1rem;letter-spacing:.06em}
+  .audio-hero h1{color:var(--red-light);font-size:clamp(2.45rem,6vw,4.7rem);line-height:1.08;letter-spacing:-.035em;max-width:19ch}
+  .audio-hero .hero-copy{font-size:clamp(1.18rem,2vw,1.4rem);line-height:1.65;max-width:760px;color:#e7eff9}
+  .audio-hero .breadcrumb{margin-bottom:22px;color:#e0e9f7}
+  .audio-course .reading{background:var(--soft);color:var(--ink);padding:36px 0 72px;font-size:clamp(1.2rem,1.5vw,1.35rem);line-height:1.78;color-scheme:light}
+  .audio-course .reading-wrap{width:min(1120px,calc(100% - 40px));margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+  .audio-course .lesson-nav{position:sticky;top:100px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px;font-size:1.05rem;line-height:1.55}
+  .audio-course .lesson-nav h2{margin:0 0 12px;color:var(--ink);font-size:1.22rem}
+  .audio-course .lesson-nav a{display:block;padding:9px 0;color:#254a76;border-bottom:1px solid var(--border);text-decoration:underline;text-underline-offset:3px}
+  .audio-course .lesson-nav a:last-child{border:0}
+  .audio-course .lesson-content{min-width:0}
+  .audio-course .unit{background:white;border:1px solid var(--border);border-radius:18px;padding:clamp(22px,4vw,42px);margin-bottom:26px;box-shadow:0 10px 24px #1839550a;scroll-margin-top:95px}
+  .audio-course .unit h2{font-size:clamp(1.75rem,3vw,2.4rem);line-height:1.23;letter-spacing:-.025em;color:var(--red);margin:0 0 18px}
+  .audio-course .unit h3{font-size:clamp(1.3rem,2.1vw,1.65rem);line-height:1.3;color:#203e64;margin:22px 0 9px}
+  .audio-course .unit p{margin:0 0 16px}
+  .audio-course .unit li{margin-bottom:9px}
+  .audio-course .unit ul,.audio-course .unit ol{padding-left:1.35em;margin-top:10px}
+  .audio-course mark{background:var(--yellow);color:#352900;padding:.06em .16em;border-radius:.15em;font-weight:750}
+  .audio-course .callout{border-left:5px solid #d5a415;background:#fff6d0;border-radius:4px 12px 12px 4px;padding:16px 20px;margin:22px 0;line-height:1.65}
+  .audio-course .callout p:last-child{margin-bottom:0}
+  .audio-course .safety{border-color:var(--red);background:#fff1f2;color:#701925}
+  .audio-course .chain{display:grid;gap:9px;list-style:none;padding:0!important;margin:22px 0 10px}
+  .audio-course .chain li{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:13px;padding:14px 17px;border:1px solid var(--border);background:#eff5fc;border-radius:12px;margin:0}
+  .audio-course .chain .arrow{display:block;text-align:center;background:transparent;border:0;padding:0;color:#557ba7;font-weight:bold;font-size:1.35rem;line-height:1}
+  .audio-course .chain .chain-num{display:grid;place-items:center;background:#17385d;color:#fff;aspect-ratio:1;border-radius:12px;font-weight:bold}
+  .audio-course .chain strong,.audio-course .chain span:not(.chain-num){display:block}
+  .audio-course .chain span:not(.chain-num){font-size:.95em;color:#395677}
+  .audio-course .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+  .audio-course .control{border:1px solid var(--border);padding:18px;border-radius:12px;background:#f7f9fc;min-width:0}
+  .audio-course .control strong{display:block;color:var(--red);font-size:1.25rem;margin-bottom:5px}
+  .audio-course .control p{font-size:1.05em;margin:0;line-height:1.55}
+  .audio-course .fault{border-top:1px solid var(--border);padding:17px 0 9px}
+  .audio-course .fault:first-of-type{border-top:0}
+  .audio-course .fault h3{margin:0 0 9px}
+  .audio-course .fault p{margin:0 0 10px}
+  .audio-course .fault b{color:#1e416c}
+  .audio-course .table-wrap{overflow-x:auto}
+  .audio-course table{width:100%;border-collapse:collapse;font-size:1em;line-height:1.55}
+  .audio-course th,.audio-course td{border-bottom:1px solid var(--border);padding:14px;text-align:left;vertical-align:top}
+  .audio-course th{background:#eaf1fa;color:#1b3d65}
+  .audio-course tbody tr:nth-child(even){background:#f6f9fc}
+  .audio-course fieldset{min-width:0;border:1px solid var(--border);border-radius:12px;padding:19px;margin:0 0 18px}
+  .audio-course legend{font-weight:700;padding:0 8px;line-height:1.45}
+  .audio-course .choice{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;margin:10px 0;font-size:1em;line-height:1.5;cursor:pointer}
+  .audio-course input[type=radio]{accent-color:#b4232f;width:21px;height:21px;flex-shrink:0;margin:4px 0}
+  .audio-course .choice:focus-within{outline:2px solid #507caf;outline-offset:2px}
+  .audio-course .explain{padding:14px 16px;border-radius:10px;background:#fff6d0;margin-bottom:10px}
+  .audio-course .explain[hidden]{display:none}
+  .audio-course .quiz-buttons{display:flex;gap:12px;flex-wrap:wrap}
+  .audio-course .quiz-buttons .button{font-size:1.13rem;cursor:pointer}
+  .audio-course .quiz-buttons .button-secondary{color:#22446b;border-color:#7f9bbc;background:#fff}
+  .audio-course .result{margin:15px 0;font-weight:750;color:#21456d}
+  .audio-course .reading a.button-primary{font-size:1.12rem}
+  .audio-course .footer-content{font-size:1rem}
+  @media(max-width:900px){.audio-course .reading-wrap{grid-template-columns:1fr}.audio-course .lesson-nav{position:static}.audio-course .lesson-nav a{display:inline-block;border:0;margin-right:12px;font-size:1.1rem}}
+  @media(max-width:640px){.audio-course .reading-wrap{width:calc(100% - 24px);gap:16px}.audio-course .unit{padding:22px 17px}.audio-course .controls{grid-template-columns:1fr}.audio-course .reading{font-size:1.22rem;line-height:1.7}.audio-hero{padding:40px 0 44px}.audio-course .chain li{grid-template-columns:42px minmax(0,1fr)}.audio-course th,.audio-course td{padding:10px 8px;overflow-wrap:anywhere}}
+</style>
+</head>
+<body class="audio-course">
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="index.html" aria-label="Hyacinthe TPH Training, accueil"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a>
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+  <nav class="main-nav" id="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="apprendre.html">Espace d’apprentissage</a><a href="branche-administration-systemes.html#ditic">Parcours D.I.T.I.C.</a></nav>
+</div></header>
+<main>
+  <section class="audio-hero"><div class="container">
+    <a class="breadcrumb" href="apprendre.html#ditic">← Retour au parcours D.I.T.I.C.</a>
+    <p class="eyebrow">D.I.T.I.C. · AUDIOVISUEL ET SONORISATION</p>
+    <h1>Maîtriser la console de mixage : réglages et dépannage</h1>
+    <p class="hero-copy">Pourquoi un microphone ne fonctionne-t-il plus alors que la musique continue ? Apprends à gérer une console audio, à suivre le signal et à raisonner comme un technicien du son.</p>
+    <div class="hero-actions"><a class="button button-primary" href="#comprendre">Commencer la leçon</a><a class="button button-secondary" href="#diagnostic">Consulter les pannes fréquentes</a></div>
+  </div></section>
+  <div class="reading"><div class="reading-wrap">
+    <nav class="lesson-nav" aria-label="Sommaire de la leçon"><h2>Dans cette leçon</h2>
+      <a href="#comprendre">1. Comprendre la chaîne audio</a>
+      <a href="#commandes">2. Les commandes</a>
+      <a href="#reglages">3. Gérer la console</a>
+      <a href="#diagnostic">4. Diagnostiquer les pannes</a>
+      <a href="#fiche">5. Fiche de diagnostic</a>
+      <a href="#intervention">6. Qui intervient ?</a>
+      <a href="#quiz">7. Exercice pratique</a>
+    </nav>
+    <div class="lesson-content">
+      <section class="unit" id="comprendre">
+        <h2>1. Comprendre la console de mixage</h2>
+        <p>Une <mark>console de mixage (Audio Mixer)</mark> reçoit plusieurs sources audio, permet de régler leurs niveaux et leurs fréquences, puis les mélange pour les envoyer vers le système de diffusion.</p>
+        <p>Dans un magasin, une salle de conférence ou une église, on peut par exemple mélanger une annonce au microphone et une musique provenant d'un ordinateur.</p>
+        <h3>La chaîne de sonorisation</h3>
+        <ol class="chain" aria-label="Trajet du signal audio">
+          <li><span class="chain-num">1</span><div><strong>Microphone / lecteur musical</strong><span>La source produit le signal audio.</span></div></li>
+          <li class="arrow" aria-hidden="true">↓</li>
+          <li><span class="chain-num">2</span><div><strong>Console de mixage</strong><span>Entrées MIC ou LINE, réglages et mélange ; sortie MAIN OUT.</span></div></li>
+          <li class="arrow" aria-hidden="true">↓</li>
+          <li><span class="chain-num">3</span><div><strong>Amplificateur</strong><span>Augmente la puissance pour les haut-parleurs passifs.</span></div></li>
+          <li class="arrow" aria-hidden="true">↓</li>
+          <li><span class="chain-num">4</span><div><strong>Haut-parleurs</strong><span>Diffusent le son dans l’espace.</span></div></li>
+        </ol>
+        <p>Avec des enceintes actives, l’amplificateur est intégré. Un microphone sans fil passe d’abord par son récepteur audio.</p>
+        <div class="callout"><strong>Le réflexe du technicien :</strong> suivre le signal de la source vers la sortie et repérer l’étape à laquelle il disparaît.</div>
+      </section>
+      <section class="unit" id="commandes">
+        <h2>2. Les principales commandes</h2>
+        <p>Chaque canal permet de contrôler une source. Voici les commandes les plus courantes ; leur emplacement varie selon les modèles.</p>
+        <div class="controls">
+          <article class="control"><strong>GAIN / TRIM</strong><p>Règle le niveau d’entrée du signal avant le mixage.</p></article>
+          <article class="control"><strong>EQ</strong><p>Corrige les graves (LOW), médiums (MID) et aigus (HIGH).</p></article>
+          <article class="control"><strong>AUX</strong><p>Envoie le signal vers une sortie auxiliaire, un retour ou un effet.</p></article>
+          <article class="control"><strong>PAN / BAL</strong><p>Positionne ou équilibre le signal à gauche et à droite.</p></article>
+          <article class="control"><strong>MUTE</strong><p>Coupe temporairement le canal dans le mixage concerné.</p></article>
+          <article class="control"><strong>SOLO / PFL</strong><p>Permet d’écouter ou de mesurer un canal isolément selon la console.</p></article>
+          <article class="control"><strong>FADER</strong><p>Règle le niveau du canal dans le mixage.</p></article>
+          <article class="control"><strong>MASTER</strong><p>Contrôle le niveau général de la sortie principale.</p></article>
+        </div>
+        <div class="callout"><strong>À retenir :</strong> <mark>GAIN ≠ FADER</mark>. Le gain règle l’entrée ; le fader contrôle le niveau du canal dans le mélange.</div>
+      </section>
+      <section class="unit" id="reglages">
+        <h2>3. Comment gérer correctement la console ?</h2>
+        <h3>Vérifier et mettre en service</h3>
+        <ol>
+          <li>Contrôler les branchements : microphones, récepteurs, sources musicales, sortie principale et système de diffusion. Baisser les niveaux avant de brancher.</li>
+          <li>Allumer les sources, puis la console, puis les amplificateurs ou enceintes actives en dernier.</li>
+          <li>Pour arrêter : couper d’abord les amplificateurs ou enceintes actives, puis la console et les sources.</li>
+        </ol>
+        <h3>Régler une entrée microphone</h3>
+        <ol>
+          <li>Raccorder le microphone à une entrée adaptée (MIC), ou le récepteur sans fil à une entrée correspondant à son niveau de sortie.</li>
+          <li>Vérifier le canal, le bouton MUTE et son affectation à la sortie principale.</li>
+          <li>Demander à une personne de parler normalement ; ajuster progressivement le GAIN en surveillant les indicateurs. Éviter le voyant CLIP / PEAK persistant.</li>
+          <li>Partir d’une égalisation neutre ; ajuster les fréquences uniquement si nécessaire.</li>
+          <li>Monter progressivement le fader et le MASTER pour obtenir un volume raisonnable. Vérifier l’audibilité des annonces et de la musique.</li>
+        </ol>
+        <div class="callout"><strong>Ne tourne pas tous les boutons au hasard.</strong> Modifie un réglage à la fois, écoute le résultat et conserve une position de départ connue.</div>
+        <h3>Comprendre les fréquences</h3>
+        <ul><li><strong>Graves (LOW)</strong> : profondeur du son.</li><li><strong>Médiums (MID)</strong> : présence et intelligibilité de la voix.</li><li><strong>Aigus (HIGH)</strong> : clarté et détails.</li></ul>
+      </section>
+      <section class="unit" id="diagnostic">
+        <h2>4. Les pannes les plus fréquentes</h2>
+        <p>Les causes ci-dessous sont des hypothèses à vérifier, pas des conclusions automatiques.</p>
+        <article class="fault"><h3>A. Aucun son</h3><p><b>Symptôme :</b> ni musique ni annonces ne sortent.</p><p><b>Causes possibles :</b> absence d’alimentation, MASTER au minimum, mauvais routage, câble de sortie défectueux, amplificateur éteint ou en protection.</p><p><mark>Premier contrôle :</mark> suivre le signal de la console jusqu’à la diffusion, sans augmenter le volume brutalement.</p></article>
+        <article class="fault"><h3>B. Microphone muet</h3><p><b>Causes possibles :</b> pile faible, câble XLR abîmé, canal MUTE, GAIN insuffisant, mauvais routage, récepteur sans signal.</p><p><mark>Premier contrôle :</mark> observer le signal du microphone sur la console, vérifier le récepteur et essayer un câble adapté connu fonctionnel si nécessaire.</p></article>
+        <article class="fault"><h3>C. Larsen (feedback) : sifflement aigu</h3><p>Le microphone capte le son des enceintes, qui est réamplifié en boucle.</p><p><b>Causes possibles :</b> microphone placé près d’une enceinte, mauvaise orientation, niveau excessif ou égalisation inadaptée.</p><p><mark>Premier contrôle :</mark> réduire le niveau du canal concerné, réorienter ou éloigner le microphone ; corriger l’égalisation si nécessaire.</p></article>
+        <article class="fault"><h3>D. Son trop faible</h3><p><b>Causes possibles :</b> GAIN ou fader faible, sortie de la source mal réglée, niveau d’amplification insuffisant, câblage ou enceinte défectueux.</p><p><mark>Premier contrôle :</mark> vérifier progressivement chaque niveau et comparer avec une source fonctionnelle.</p></article>
+        <article class="fault"><h3>E. Son saturé, déformé ou grésillant</h3><p><b>Causes possibles :</b> niveau d’entrée trop élevé, signal source saturé, connecteur défectueux, amplification excessive ou haut-parleur endommagé.</p><p><mark>Premier contrôle :</mark> surveiller les indicateurs CLIP/PEAK, réduire les niveaux et vérifier les connexions.</p></article>
+        <article class="fault"><h3>F. Un seul haut-parleur ne fonctionne plus</h3><p><b>Causes possibles :</b> câble coupé, connecteur desserré, sortie ou canal d’amplification en panne, enceinte défectueuse.</p><p><mark>Premier contrôle :</mark> isoler la partie affectée en suivant son signal ; effectuer les tests de branchement hors tension selon l’installation.</p></article>
+        <article class="fault"><h3>G. Microphone sans fil qui coupe</h3><p><b>Causes possibles :</b> piles faibles, interférences radio, distance excessive, antennes ou coordination des fréquences inadaptées.</p><p><mark>Premier contrôle :</mark> vérifier les piles et l’indication RF/audio du récepteur, puis tester dans les conditions normales d’utilisation.</p></article>
+      </section>
+      <section class="unit" id="fiche">
+        <h2>5. Fiche de diagnostic rapide</h2>
+        <div class="table-wrap"><table><thead><tr><th>Problème signalé</th><th>Premières vérifications</th></tr></thead><tbody>
+          <tr><td>Aucun son</td><td>Alimentation, MASTER, sortie, amplificateur</td></tr>
+          <tr><td>Microphone muet</td><td>Piles, câble, signal d’entrée, MUTE, routage</td></tr>
+          <tr><td>Son qui grésille</td><td>Saturation, câble, connexions</td></tr>
+          <tr><td>Sifflement aigu</td><td>Larsen, niveau, orientation du microphone</td></tr>
+          <tr><td>Son faible</td><td>GAIN, FADER, niveau de diffusion</td></tr>
+          <tr><td>Son intermittent</td><td>Câbles, connecteurs, interférences</td></tr>
+          <tr><td>Une enceinte muette</td><td>Câble, sortie, amplificateur, enceinte</td></tr>
+          <tr><td>Musique sans voix</td><td>Canal microphone, MUTE et routage</td></tr>
+        </tbody></table></div>
+      </section>
+      <section class="unit" id="intervention">
+        <h2>6. Quand faire appel à un spécialiste ?</h2>
+        <h3>Technicien de maintenance</h3><p>Contrôles externes, branchements, câbles, micros, alimentation et tests simples.</p>
+        <h3>Ingénieur du son / technicien sonorisation</h3><p>Réglage complet du mixage et de l’égalisation, prévention du Larsen, coordination des microphones sans fil, configuration et optimisation de la diffusion.</p>
+        <h3>Technicien spécialisé en électronique</h3><p>Diagnostic et réparation des cartes électroniques, des alimentations internes et des amplificateurs.</p>
+        <div class="callout safety"><strong>Attention — sécurité :</strong> ne jamais ouvrir une console ou un amplificateur sous tension. Des tensions dangereuses peuvent subsister après débranchement. Confier toute réparation interne à un professionnel qualifié.</div>
+      </section>
+      <section class="unit" id="quiz">
+        <h2>7. Exercice pratique : raisonne comme un technicien</h2>
+        <p>Choisis tes réponses, puis vérifie tes connaissances.</p>
+        <form id="audio-quiz">
+          <fieldset data-answer="a"><legend>1. Dans un magasin, la musique fonctionne mais les annonces au microphone restent muettes. Où commencer ?</legend>
+            <label class="choice"><input type="radio" name="q1" value="a" required>Examiner le microphone, son canal et son routage.</label>
+            <label class="choice"><input type="radio" name="q1" value="b">Remplacer tous les haut-parleurs.</label>
+            <label class="choice"><input type="radio" name="q1" value="c">Conclure que tout l’amplificateur est hors service.</label>
+            <p class="explain" hidden>La musique laisse penser que la chaîne commune fonctionne probablement. Il faut d’abord examiner la partie propre au microphone.</p>
+          </fieldset>
+          <fieldset data-answer="b"><legend>2. Quelle commande règle principalement le niveau d’entrée d’une source ?</legend>
+            <label class="choice"><input type="radio" name="q2" value="a" required>MASTER.</label>
+            <label class="choice"><input type="radio" name="q2" value="b">GAIN.</label>
+            <label class="choice"><input type="radio" name="q2" value="c">PAN.</label>
+            <p class="explain" hidden>Le GAIN ajuste le niveau d’entrée. Le MASTER agit sur le niveau général de sortie.</p>
+          </fieldset>
+          <fieldset data-answer="c"><legend>3. Quel est le premier réflexe en cas de Larsen important ?</legend>
+            <label class="choice"><input type="radio" name="q3" value="a" required>Augmenter le gain.</label>
+            <label class="choice"><input type="radio" name="q3" value="b">Rapprocher le microphone du haut-parleur.</label>
+            <label class="choice"><input type="radio" name="q3" value="c">Réduire le niveau du canal concerné.</label>
+            <p class="explain" hidden>Réduire le niveau permet de limiter la boucle acoustique. Il faut ensuite vérifier la position du microphone et l’égalisation.</p>
+          </fieldset>
+          <div class="quiz-buttons"><button type="submit" class="button button-primary">Vérifier mes réponses</button><button type="reset" class="button button-secondary">Recommencer</button></div>
+          <p class="result" id="audio-result" role="status" aria-live="polite"></p>
+        </form>
+        <div class="callout"><strong>Objectif professionnel :</strong> savoir suivre un signal, isoler une panne et justifier son diagnostic plutôt que remplacer des équipements au hasard.</div>
+      </section>
+      <p><a class="button button-primary" href="branche-administration-systemes.html#ditic">← Retour au parcours D.I.T.I.C.</a></p>
+    </div>
+  </div></div>
+</main>
+<footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
+<script>
+(function(){
+  const quiz=document.getElementById('audio-quiz'), result=document.getElementById('audio-result');
+  quiz.addEventListener('submit',function(event){
+    event.preventDefault();
+    let score=0;
+    const questions=quiz.querySelectorAll('fieldset[data-answer]');
+    questions.forEach(question=>{
+      const selected=question.querySelector('input:checked');
+      const correct=selected&&selected.value===question.dataset.answer;
+      if(correct)score++;
+      const explanation=question.querySelector('.explain');
+      const base=explanation.dataset.base||(explanation.dataset.base=explanation.textContent);
+      explanation.textContent=(correct?'✓ Bonne réponse. ':'À revoir. ')+base;
+      explanation.hidden=false;
+    });
+    result.textContent='Résultat : '+score+' / '+questions.length+' — '+(score===questions.length?'Excellent travail !':'Relis les explications puis réessaie.');
+  });
+  quiz.addEventListener('reset',function(){
+    result.textContent='';
+    quiz.querySelectorAll('.explain').forEach(el=>{el.hidden=true;});
+  });
+})();
+</script>
+</body>
+</html>
