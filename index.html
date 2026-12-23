@@ -10,6 +10,11 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="christmas.css?v=20261222-snow">
   <script src="app.js" defer></script>
+  <style>
+    .home-site-header .brand{flex-shrink:0}
+    @media(min-width:1025px){.home-site-header .main-nav{gap:16px;flex-wrap:wrap;justify-content:flex-end;line-height:1.35}.home-site-header .main-nav a{padding-block:6px}}
+    @media(min-width:641px) and (max-width:1024px){.home-site-header .nav-wrap{min-height:68px}.home-site-header .menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:9px;border:1px solid var(--line);border-radius:8px;background:transparent}.home-site-header .menu-toggle span{display:block;height:2px;width:100%;background:var(--text)}.home-site-header .main-nav{display:none;position:absolute;top:68px;left:0;right:0;padding:14px 20px 20px;flex-direction:column;align-items:stretch;gap:0;background:#061329;border-bottom:1px solid var(--line)}.home-site-header .main-nav.is-open{display:flex}.home-site-header .main-nav a{padding:12px 0}}
+  </style>
 </head>
 <body>
   <div class="home-snowfall" aria-hidden="true"></div>
@@ -18,7 +23,7 @@
     <button type="button" class="button button-primary" id="home-fr" aria-pressed="true">Version française</button>
     <button type="button" class="button button-secondary" id="home-en" aria-pressed="false">English version</button>
   </div>
-\n  <header class="site-header">
+\n  <header class="site-header home-site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#accueil" aria-label="Hyacinthe TPH Training, accueil">
         <span class="brand-mark">TPH</span>
@@ -30,6 +35,7 @@
       <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
         <a href="#accueil">Accueil</a>
         <a href="apprendre.html">Espace apprentissage</a>
+        <a href="expressions-anglaises.html">Espace expression anglaise</a>
         <a href="connexion.html">Connexion personnelle</a>
         <a href="#developpement">Développement personnel</a>
         <a href="#apropos">À propos</a>
@@ -65,8 +71,8 @@
       <div class="container">
         <div class="section-heading" style="margin-bottom:0">
           <p class="eyebrow">LANGUES · FRANÇAIS / ENGLISH</p>
-          <h2 id="expressions-title">Apprendre les expressions anglaises avec Irène</h2>
-          <p id="expressions-intro">Découvre des expressions utiles, leur traduction française et des phrases concrètes. Écoute leur prononciation et progresse à ton rythme. Accessible aux francophones et aux anglophones.</p>
+          <h2 id="expressions-title">Espace expression anglaise</h2>
+          <p id="expressions-intro">Apprends avec Irène des expressions utiles, leur traduction française et des phrases concrètes. Écoute leur prononciation et progresse à ton rythme. Accessible aux francophones et aux anglophones.</p>
           <p><a class="button button-primary" id="expressions-entry" href="expressions-anglaises.html">Commencer · 24 expressions avec audio →</a></p>
         </div>
       </div>
@@ -211,9 +217,10 @@
     en: {
       '.main-nav a[href="#accueil"]':'Home',
       '.main-nav a[href="apprendre.html"]':'Learning hub',
+      '.main-nav a[href="expressions-anglaises.html"]':'English expressions hub',
       '#expressions-anglaises .eyebrow':'LANGUAGES · ENGLISH / FRANÇAIS',
-      '#expressions-title':'Learn English expressions with Irène',
-      '#expressions-intro':'Discover useful expressions, their French translations and real-life examples. Listen to the pronunciation and learn at your own pace. Open to English and French speakers.',
+      '#expressions-title':'English expressions hub',
+      '#expressions-intro':'Learn useful expressions with Irène, their French translations and real-life examples. Listen to the pronunciation and learn at your own pace. Open to English and French speakers.',
       '#expressions-entry':'Get started · 24 expressions with audio →',
       '.main-nav a[href="connexion.html"]':'Personal sign-in',
       '#espace-prive .eyebrow':'PROFESSIONAL TRAINING · PRIVATE AREA',
