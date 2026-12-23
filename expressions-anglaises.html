@@ -65,7 +65,7 @@
     <section class="language-content"><div class="container">
       <section class="language-tools" aria-labelledby="irene-title">
         <h2 id="irene-title">Irène · Prononciation / Pronunciation</h2>
-        <p>Écoute l’expression, sa phrase en anglais ou la traduction française. La voix de synthèse est fournie par ton appareil. / Listen to the expression, the English example or the French translation. Your device provides the synthetic voice.</p>
+        <p>Écoute l’expression, sa phrase en anglais ou la traduction française. La voix américaine d’Irène est une voix de synthèse préenregistrée. Les voix britannique et française dépendent des voix de ton navigateur ; si la voix britannique manque, Irène utilise l’audio américain. / Irène’s American voice is a built-in synthetic recording. British and French voices depend on your browser; Irène uses American audio if the British voice is unavailable.</p>
         <div class="voice-controls">
           <label for="accent">Accent anglais / English accent
             <select id="accent"><option value="en-US">Américain / American (US)</option><option value="en-GB">Britannique / British (UK)</option></select>
@@ -361,6 +361,7 @@
     </div></section>
   </main>
   <footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain. / Learn today, build tomorrow.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
+  <script src="expressions-audio-us.js"></script>
   <script>
     (() => {
       const cards = [...document.querySelectorAll('.phrase-card')];
@@ -374,13 +375,16 @@
       const rate = document.getElementById('rate');
       const supported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
       const synth = supported ? window.speechSynthesis : null;
-      let activeButton = null, activeUtterance = null, generation = 0;
+      const recorded = window.TPH_EXPRESSION_AUDIO_US || {};
+      let activeButton = null, activeUtterance = null, activeAudio = null, generation = 0;
       const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").trim();
       function clearPlayback(message) {
         generation++;
         if (synth) synth.cancel();
+        if (activeAudio) { activeAudio.pause(); activeAudio = null; }
         if (activeButton) { activeButton.classList.remove('is-playing'); activeButton.setAttribute('aria-pressed','false'); activeButton = null; }
         activeUtterance = null;
+        activeAudio = null;
         stopButton.disabled = true;
         if (message) status.textContent = message;
       }
@@ -403,16 +407,48 @@
         if (generation !== token) return;
         if (activeButton) { activeButton.classList.remove('is-playing'); activeButton.setAttribute('aria-pressed','false'); activeButton = null; }
         activeUtterance = null;
+        activeAudio = null;
         stopButton.disabled = true;
         status.textContent = message;
       }
+      function playRecording(button, token, fallback = false) {
+        const card = button.closest('.phrase-card');
+        const key = card.querySelector('.phrase-en').id.replace('phrase-', '') + ':' + button.dataset.target;
+        if (!recorded[key]) {
+          finishPlayback(token, 'Enregistrement indisponible. / Recording unavailable.');
+          return;
+        }
+        try {
+          const audio = new Audio('data:audio/mpeg;base64,' + recorded[key]);
+          activeAudio = audio;
+          activeButton = button;
+          audio.playbackRate = Number(rate.value);
+          button.classList.add('is-playing');
+          button.setAttribute('aria-pressed','true');
+          stopButton.disabled = false;
+          const message = fallback ? 'Irène : accent américain de secours (UK indisponible). / American fallback (UK unavailable).' : 'Irène : lecture audio américaine… / Playing American audio…';
+          status.textContent = 'Irène : préparation… / Preparing audio…';
+          audio.onplaying = () => { if (generation === token) status.textContent = message; };
+          audio.onended = () => finishPlayback(token, 'Écoute terminée. / Playback finished.');
+          audio.onerror = () => finishPlayback(token, 'Impossible de lire cet enregistrement. / Could not play this recording.');
+          const promise = audio.play();
+          if (promise) promise.catch(() => finishPlayback(token, 'Impossible de lire cet enregistrement. / Could not play this recording.'));
+        } catch (error) {
+          finishPlayback(token, 'Audio indisponible sur cet appareil. / Audio unavailable on this device.');
+        }
+      }
       function speak(button) {
-        if (!supported) return;
         if (activeButton === button) { clearPlayback('Lecture arrêtée. / Playback stopped.'); return; }
         const phrase = button.closest('.phrase-card').querySelector('.' + button.dataset.target).textContent.trim();
         const language = button.dataset.lang === 'fr' ? 'fr-FR' : accent.value;
         clearPlayback();
         const token = generation;
+        if (language === 'en-US' && Object.keys(recorded).length) { playRecording(button, token); return; }
+        if (!supported) {
+          if (language === 'en-GB') { playRecording(button, token, true); return; }
+          finishPlayback(token, 'La voix française est indisponible sur cet appareil. / French speech is unavailable on this device.');
+          return;
+        }
         try {
           const utterance = new SpeechSynthesisUtterance(phrase);
           utterance.lang = language;
@@ -420,6 +456,7 @@
           const voices = synth.getVoices();
           const matches = voices.filter(voice => voice.lang.toLowerCase().replace('_','-') === language.toLowerCase());
           const voice = matches.find(voice => /female|femme|samantha|susan|zira|karen|serena|emma|aria|jenny|amelie|amélie|audrey|hortense/i.test(voice.name)) || matches[0];
+          if (language === 'en-GB' && !voice && Object.keys(recorded).length) { playRecording(button, token, true); return; }
           if (voice) utterance.voice = voice;
           activeUtterance = utterance;
           activeButton = button;
@@ -429,19 +466,24 @@
           status.textContent = 'Irène : préparation… / Preparing audio…';
           utterance.onstart = () => { if (generation === token) status.textContent = 'Irène : lecture en cours… / Playing…'; };
           utterance.onend = () => finishPlayback(token, 'Écoute terminée. / Playback finished.');
-          utterance.onerror = () => finishPlayback(token, 'Audio indisponible. Vérifie les voix de synthèse ou essaie un autre navigateur. / Audio unavailable. Check speech voices or try another browser.');
+          utterance.onerror = () => {
+            if (generation !== token) return;
+            if (language === 'en-GB' && Object.keys(recorded).length) { activeUtterance = null; playRecording(button, token, true); return; }
+            finishPlayback(token, 'Audio indisponible. Vérifie les voix de synthèse ou essaie un autre navigateur. / Audio unavailable. Check speech voices or try another browser.');
+          };
           synth.speak(utterance);
         } catch (error) {
           finishPlayback(token, 'Audio indisponible sur cet appareil. / Audio unavailable on this device.');
         }
       }
       document.querySelectorAll('.listen').forEach(button => {
-        button.disabled = !supported;
+        button.disabled = button.dataset.lang === 'fr' ? !supported : (!supported && !Object.keys(recorded).length);
         button.addEventListener('click', () => speak(button));
       });
       stopButton.addEventListener('click', () => clearPlayback('Lecture arrêtée. / Playback stopped.'));
       window.addEventListener('pagehide', () => clearPlayback());
-      if (!supported) status.textContent = 'La synthèse vocale n’est pas disponible ici. Essaie un navigateur compatible. / Speech synthesis is unavailable here. Try a compatible browser.';
+      if (!supported && Object.keys(recorded).length) status.textContent = 'Audio américain disponible. Voix française et britannique indisponibles ici. / American audio available. French and British voices unavailable here.';
+      else if (!supported) status.textContent = 'Audio indisponible. / Audio unavailable.';
     })();
   </script>
 </body>
