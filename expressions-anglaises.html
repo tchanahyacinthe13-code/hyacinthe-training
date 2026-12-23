@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a3a">
+  <meta name="description" content="Apprends des expressions anglaises et françaises avec des exemples concrets et la prononciation audio d'Irène. Learn English and French expressions at Hyacinthe TPH Training.">
+  <title>Expressions anglaises | English expressions — Hyacinthe TPH Training</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <style>
+    [hidden]{display:none!important}
+    .language-hero{padding:62px 0 48px;background:radial-gradient(ellipse at 85% 15%,rgba(255,211,78,.15),transparent 42%),linear-gradient(135deg,#102e52,#08162e 78%);border-bottom:1px solid var(--line)}
+    .language-hero h1{font-size:clamp(2.35rem,6vw,4.5rem);margin-bottom:18px}
+    .language-hero h1 span{display:block;font-size:.66em;letter-spacing:-.035em;margin-top:9px}
+    .language-hero p{max-width:750px;color:var(--muted);margin:0 0 8px}
+    .language-hero .eyebrow{color:var(--accent);margin-bottom:16px}
+    .language-content{padding:36px 0 70px}
+    .language-tools{padding:clamp(18px,3vw,28px);background:#102748;border:1px solid var(--line);border-radius:18px;margin-bottom:28px}
+    .language-tools h2{font-size:1.5rem;margin:0 0 6px;letter-spacing:-.02em}
+    .language-tools p{color:var(--muted);margin:0 0 16px;font-size:.92rem}
+    .voice-controls,.filter-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+    .filter-controls{grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+    .language-tools label{display:block;font-weight:700;font-size:.87rem;color:var(--text)}
+    .language-tools input,.language-tools select{display:block;width:100%;min-height:48px;margin-top:6px;border:1px solid rgba(185,211,244,.35);border-radius:8px;padding:10px 12px;background:#081a33;color:var(--text);font:inherit;font-size:16px}
+    .audio-footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .audio-footer .button{min-height:44px;padding:8px 14px;font-size:.9rem;width:auto;cursor:pointer;background:#081a33}
+    .audio-footer p{flex:1;min-width:180px;margin:0}
+    #results-count{color:var(--muted);margin:0 0 12px}
+    .phrase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .phrase-card{display:flex;flex-direction:column;min-width:0;background:linear-gradient(145deg,#112b4d,#0c1f3a);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,24px)}
+    .phrase-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.77rem;color:var(--muted);margin-bottom:12px}
+    .level{border:1px solid var(--line);border-radius:20px;padding:3px 9px;color:var(--accent);font-weight:800}
+    .phrase-en{margin:0 0 4px;font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.2;letter-spacing:-.025em}
+    .phrase-fr{margin:0 0 17px;color:var(--accent);font-weight:760}
+    .example{padding:14px 15px;margin:0 0 16px;border-left:3px solid rgba(255,211,78,.65);border-radius:0 8px 8px 0;background:rgba(5,16,33,.45);flex:1}
+    .example-label{margin:0 0 5px;text-transform:uppercase;letter-spacing:.05em;font-size:.69rem;color:var(--muted);font-weight:800}
+    .example-en{margin:0 0 7px;font-weight:650}
+    .example-fr{margin:0;color:var(--muted);font-size:.92rem}
+    .phrase-audio{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}
+    .phrase-audio .button{min-height:46px;padding:9px 11px;font-size:.83rem;gap:7px;cursor:pointer;width:auto}
+    .phrase-audio .button-secondary{background:#0d2341}
+    .phrase-audio .button.is-playing{outline:2px solid #fff;outline-offset:2px}
+    .language-content button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .language-content button:focus-visible,.language-content input:focus-visible,.language-content select:focus-visible{outline:2px solid #ffe27a;outline-offset:3px}
+    .empty-state{padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+    .language-content .tip{max-width:800px;color:var(--muted);margin:24px 0 0;font-size:.9rem}
+    @media(max-width:700px){.language-hero{padding:42px 0 32px}.phrase-grid{grid-template-columns:1fr}.filter-controls,.voice-controls{grid-template-columns:1fr}.language-content{padding:22px 0 48px}.phrase-audio .button-primary{flex:1 0 100%}.phrase-audio .button-secondary{flex:1}.audio-footer{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="Hyacinthe TPH Training, accueil / home"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu / Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Navigation"><a href="index.html">Accueil / Home</a><a href="apprendre.html">Apprentissage / Learning</a><a href="expressions-anglaises.html" aria-current="page">Expressions FR / EN</a></nav>
+  </div></header>
+  <main>
+    <section class="language-hero"><div class="container">
+      <p class="eyebrow">HYACINTHE TPH TRAINING · LANGUES / LANGUAGES</p>
+      <h1>Expressions anglaises<span lang="en">English expressions</span></h1>
+      <p lang="fr">Apprends l’anglais par des expressions utiles, leur traduction française et des exemples de la vie réelle. Écoute Irène, puis répète à voix haute.</p>
+      <p lang="en">Learn or improve your English and French with everyday expressions, real-life examples and audio. Listen to Irène, then repeat aloud.</p>
+    </div></section>
+    <section class="language-content"><div class="container">
+      <section class="language-tools" aria-labelledby="irene-title">
+        <h2 id="irene-title">Irène · Prononciation / Pronunciation</h2>
+        <p>Écoute l’expression, sa phrase en anglais ou la traduction française. La voix de synthèse est fournie par ton appareil. / Listen to the expression, the English example or the French translation. Your device provides the synthetic voice.</p>
+        <div class="voice-controls">
+          <label for="accent">Accent anglais / English accent
+            <select id="accent"><option value="en-US">Américain / American (US)</option><option value="en-GB">Britannique / British (UK)</option></select>
+          </label>
+          <label for="rate">Vitesse / Speed
+            <select id="rate"><option value="0.75">Lente / Slow · 0.75×</option><option value="1">Normale / Normal · 1×</option></select>
+          </label>
+        </div>
+        <div class="audio-footer">
+          <button type="button" class="button button-secondary" id="stop" disabled>■ Arrêter / Stop</button>
+          <p id="audio-status" role="status" aria-live="polite">Choisis un bouton Irène ci-dessous. / Pick an Irène button below.</p>
+        </div>
+        <div class="filter-controls">
+          <label for="search">Chercher en français ou anglais / Search in French or English
+            <input type="search" id="search" placeholder="Ex. keep going, travail" autocomplete="off">
+          </label>
+          <label for="category">Thème / Topic
+            <select id="category"><option value="all">Tous / All</option><option value="daily">Vie quotidienne / Everyday life</option><option value="conversation">Conversation</option><option value="learning">Apprentissage / Learning</option><option value="work">Travail / Work</option></select>
+          </label>
+        </div>
+        <noscript><p>Active JavaScript pour utiliser la recherche et la prononciation. / Enable JavaScript for search and pronunciation.</p></noscript>
+      </section>
+      <p id="results-count" aria-live="polite">24 expressions · A1–B2 (niveaux indicatifs / approximate levels)</p>
+      <div class="phrase-grid" id="phrases">
+          <article class="phrase-card" data-category="daily">
+            <div class="phrase-meta"><span>Vie quotidienne / Everyday life</span><span class="level">A1</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-1">How's it going?</h2>
+            <p class="phrase-fr" lang="fr">Comment ça va ?</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">Hi, Sarah! How's it going?</p><p class="example-fr" lang="fr">Salut, Sarah ! Comment ça va ?</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-1">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: How's it going?"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: Hi, Sarah! How's it going?"><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="daily">
+            <div class="phrase-meta"><span>Vie quotidienne / Everyday life</span><span class="level">A1</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-2">Nice to meet you</h2>
+            <p class="phrase-fr" lang="fr">Ravi de faire ta connaissance</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">I'm Hyacinthe. Nice to meet you!</p><p class="example-fr" lang="fr">Je suis Hyacinthe. Ravi de faire ta connaissance !</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-2">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: Nice to meet you"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: I'm Hyacinthe. Nice to meet you!"><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="daily">
+            <div class="phrase-meta"><span>Vie quotidienne / Everyday life</span><span class="level">A1</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-3">Take care</h2>
+            <p class="phrase-fr" lang="fr">Prends soin de toi</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">See you tomorrow. Take care!</p><p class="example-fr" lang="fr">À demain. Prends soin de toi !</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-3">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: Take care"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: See you tomorrow. Take care!"><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="daily">
+            <div class="phrase-meta"><span>Vie quotidienne / Everyday life</span><span class="level">A2</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-4">I'm on my way</h2>
+            <p class="phrase-fr" lang="fr">Je suis en route</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">I'm on my way to work.</p><p class="example-fr" lang="fr">Je suis en route pour le travail.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-4">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: I'm on my way"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: I'm on my way to work."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="daily">
+            <div class="phrase-meta"><span>Vie quotidienne / Everyday life</span><span class="level">A2</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-5">No worries</h2>
+            <p class="phrase-fr" lang="fr">Pas de souci</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">No worries, we can meet tomorrow instead.</p><p class="example-fr" lang="fr">Pas de souci, on peut se retrouver demain à la place.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-5">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: No worries"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: No worries, we can meet tomorrow instead."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="daily">
+            <div class="phrase-meta"><span>Vie quotidienne / Everyday life</span><span class="level">A2</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-6">It's up to you</h2>
+            <p class="phrase-fr" lang="fr">C'est à toi de décider</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">We can eat now or later. It's up to you.</p><p class="example-fr" lang="fr">On peut manger maintenant ou plus tard. C'est à toi de décider.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-6">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: It's up to you"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: We can eat now or later. It's up to you."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="conversation">
+            <div class="phrase-meta"><span>Conversation</span><span class="level">A1</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-7">I see</h2>
+            <p class="phrase-fr" lang="fr">Je comprends</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">I see why you're worried.</p><p class="example-fr" lang="fr">Je comprends pourquoi tu es inquiet.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-7">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: I see"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: I see why you're worried."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="conversation">
+            <div class="phrase-meta"><span>Conversation</span><span class="level">A2</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-8">Could you repeat that?</h2>
+            <p class="phrase-fr" lang="fr">Pourrais-tu répéter ?</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">Sorry, could you repeat that more slowly?</p><p class="example-fr" lang="fr">Désolé, pourrais-tu répéter plus lentement ?</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-8">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: Could you repeat that?"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: Sorry, could you repeat that more slowly?"><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="conversation">
+            <div class="phrase-meta"><span>Conversation</span><span class="level">A2</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-9">What do you mean?</h2>
+            <p class="phrase-fr" lang="fr">Que veux-tu dire ?</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">What do you mean by &quot;network security&quot;?</p><p class="example-fr" lang="fr">Que veux-tu dire par « sécurité des réseaux » ?</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-9">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: What do you mean?"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: What do you mean by &quot;network security&quot;?"><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="conversation">
+            <div class="phrase-meta"><span>Conversation</span><span class="level">A2</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-10">Let me think</h2>
+            <p class="phrase-fr" lang="fr">Laisse-moi réfléchir</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">Let me think before I answer your question.</p><p class="example-fr" lang="fr">Laisse-moi réfléchir avant de répondre à ta question.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-10">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: Let me think"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: Let me think before I answer your question."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="conversation">
+            <div class="phrase-meta"><span>Conversation</span><span class="level">B1</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-11">That makes sense</h2>
+            <p class="phrase-fr" lang="fr">C'est logique / Ça se tient</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">Now that you've explained it, that makes sense.</p><p class="example-fr" lang="fr">Maintenant que tu me l'as expliqué, c'est logique.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-11">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: That makes sense"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: Now that you've explained it, that makes sense."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="conversation">
+            <div class="phrase-meta"><span>Conversation</span><span class="level">B1</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-12">By the way</h2>
+            <p class="phrase-fr" lang="fr">Au fait</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">By the way, have you finished the lesson?</p><p class="example-fr" lang="fr">Au fait, as-tu terminé la leçon ?</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-12">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: By the way"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: By the way, have you finished the lesson?"><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="learning">
+            <div class="phrase-meta"><span>Apprentissage / Learning</span><span class="level">A2</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-13">Keep going</h2>
+            <p class="phrase-fr" lang="fr">Continue / Ne t'arrête pas</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">Keep going, even if the lesson is difficult.</p><p class="example-fr" lang="fr">Continue, même si la leçon est difficile.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-13">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: Keep going"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: Keep going, even if the lesson is difficult."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="learning">
+            <div class="phrase-meta"><span>Apprentissage / Learning</span><span class="level">A2</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-14">Give it a try</h2>
+            <p class="phrase-fr" lang="fr">Essaie / Tente le coup</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">You've learned the basics. Give it a try!</p><p class="example-fr" lang="fr">Tu as appris les bases. Tente le coup !</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-14">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: Give it a try"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: You've learned the basics. Give it a try!"><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="learning">
+            <div class="phrase-meta"><span>Apprentissage / Learning</span><span class="level">A2</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-15">Take your time</h2>
+            <p class="phrase-fr" lang="fr">Prends ton temps</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">Take your time when you practise new words.</p><p class="example-fr" lang="fr">Prends ton temps lorsque tu t'exerces avec de nouveaux mots.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-15">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: Take your time"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: Take your time when you practise new words."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="learning">
+            <div class="phrase-meta"><span>Apprentissage / Learning</span><span class="level">B1</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-16">Step by step</h2>
+            <p class="phrase-fr" lang="fr">Étape par étape</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">We'll learn how computers communicate, step by step.</p><p class="example-fr" lang="fr">Nous allons apprendre comment les ordinateurs communiquent, étape par étape.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-16">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: Step by step"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: We'll learn how computers communicate, step by step."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="learning">
+            <div class="phrase-meta"><span>Apprentissage / Learning</span><span class="level">B1</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-17">Get the hang of it</h2>
+            <p class="phrase-fr" lang="fr">Prendre le coup / Commencer à maîtriser</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">After a few exercises, you'll get the hang of it.</p><p class="example-fr" lang="fr">Après quelques exercices, tu commenceras à maîtriser la technique.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-17">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: Get the hang of it"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: After a few exercises, you'll get the hang of it."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="learning">
+            <div class="phrase-meta"><span>Apprentissage / Learning</span><span class="level">B1</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-18">Learn from your mistakes</h2>
+            <p class="phrase-fr" lang="fr">Apprends de tes erreurs</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">Don't give up. Learn from your mistakes.</p><p class="example-fr" lang="fr">N'abandonne pas. Apprends de tes erreurs.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-18">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: Learn from your mistakes"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: Don't give up. Learn from your mistakes."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="work">
+            <div class="phrase-meta"><span>Travail / Work</span><span class="level">A2</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-19">I'm working on it</h2>
+            <p class="phrase-fr" lang="fr">Je suis en train de m'en occuper</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">I'm working on the report right now.</p><p class="example-fr" lang="fr">Je suis en train de préparer le rapport.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-19">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: I'm working on it"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: I'm working on the report right now."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="work">
+            <div class="phrase-meta"><span>Travail / Work</span><span class="level">A2</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-20">Let me know</h2>
+            <p class="phrase-fr" lang="fr">Tiens-moi au courant / Fais-moi savoir</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">Let me know when the computer is ready.</p><p class="example-fr" lang="fr">Tiens-moi au courant lorsque l'ordinateur sera prêt.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-20">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: Let me know"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: Let me know when the computer is ready."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="work">
+            <div class="phrase-meta"><span>Travail / Work</span><span class="level">B1</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-21">I'll get back to you</h2>
+            <p class="phrase-fr" lang="fr">Je te recontacterai</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">I'll get back to you as soon as I have an answer.</p><p class="example-fr" lang="fr">Je te recontacterai dès que j'aurai une réponse.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-21">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: I'll get back to you"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: I'll get back to you as soon as I have an answer."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="work">
+            <div class="phrase-meta"><span>Travail / Work</span><span class="level">B1</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-22">Keep me posted</h2>
+            <p class="phrase-fr" lang="fr">Tiens-moi au courant</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">Keep me posted on the progress of the project.</p><p class="example-fr" lang="fr">Tiens-moi au courant de l'avancement du projet.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-22">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: Keep me posted"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: Keep me posted on the progress of the project."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="work">
+            <div class="phrase-meta"><span>Travail / Work</span><span class="level">B1</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-23">Let's figure it out</h2>
+            <p class="phrase-fr" lang="fr">Essayons de trouver une solution</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">The connection isn't working. Let's figure it out together.</p><p class="example-fr" lang="fr">La connexion ne fonctionne pas. Essayons de trouver une solution ensemble.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-23">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: Let's figure it out"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: The connection isn't working. Let's figure it out together."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+          <article class="phrase-card" data-category="work">
+            <div class="phrase-meta"><span>Travail / Work</span><span class="level">B2</span></div>
+            <h2 lang="en" class="phrase-en" id="phrase-24">We're on the same page</h2>
+            <p class="phrase-fr" lang="fr">Nous sommes d'accord / sur la même longueur d'onde</p>
+            <div class="example"><p class="example-label">Exemple / Example</p><p class="example-en" lang="en">Let's review the plan to make sure we're on the same page.</p><p class="example-fr" lang="fr">Reprenons le plan pour nous assurer que nous sommes sur la même longueur d'onde.</p></div>
+            <div class="phrase-audio" role="group" aria-labelledby="phrase-24">
+              <button type="button" class="button button-primary listen" aria-pressed="false" data-target="phrase-en" data-lang="en" aria-label="Écouter l’expression / Listen to the expression: We're on the same page"><span aria-hidden="true">▶</span> Irène · Expression</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="example-en" data-lang="en" aria-label="Écouter l’exemple / Listen to the example: Let's review the plan to make sure we're on the same page."><span aria-hidden="true">▶</span> Exemple (EN)</button>
+              <button type="button" class="button button-secondary listen" aria-pressed="false" data-target="phrase-fr" data-lang="fr" aria-label="Écouter la traduction française / Listen to the French translation"><span aria-hidden="true">▶</span> FR</button>
+            </div>
+          </article>
+      </div>
+      <p class="empty-state" id="empty" hidden>Aucune expression trouvée. Essaie un autre mot ou sélectionne tous les thèmes. / No matching expression. Try another word or choose all topics.</p>
+      <p class="tip">Conseil : écoute trois fois, répète la phrase, puis invente ton propre exemple. / Tip: listen three times, repeat the sentence, then make up your own example.</p>
+      <p class="tip"><a class="text-link" href="apprendre.html">← Retour à l’espace d’apprentissage / Back to the learning hub</a></p>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain. / Learn today, build tomorrow.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
+  <script>
+    (() => {
+      const cards = [...document.querySelectorAll('.phrase-card')];
+      const search = document.getElementById('search');
+      const category = document.getElementById('category');
+      const count = document.getElementById('results-count');
+      const empty = document.getElementById('empty');
+      const status = document.getElementById('audio-status');
+      const stopButton = document.getElementById('stop');
+      const accent = document.getElementById('accent');
+      const rate = document.getElementById('rate');
+      const supported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+      const synth = supported ? window.speechSynthesis : null;
+      let activeButton = null, activeUtterance = null, generation = 0;
+      const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").trim();
+      function clearPlayback(message) {
+        generation++;
+        if (synth) synth.cancel();
+        if (activeButton) { activeButton.classList.remove('is-playing'); activeButton.setAttribute('aria-pressed','false'); activeButton = null; }
+        activeUtterance = null;
+        stopButton.disabled = true;
+        if (message) status.textContent = message;
+      }
+      function filter() {
+        const query = normalize(search.value);
+        let visible = 0;
+        cards.forEach(card => {
+          const show = (category.value === 'all' || category.value === card.dataset.category) &&
+            normalize([...card.querySelectorAll('.phrase-en,.phrase-fr,.example-en,.example-fr')].map(el => el.textContent).join(' ')).includes(query);
+          if (!show && activeButton && card.contains(activeButton)) clearPlayback('Lecture arrêtée. / Playback stopped.');
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        count.textContent = visible + ' / ' + cards.length + ' expressions · A1–B2';
+        empty.hidden = visible !== 0;
+      }
+      search.addEventListener('input', filter);
+      category.addEventListener('change', filter);
+      function finishPlayback(token, message) {
+        if (generation !== token) return;
+        if (activeButton) { activeButton.classList.remove('is-playing'); activeButton.setAttribute('aria-pressed','false'); activeButton = null; }
+        activeUtterance = null;
+        stopButton.disabled = true;
+        status.textContent = message;
+      }
+      function speak(button) {
+        if (!supported) return;
+        if (activeButton === button) { clearPlayback('Lecture arrêtée. / Playback stopped.'); return; }
+        const phrase = button.closest('.phrase-card').querySelector('.' + button.dataset.target).textContent.trim();
+        const language = button.dataset.lang === 'fr' ? 'fr-FR' : accent.value;
+        clearPlayback();
+        const token = generation;
+        try {
+          const utterance = new SpeechSynthesisUtterance(phrase);
+          utterance.lang = language;
+          utterance.rate = Number(rate.value);
+          const voices = synth.getVoices();
+          const matches = voices.filter(voice => voice.lang.toLowerCase().replace('_','-') === language.toLowerCase());
+          const voice = matches.find(voice => /female|femme|samantha|susan|zira|karen|serena|emma|aria|jenny|amelie|amélie|audrey|hortense/i.test(voice.name)) || matches[0];
+          if (voice) utterance.voice = voice;
+          activeUtterance = utterance;
+          activeButton = button;
+          button.classList.add('is-playing');
+          button.setAttribute('aria-pressed','true');
+          stopButton.disabled = false;
+          status.textContent = 'Irène : préparation… / Preparing audio…';
+          utterance.onstart = () => { if (generation === token) status.textContent = 'Irène : lecture en cours… / Playing…'; };
+          utterance.onend = () => finishPlayback(token, 'Écoute terminée. / Playback finished.');
+          utterance.onerror = () => finishPlayback(token, 'Audio indisponible. Vérifie les voix de synthèse ou essaie un autre navigateur. / Audio unavailable. Check speech voices or try another browser.');
+          synth.speak(utterance);
+        } catch (error) {
+          finishPlayback(token, 'Audio indisponible sur cet appareil. / Audio unavailable on this device.');
+        }
+      }
+      document.querySelectorAll('.listen').forEach(button => {
+        button.disabled = !supported;
+        button.addEventListener('click', () => speak(button));
+      });
+      stopButton.addEventListener('click', () => clearPlayback('Lecture arrêtée. / Playback stopped.'));
+      window.addEventListener('pagehide', () => clearPlayback());
+      if (!supported) status.textContent = 'La synthèse vocale n’est pas disponible ici. Essaie un navigateur compatible. / Speech synthesis is unavailable here. Try a compatible browser.';
+    })();
+  </script>
+</body>
+</html>
