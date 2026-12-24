@@ -77,6 +77,8 @@ Le parcours débute au niveau débutant et suit le référentiel CompTIA Securit
 - `ccna-*.html` : cours et pages d’accès aux domaines ;
 - `quiz-*.html` et `quiz-domain*.js` : évaluations bilingues ;
 - `lab-ccna-domaine-*.html` : laboratoires pratiques évalués ;
+- `electricite-cours-01-multimetre.html` : cours pratique sur le DT9205A ;
+- `electricite-cours-02-multimetre-dt266.html` : cours détaillé sur le multimètre à pince DT266 ;
 - `styles.css` et `app.js` : styles et fonctions partagées.
 
 ## Vérification
