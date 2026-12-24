@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cours détaillé sur le multimètre à pince DT266 : repérage, symboles ACA, ACV, DCV, résistance, continuité, bornes, sécurité et travaux pratiques.">
+<meta name="theme-color" content="#071a3a">
+<title>Cours 02 — Découvrir le multimètre à pince DT266 | Hyacinthe TPH Training</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<style>
+.dt266-course{--ink:#122a47;--paper:#f3f7fc;--border:#d6e1ed;--blue:#1c4778;--warn:#982d38}
+.dt266-reading{background:var(--paper);color:var(--ink);color-scheme:light;padding:35px 0 64px;font-size:clamp(1rem,1.1vw + .4rem,1.16rem);line-height:1.75}
+.dt266-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+.dt266-toc{position:sticky;top:96px;padding:18px;border:1px solid var(--border);border-radius:14px;background:#fff;font-size:.94rem}
+.dt266-toc h2{font-size:1.18rem;margin-bottom:10px}.dt266-toc a{display:block;padding:7px 0;border-bottom:1px solid var(--border);color:var(--blue)}.dt266-toc a:last-child{border:0}
+.dt266-body{min-width:0}.dt266-unit{background:#fff;border:1px solid var(--border);border-radius:16px;margin:0 0 20px;padding:clamp(19px,3.5vw,32px);scroll-margin-top:100px;box-shadow:0 7px 20px #16325209}
+.dt266-unit h2{color:var(--blue);font-size:clamp(1.45rem,2.2vw,2rem);line-height:1.25;margin:0 0 15px;letter-spacing:-.025em}
+.dt266-unit h3{font-size:1.2rem;margin:24px 0 8px;color:#223e60}.dt266-unit p{margin:0 0 13px}
+.dt266-unit ul,.dt266-unit ol{padding-left:1.4em;margin:8px 0 14px}.dt266-unit li{margin:6px 0}
+.dt266-note{background:#eaf2fe;border-left:4px solid #286bb0;padding:14px 16px;border-radius:6px;margin:16px 0}
+.dt266-warning{background:#fff1f2;border-left-color:var(--warn);color:#711d26}
+.dt266-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.dt266-panel{background:#f5f8fc;border:1px solid var(--border);border-radius:12px;padding:15px;min-width:0}
+.dt266-panel h3{margin:4px 0 7px}.dt266-symbol{display:block;font-size:2.35rem;font-weight:850;color:var(--blue);line-height:1.25}
+.dt266-table-wrap{overflow-x:auto}.dt266-table{width:100%;border-collapse:collapse;line-height:1.5;font-size:.95em}.dt266-table th,.dt266-table td{text-align:left;vertical-align:top;padding:11px 8px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}.dt266-table th{background:#e9f0f8;color:#183e65}.dt266-table td:first-child{font-weight:750;white-space:nowrap}
+.dt266-ports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#1d2b40;padding:14px;border-radius:12px;text-align:center;color:#fff;margin:14px 0}
+.dt266-jack{display:grid;justify-items:center;gap:5px;border-radius:8px;background:#253851;padding:10px 4px;font-size:.88rem}.dt266-hole{display:block;width:28px;height:28px;border:5px solid #cf3742;border-radius:50%;background:#101926}.dt266-hole.black{border-color:#a0afbf}
+.dt266-diagram{display:block;background:#142948;color:#fff1b5;padding:16px;border-radius:9px;overflow-x:auto;font:clamp(.75rem,1.9vw,1rem)/1.5 ui-monospace,Consolas,monospace;white-space:pre}
+.dt266-form fieldset{margin:15px 0;padding:14px;border:1px solid var(--border);border-radius:10px;min-width:0}.dt266-form legend{font-weight:750;padding:0 5px}.dt266-form label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}.dt266-form input{flex:none;width:1.15rem;height:1.15rem;margin-top:.28rem;accent-color:#1c4778}.dt266-result{margin-top:16px;padding:14px;border:1px solid #91abc6;border-radius:10px;background:#eaf2fe}.dt266-result:empty{display:none}
+.dt266-unit details{margin:12px 0;border:1px solid var(--border);border-radius:9px;padding:10px 13px}.dt266-unit summary{cursor:pointer;font-weight:700;color:var(--blue)}.dt266-unit details p{margin:8px 0 0}
+@media(max-width:780px){.dt266-layout{grid-template-columns:1fr}.dt266-toc{position:static}.dt266-reading .container{width:calc(100% - 28px)}}
+@media(max-width:510px){.dt266-grid{grid-template-columns:1fr}.dt266-table th,.dt266-table td{padding:8px 5px}}
+@media print{.site-header,.dt266-toc,.site-footer,.dt266-form button{display:none}.dt266-layout{display:block}.dt266-unit{box-shadow:none;break-inside:avoid}.dt266-reading{background:white;color:black}}
+</style>
+</head>
+<body class="dt266-course">
+<header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="index.html" aria-label="Hyacinthe TPH Training, accueil"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a>
+<button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+<nav class="main-nav" id="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="apprendre.html">Apprentissage</a><a href="branche-automatisation-robotique.html">Électricité et électronique</a><a href="#quiz">Évaluation</a></nav></div></header>
+<main>
+<section class="learning-hero"><div class="container">
+<p class="eyebrow">BRANCHE 05 · ÉLECTRICITÉ ET ÉLECTRONIQUE · COURS 02</p>
+<h1>Découvrir le <span>multimètre à pince DT266.</span></h1>
+<p class="hero-copy">Comprendre la pince ampèremétrique, lire les symboles ACA, ACV, DCV et Ω, reconnaître les bornes, mesurer des grandeurs électriques et apprendre les limites de cet appareil.</p>
+<div class="learning-pills"><span>Débutant</span><span>Français · DT266</span><span>Accès libre</span><span>Théorie + atelier + QCM</span></div>
+<div class="hero-actions"><a class="button button-primary" href="#securite">Commencer le cours</a><a class="button button-secondary" href="#quiz">Faire le QCM</a><a class="button button-secondary" href="electricite-cours-01-multimetre.html">Cours précédent · DT9205A</a></div>
+</div></section>
+<section class="dt266-reading"><div class="container dt266-layout">
+<nav class="dt266-toc" aria-label="Sommaire du cours">
+<h2>Sommaire</h2>
+<a href="#securite">1. Sécurité et objectifs</a><a href="#identification">2. Identifier le DT266</a><a href="#pince">3. La pince ampèremétrique</a><a href="#symboles">4. Symboles et calibres</a><a href="#commandes">5. Bouton et bornes</a><a href="#grandeurs">6. Grandeurs mesurées</a><a href="#limites">7. Fonctions absentes et limites</a><a href="#atelier">8. Travaux pratiques</a><a href="#quiz">9. QCM corrigé</a><a href="#sources">10. Références et vérifications</a>
+</nav>
+<div class="dt266-body">
+<article class="dt266-unit" id="securite">
+<h2>1. Sécurité et objectifs du cours</h2>
+<div class="dt266-note dt266-warning"><strong>Règle prioritaire : ne commence pas par une prise secteur.</strong><p>La photo de cet exemplaire ne permet pas de confirmer une catégorie de sécurité CAT, l'état des protections internes, la qualité des fusibles ni la conformité des cordons. Les valeurs 750 V et 1000 V imprimées sur le sélecteur ne prouvent pas que l'appareil peut être utilisé en sécurité sur une installation secteur. Dans ce cours, nous nous limiterons à des sources basse tension, isolées et connues, et à des exercices sans risque. N'effectue aucune mesure sur une prise, un tableau électrique, un onduleur, une alimentation ouverte ou un conducteur secteur.</p></div>
+<p>Le DT266 est un multimètre numérique à pince. Il rassemble plusieurs fonctions de mesure dans un seul appareil. Sa particularité est sa grande mâchoire rouge : elle permet de mesurer le courant alternatif dans un conducteur sans ouvrir le circuit, lorsque la mesure et l'environnement sont compatibles avec les caractéristiques de sécurité de l'appareil.</p>
+<p>À la fin de ce cours, tu dois savoir identifier les commandes, choisir une fonction adaptée, distinguer une mesure avec les pointes d'une mesure avec la pince, lire une valeur et expliquer les limites du modèle.</p>
+<ul><li>Inspecte le boîtier, la pince, les cordons et les pointes avant chaque séance.</li><li>Vérifie que les cordons sont dans les bonnes bornes et que le sélecteur correspond à la mesure prévue.</li><li>Ne change jamais de fonction en laissant les pointes en contact avec un circuit.</li><li>Pour Ω et la continuité, le circuit doit être hors tension, isolé et dépourvu d'énergie stockée.</li><li>Ne dépasse jamais les limites indiquées dans la notice exacte de ton exemplaire.</li></ul>
+</article>
+<article class="dt266-unit" id="identification">
+<h2>2. Identifier ton appareil réel</h2>
+<p>Le modèle visible sur ta photographie est marqué <strong>DT266 — Digital Clamp Meter</strong>. On distingue une mâchoire rouge, une gâchette rouge, un bouton HOLD, un sélecteur rotatif, un écran LCD et trois entrées en bas de l'appareil.</p>
+<div class="dt266-note"><strong>Lecture de la façade :</strong><p>Le cours suit les inscriptions visibles sur la photographie fournie le 24 décembre 2026. Des variantes du DT266 peuvent différer. Si une inscription est illisible ou si la notice de ton exemplaire donne une autre indication, la notice et les marquages de l'appareil priment.</p></div>
+<div class="dt266-table-wrap"><table class="dt266-table"><thead><tr><th>Élément visible</th><th>Rôle</th><th>À retenir</th></tr></thead><tbody>
+<tr><td>Mâchoire rouge</td><td>Entoure le conducteur pour la mesure de courant par effet magnétique.</td><td>Un seul conducteur à la fois.</td></tr>
+<tr><td>Gâchette rouge</td><td>Ouvre la mâchoire mobile.</td><td>Relâcher pour refermer complètement la pince.</td></tr>
+<tr><td>Bouton HOLD</td><td>Fige la valeur affichée.</td><td>La valeur mémorisée n'est pas une mesure en direct.</td></tr>
+<tr><td>Sélecteur rotatif</td><td>Choisit la grandeur et le calibre.</td><td>Retirer les pointes de la source avant de changer de position.</td></tr>
+<tr><td>Écran LCD</td><td>Affiche le résultat et les éventuels indicateurs.</td><td>Un écran vide peut notamment signaler une pile absente ou épuisée.</td></tr>
+<tr><td>VΩ</td><td>Entrée de la pointe rouge pour tension, résistance et continuité selon la fonction.</td><td>Ne pas y brancher un cordon pour mesurer le courant par pince.</td></tr>
+<tr><td>COM</td><td>Entrée commune de la pointe noire.</td><td>Le cordon noir y reste pour les mesures ordinaires avec pointes.</td></tr>
+<tr><td>EXT</td><td>Entrée destinée à l'unité externe d'essai d'isolement compatible.</td><td>Pas une borne ordinaire pour les pointes.</td></tr>
+</tbody></table></div>
+</article>
+<article class="dt266-unit" id="pince">
+<h2>3. Comprendre la pince ampèremétrique</h2>
+<p>La pince mesure le champ magnétique créé par le courant qui circule dans un conducteur. Elle permet donc de mesurer certains courants sans couper le fil et sans insérer le multimètre en série.</p>
+<h3>Pourquoi entourer un seul conducteur ?</h3>
+<p>Dans un câble d'alimentation, le courant qui part par la phase revient normalement par le neutre. Si la pince entoure simultanément les deux conducteurs, leurs champs magnétiques se compensent en grande partie : l'appareil peut afficher une valeur proche de zéro ou une valeur qui ne représente pas le courant attendu.</p>
+<pre class="dt266-diagram" role="img" aria-label="Schéma conceptuel : la pince entoure un seul conducteur">BON PRINCIPE (schéma conceptuel)
+
+Source ─────────────── Charge
+          │
+       [ PINCE ]
+          │
+     UN conducteur
+
+MAUVAIS PRINCIPE
+
+Phase  ───────────────┐
+                      } [ PINCE ]
+Neutre ───────────────┘
+La pince entoure les deux conducteurs : les champs se compensent.</pre>
+<div class="dt266-note dt266-warning"><strong>Important :</strong><p>Ne cherche pas à ouvrir un câble secteur ou à séparer ses conducteurs pour faire un essai. Ce principe sera étudié sur un banc pédagogique basse tension et protégé, avec une procédure validée. N'utilise pas la pince sur un fil USB ou un câble informatique ordinaire : elle n'est pas conçue pour mesurer directement le faible courant continu d'un port USB.</p></div>
+<p>Sur la façade de ton appareil, la fonction de pince est marquée <strong>ACA</strong> : elle concerne le courant alternatif. Le DT266 visible ne présente pas de fonction de mesure du courant continu par pince.</p>
+</article>
+<article class="dt266-unit" id="symboles">
+<h2>4. Lire les symboles et les calibres du sélecteur</h2>
+<p>Le sélecteur est le centre de commande du multimètre. Le repère du bouton doit être aligné avec la fonction voulue. Les valeurs inscrites autour du sélecteur sont des calibres ou des positions de fonction ; elles ne sont pas des tensions produites par le multimètre.</p>
+<div class="dt266-grid">
+<section class="dt266-panel"><span class="dt266-symbol">A~</span><h3>ACA — courant alternatif</h3><p>ACA signifie courant alternatif, mesuré en ampères. Sur la façade, deux calibres sont indiqués : <strong>200 A</strong> et <strong>1000 A</strong>. La mesure s'effectue avec la pince, autour d'un seul conducteur. Cette fonction n'est pas une mesure de courant continu.</p></section>
+<section class="dt266-panel"><span class="dt266-symbol">V~</span><h3>ACV — tension alternative</h3><p>ACV signifie tension alternative, exprimée en volts. La façade indique un calibre de <strong>750 V</strong>. La mesure se ferait avec les pointes de touche sur une source appropriée ; dans notre cours, aucune mesure secteur ne sera réalisée.</p></section>
+<section class="dt266-panel"><span class="dt266-symbol">V⎓</span><h3>DCV — tension continue</h3><p>DCV signifie tension continue. La façade indique un calibre de <strong>1000 V</strong>. Cette fonction permet notamment d'étudier des piles et des sources basse tension continues, avec les pointes de touche et un calibre adapté.</p></section>
+<section class="dt266-panel"><span class="dt266-symbol">Ω</span><h3>Ohm — résistance</h3><p>Ω est le symbole de l'ohm, unité de résistance électrique. La façade montre des positions de mesure de résistance, notamment <strong>200 Ω</strong> et <strong>20 kΩ</strong>. Vérifie le repère exact du sélecteur avant de choisir la position.</p></section>
+<section class="dt266-panel"><span class="dt266-symbol">)))</span><h3>Continuité sonore</h3><p>Le pictogramme ressemblant à un haut-parleur indique le test de continuité avec avertisseur sonore. Le bip signale une résistance suffisamment faible selon le seuil propre à l'appareil ; il ne certifie pas à lui seul qu'un câble est parfaitement bon.</p></section>
+<section class="dt266-panel"><span class="dt266-symbol">OFF</span><h3>Arrêt</h3><p>OFF coupe le multimètre. Après les mesures, éloigne les pointes de tout circuit puis replace le sélecteur sur OFF.</p></section>
+</div>
+<h3>La fonction EXT / External Unit</h3>
+<p>La façade porte aussi les mentions <strong>EXTERNAL UNIT</strong>, <strong>20 MΩ</strong> et <strong>2000 MΩ</strong>, ainsi que la mention d'un testeur d'isolement 500 V en option. Cette fonction nécessite un accessoire compatible de la famille DT261 (la compatibilité exacte doit être vérifiée sur la notice de la version). Elle n'est pas nécessaire pour les mesures habituelles de tension, résistance et continuité.</p>
+<div class="dt266-note dt266-warning"><strong>Ne pas improviser un test d'isolement.</strong><p>Un testeur d'isolement peut appliquer une tension d'essai élevée. Ne le raccorde jamais à un ordinateur, un port USB, une carte électronique, un câble connecté à un équipement ou à un circuit qui pourrait être endommagé. Cette fonction est exclue de nos premiers travaux pratiques.</p></div>
+</article>
+<article class="dt266-unit" id="commandes">
+<h2>5. Bouton HOLD et bornes de connexion</h2>
+<h3>Le bouton HOLD</h3>
+<p>HOLD signifie « maintenir » ou « conserver ». En appuyant sur ce bouton, on fige la valeur affichée afin de pouvoir la lire après avoir éloigné l'appareil du point de mesure. Appuie de nouveau selon le fonctionnement de la version pour revenir à l'affichage en direct. Une valeur figée ne doit jamais être interprétée comme une mesure actuelle.</p>
+<h3>Les trois entrées visibles en bas</h3>
+<div class="dt266-ports" role="img" aria-label="Schéma des trois entrées V ohms, COM et EXT"><div class="dt266-jack"><strong>VΩ</strong><span class="dt266-hole"></span><small>Pointe rouge</small></div><div class="dt266-jack"><strong>COM</strong><span class="dt266-hole black"></span><small>Pointe noire</small></div><div class="dt266-jack"><strong>EXT</strong><span class="dt266-hole"></span><small>Accessoire externe</small></div></div>
+<ul><li><strong>VΩ :</strong> cordon rouge pour les mesures ordinaires de tension, résistance et continuité.</li><li><strong>COM :</strong> cordon noir, borne commune.</li><li><strong>EXT :</strong> entrée de l'accessoire externe d'essai d'isolement compatible ; ne pas y brancher les pointes pour les mesures habituelles.</li></ul>
+<p>Sur la photo, le cordon rouge est branché sur VΩ et le cordon noir sur COM : c'est le branchement habituel pour les mesures avec pointes. Cela ne signifie pas qu'il faut laisser les pointes branchées pendant tous les travaux : vérifie toujours le branchement adapté à la fonction.</p>
+</article>
+<article class="dt266-unit" id="grandeurs">
+<h2>6. Quelles grandeurs peux-tu mesurer ?</h2>
+<div class="dt266-table-wrap"><table class="dt266-table"><thead><tr><th>Grandeur</th><th>Symbole / unité</th><th>Mode du DT266</th><th>Exemple d'étude</th></tr></thead><tbody>
+<tr><td>Tension continue</td><td>DCV · volt (V)</td><td>Pointes de touche</td><td>Pile ou alimentation basse tension continue.</td></tr>
+<tr><td>Tension alternative</td><td>ACV · volt (V)</td><td>Pointes de touche</td><td>Notion de tension alternative ; pratique secteur exclue.</td></tr>
+<tr><td>Courant alternatif</td><td>ACA · ampère (A)</td><td>Pince autour d'un seul conducteur</td><td>Étude sur banc pédagogique adapté.</td></tr>
+<tr><td>Résistance</td><td>Ω · ohm</td><td>Pointes de touche</td><td>Résistance ou conducteur isolé et hors tension.</td></tr>
+<tr><td>Continuité</td><td>Bip sonore</td><td>Pointes de touche</td><td>Fil déconnecté, hors tension et sans énergie stockée.</td></tr>
+<tr><td>Résistance d'isolement</td><td>MΩ</td><td>Accessoire externe compatible</td><td>Notion uniquement dans ce cours ; pas de TP sur équipements électroniques.</td></tr>
+</tbody></table></div>
+<h3>Comprendre les unités</h3>
+<ul><li><strong>V (volt) :</strong> mesure la différence de potentiel entre deux points.</li><li><strong>A (ampère) :</strong> mesure l'intensité du courant électrique.</li><li><strong>Ω (ohm) :</strong> mesure l'opposition au passage du courant.</li><li><strong>kΩ :</strong> 1 kilo-ohm = 1 000 ohms.</li><li><strong>MΩ :</strong> 1 méga-ohm = 1 000 000 ohms.</li></ul>
+<p>Pour un conducteur ohmique, la loi d'Ohm s'écrit U = R × I. Elle relie la tension U, la résistance R et le courant I. Le multimètre ne calcule pas automatiquement toutes ces grandeurs : il mesure la grandeur correspondant à la fonction sélectionnée.</p>
+</article>
+<article class="dt266-unit" id="limites">
+<h2>7. Ce que ce modèle ne permet pas de mesurer directement</h2>
+<p>Il faut apprendre à connaître les limites d'un appareil autant que ses possibilités. D'après les fonctions visibles sur la façade de ton DT266 :</p>
+<ul><li><strong>Courant continu par pince :</strong> aucune position DCA ou A⎓ identifiable ; ne l'utilise pas pour mesurer le courant continu d'un circuit.</li><li><strong>Capacité :</strong> aucune position F ou µF identifiable sur cette façade.</li><li><strong>Fréquence :</strong> aucune position Hz identifiable.</li><li><strong>Température :</strong> aucune entrée ou position °C/°F identifiable.</li><li><strong>Test de diode :</strong> aucune position diode clairement identifiable sur la photo.</li></ul>
+<p>Ne transpose pas automatiquement les fonctions d'un autre modèle DT266C, DT266F ou d'un multimètre différent à ton exemplaire. Une ressemblance extérieure ne garantit pas les mêmes fonctions.</p>
+<div class="dt266-note"><strong>À propos de la pile :</strong><p>Le compartiment et la pile d'alimentation ne sont pas visibles sur la photo. Vérifie la notice ou le compartiment de ton exemplaire avant de choisir une pile. Ne force jamais un format de pile. Si l'écran reste vide ou faible, contrôle d'abord la pile et son installation, appareil éteint.</p></div>
+</article>
+<article class="dt266-unit" id="atelier">
+<h2>8. Travaux pratiques progressifs</h2>
+<p>Nous commencerons par les opérations à faible énergie. Aucun branchement direct des pointes dans le port USB de l'ordinateur n'est autorisé. Pour étudier une sortie USB, il faudra un adaptateur USB de test / breakout qui expose les contacts de manière protégée, et vérifier le montage avant la mesure.</p>
+<h3>TP 1 — Inspection et mise sous tension</h3>
+<ol><li>Débranche les pointes de toute source.</li><li>Inspecte le boîtier, les cordons et les pointes : aucune fissure, partie métallique desserrée ou isolation abîmée.</li><li>Vérifie dans la notice le type de pile requis et son état.</li><li>Place le sélecteur sur une fonction basse tension connue uniquement après avoir lu les indications du modèle.</li><li>Observe l'écran. Note s'il s'allume clairement et si un indicateur de pile faible apparaît.</li></ol>
+<h3>TP 2 — Mesurer une pile basse tension</h3>
+<ol><li>Utilise une pile en bon état, posée sur une surface sèche et non conductrice.</li><li>Branche la pointe noire sur COM et la rouge sur VΩ.</li><li>Choisis DCV et un calibre supérieur à la tension attendue ; pour une pile de 1,5 V, utilise le calibre immédiatement supérieur disponible sur ton exemplaire.</li><li>Pose la pointe noire sur le pôle négatif et la rouge sur le pôle positif sans laisser les pointes se toucher.</li><li>Lis la valeur, retire les pointes puis note le résultat et le calibre.</li></ol>
+<div class="dt266-note"><strong>Interprétation :</strong><p>Une valeur négative signifie généralement que les pointes sont inversées par rapport à la polarité de la source. Cela ne signifie pas automatiquement que la pile est défectueuse.</p></div>
+<h3>TP 3 — Tester la continuité d'un fil isolé</h3>
+<ol><li>Choisis un fil simple, déconnecté aux deux extrémités et qui n'est relié à aucune source.</li><li>Vérifie une nouvelle fois l'absence d'alimentation.</li><li>Place le sélecteur sur la fonction de continuité identifiée par le symbole sonore.</li><li>Place une pointe à chaque extrémité du conducteur.</li><li>Observe si le multimètre émet un bip et note le résultat.</li></ol>
+<p>Un bip indique une faible résistance selon le seuil de l'appareil. L'absence de bip peut signaler une coupure, une mauvaise connexion ou une résistance supérieure au seuil sonore. Pour un câble réseau complet, un testeur RJ45 adapté reste préférable : le simple bip ne vérifie pas le brochage, les paires ni les performances Ethernet.</p>
+<h3>TP 4 — Mesurer une résistance isolée</h3>
+<ol><li>Prends une résistance connue, déconnectée de tout circuit et non alimentée.</li><li>Sélectionne Ω et un calibre supérieur à sa valeur attendue.</li><li>Pose les pointes sur les deux pattes sans toucher les parties métalliques avec les doigts.</li><li>Lis et compare la valeur à l'inscription de la résistance, en tenant compte de sa tolérance.</li></ol>
+<h3>TP 5 — Découvrir la pince sans mesurer le secteur</h3>
+<p>Étudie d'abord le principe sur un schéma ou une démonstration encadrée. Ne tente pas de mesurer le courant d'une prise, d'une multiprise, d'un câble d'ordinateur ou d'une installation domestique. Un futur TP nécessitera un banc pédagogique basse tension, un conducteur accessible et une procédure de sécurité adaptée.</p>
+</article>
+<article class="dt266-unit" id="quiz">
+<h2>9. QCM — Vérifier tes connaissances</h2>
+<p>Choisis une réponse par question puis valide. Le corrigé explique le principe à retenir.</p>
+<form class="dt266-form" id="dt266-quiz">
+<fieldset><legend>1. Quelle est la particularité principale du DT266 ?</legend><label><input type="radio" name="q1" value="a"> Il imprime les résultats.</label><label><input type="radio" name="q1" value="b"> Sa pince permet de mesurer le courant alternatif sans ouvrir le conducteur.</label><label><input type="radio" name="q1" value="c"> Il mesure uniquement les températures.</label></fieldset>
+<fieldset><legend>2. Que signifie ACA sur cet appareil ?</legend><label><input type="radio" name="q2" value="a"> Courant alternatif mesuré en ampères.</label><label><input type="radio" name="q2" value="b"> Tension continue.</label><label><input type="radio" name="q2" value="c"> Résistance.</label></fieldset>
+<fieldset><legend>3. Pour mesurer le courant avec la pince, que faut-il entourer ?</legend><label><input type="radio" name="q3" value="a"> Le câble complet avec phase et neutre ensemble.</label><label><input type="radio" name="q3" value="b"> Deux conducteurs au hasard.</label><label><input type="radio" name="q3" value="c"> Un seul conducteur.</label></fieldset>
+<fieldset><legend>4. Où branche-t-on le cordon noir pour une mesure ordinaire avec pointes ?</legend><label><input type="radio" name="q4" value="a"> EXT.</label><label><input type="radio" name="q4" value="b"> COM.</label><label><input type="radio" name="q4" value="c"> Dans la pince rouge.</label></fieldset>
+<fieldset><legend>5. Que signifie HOLD ?</legend><label><input type="radio" name="q5" value="a"> Figer la valeur affichée.</label><label><input type="radio" name="q5" value="b"> Mesurer la température.</label><label><input type="radio" name="q5" value="c"> Augmenter le calibre.</label></fieldset>
+<fieldset><legend>6. Quelle fonction utilise-t-on pour mesurer une pile ?</legend><label><input type="radio" name="q6" value="a"> ACA.</label><label><input type="radio" name="q6" value="b"> DCV.</label><label><input type="radio" name="q6" value="c"> EXT.</label></fieldset>
+<fieldset><legend>7. Peut-on mesurer une résistance sur un circuit alimenté ?</legend><label><input type="radio" name="q7" value="a"> Oui, toujours.</label><label><input type="radio" name="q7" value="b"> Oui, si HOLD est activé.</label><label><input type="radio" name="q7" value="c"> Non, le circuit doit être hors tension et isolé.</label></fieldset>
+<fieldset><legend>8. Le bip de continuité garantit-il qu'un câble Ethernet est conforme ?</legend><label><input type="radio" name="q8" value="a"> Oui, il vérifie les performances Ethernet.</label><label><input type="radio" name="q8" value="b"> Non, il indique seulement une faible résistance entre les pointes.</label><label><input type="radio" name="q8" value="c"> Oui, il vérifie automatiquement les paires.</label></fieldset>
+<fieldset><legend>9. Que faut-il faire avant un test d'isolement avec l'accessoire EXT ?</legend><label><input type="radio" name="q9" value="a"> Le brancher directement à un ordinateur.</label><label><input type="radio" name="q9" value="b"> Vérifier la compatibilité et suivre une procédure spécialisée ; ne pas tester une électronique connectée.</label><label><input type="radio" name="q9" value="c"> Utiliser le port USB du PC.</label></fieldset>
+<fieldset><legend>10. La façade permet-elle d'affirmer que ce modèle mesure le courant continu par pince ?</legend><label><input type="radio" name="q10" value="a"> Oui, tous les pinces le font.</label><label><input type="radio" name="q10" value="b"> Non, aucune fonction DCA identifiable n'est visible.</label><label><input type="radio" name="q10" value="c"> Oui, grâce à HOLD.</label></fieldset>
+<button class="button button-primary" type="submit">Valider mes réponses</button>
+<div class="dt266-result" id="dt266-result" aria-live="polite"></div>
+</form>
+</article>
+<article class="dt266-unit" id="sources">
+<h2>10. Références et vérifications</h2>
+<p>Ce cours est une explication pédagogique fondée sur les marquages lisibles de la photographie de ton exemplaire DT266. Il ne remplace pas la notice du fabricant. Plusieurs appareils commercialisés sous la référence DT266 peuvent avoir des variantes de fabrication et de protection.</p>
+<ul><li>La notice exacte correspondant au fabricant et à la version inscrits sur ton appareil doit être recherchée avant toute mesure dépassant les exercices basse tension.</li><li>Les positions et calibres présentés ici sont ceux que l'on peut lire sur la façade photographiée ; si une inscription est incertaine, ne devine pas son sens.</li><li>La catégorie CAT, les tensions assignées des cordons, les fusibles et les conditions d'emploi n'ont pas pu être confirmés sur la photographie.</li></ul>
+<div class="dt266-note"><strong>À retenir :</strong><p>Le DT266 est un multimètre à pince orienté notamment vers la mesure du courant alternatif. Les pointes servent aux mesures de tension, de résistance et de continuité prévues par le sélecteur. La pince et les pointes ne sont pas interchangeables : choisis toujours la méthode correspondant à la fonction.</p></div>
+<p><a class="button button-secondary" href="electricite-cours-01-multimetre.html">Revoir le cours DT9205A</a> <a class="button button-primary" href="apprendre.html#electricite-dt266">Retour à l'espace d'apprentissage</a></p>
+</article>
+</div></div></section>
+</main>
+<footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
+<script>
+(function(){
+const form=document.getElementById('dt266-quiz'),result=document.getElementById('dt266-result');
+if(!form||!result)return;
+const answers={q1:'b',q2:'a',q3:'c',q4:'b',q5:'a',q6:'b',q7:'c',q8:'b',q9:'b',q10:'b'};
+const explanations=[
+'La pince détecte le champ magnétique autour d’un conducteur parcouru par un courant alternatif.',
+'ACA désigne le courant alternatif, mesuré en ampères.',
+'Un seul conducteur doit être entouré pour éviter la compensation des champs.',
+'COM est l’entrée commune du cordon noir.',
+'HOLD fige l’affichage ; la valeur n’est plus une lecture en direct.',
+'Une pile fournit une tension continue : choisir DCV.',
+'Une mesure de résistance se fait hors tension, circuit isolé et sans énergie stockée.',
+'Le bip vérifie une faible résistance, pas le brochage ni les performances d’un lien Ethernet.',
+'Un test d’isolement exige un accessoire compatible et une procédure spécialisée ; il peut appliquer une tension élevée.',
+'Aucune position DCA n’est identifiable sur la façade photographiée.'
+];
+form.addEventListener('submit',function(event){
+event.preventDefault();let score=0,details=[];
+for(let i=1;i<=10;i++){const chosen=form.querySelector('input[name="q'+i+'"]:checked');const ok=!!chosen&&chosen.value===answers['q'+i];if(ok)score++;details.push('<li><strong>Question '+i+' : '+(ok?'Correct':'À revoir')+'.</strong> '+explanations[i-1]+'</li>');}
+result.innerHTML='<h3>Résultat : '+score+'/10 ('+(score*10)+' %)</h3><p>'+(score>=8?'Bon travail : tu peux passer aux exercices pratiques autorisés.':'Reprends les explications et les règles de sécurité avant de recommencer.')+'</p><ol>'+details.join('')+'</ol>';
+result.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+</script>
+</body>
+</html>
