@@ -79,6 +79,7 @@ Le parcours débute au niveau débutant et suit le référentiel CompTIA Securit
 - `lab-ccna-domaine-*.html` : laboratoires pratiques évalués ;
 - `electricite-cours-01-multimetre.html` : cours pratique sur le DT9205A ;
 - `electricite-cours-02-multimetre-dt266.html` : cours détaillé sur le multimètre à pince DT266 ;
+- `electricite-cours-03-rallonge-baffles-woofer-bluetooth.html` : atelier DT266 sur la continuité d'une rallonge débranchée, la résistance des baffles et woofers Bluetooth, le placement des cordons et l'interprétation des résultats ;
 - `styles.css` et `app.js` : styles et fonctions partagées.
 
 ## Vérification
