@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cours pratique DT266 : contrôler une rallonge débranchée, mesurer la résistance d'un baffle et diagnostiquer un woofer Bluetooth en sécurité.">
+<meta name="theme-color" content="#071a3a">
+<title>Cours 03 — Rallonges, baffles et woofers Bluetooth | Hyacinthe TPH Training</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<style>
+.lesson{background:#f3f7fc;color:#122a47;padding:34px 0 60px;font-size:1.08rem;line-height:1.75}
+.lesson .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.lesson aside{position:sticky;top:90px;background:#fff;border:1px solid #d6e1ed;border-radius:14px;padding:16px}
+.lesson aside a{display:block;padding:6px 0;color:#1c4778}
+.lesson article{background:#fff;border:1px solid #d6e1ed;border-radius:15px;padding:clamp(18px,3vw,30px);margin-bottom:18px;scroll-margin-top:90px}
+.lesson h2{color:#1c4778;font-size:clamp(1.4rem,2vw,1.9rem);line-height:1.25}
+.lesson h3{color:#23496f;margin:22px 0 8px}
+.lesson table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.96rem}
+.lesson th,.lesson td{padding:10px;border-bottom:1px solid #d6e1ed;text-align:left;vertical-align:top}
+.lesson th{background:#e9f0f8;color:#183e65}
+.lesson .note{background:#eaf2fe;border-left:4px solid #286bb0;padding:14px 16px;border-radius:6px;margin:15px 0}
+.lesson .danger{background:#fff1f2;border-left-color:#982d38;color:#711d26}
+.lesson .steps{background:#f5f8fc;border:1px solid #d6e1ed;border-radius:10px;padding:14px;margin:12px 0}
+.lesson strong.blue{color:#1c4778}
+@media(max-width:760px){.lesson .layout{grid-template-columns:1fr}.lesson aside{position:static}.lesson .container{width:calc(100% - 28px)}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a>
+<button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+<nav class="main-nav" id="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="apprendre.html">Apprentissage</a><a href="branche-automatisation-robotique.html">Électricité et électronique</a></nav>
+</div></header>
+<main>
+<section class="learning-hero"><div class="container">
+<p class="eyebrow">BRANCHE 05 · ÉLECTRICITÉ ET ÉLECTRONIQUE · COURS 03</p>
+<h1>Contrôler une rallonge, un baffle et un <span>woofer Bluetooth.</span></h1>
+<p class="hero-copy">Apprendre à choisir la bonne fonction du DT266, placer correctement les cordons et interpréter une mesure sans confondre tension, résistance et continuité.</p>
+<div class="learning-pills"><span>Débutant</span><span>Français · DT266</span><span>Accès libre</span><span>Théorie + atelier</span></div>
+<div class="hero-actions"><a class="button button-primary" href="#rallonge">Commencer le cours</a><a class="button button-secondary" href="electricite-cours-02-multimetre-dt266.html">Cours précédent · DT266</a></div>
+</div></section>
+<section class="lesson"><div class="container layout">
+<aside aria-label="Sommaire"><h2>Sommaire</h2>
+<a href="#rallonge">1. Rallonge électrique</a><a href="#baffle">2. Résistance d'un baffle</a><a href="#woofer">3. Woofer Bluetooth</a><a href="#cordons">4. Placement des cordons</a><a href="#interpretation">5. Interpréter les résultats</a><a href="#memo">6. Tableau récapitulatif</a>
+</aside>
+<div>
+<article id="rallonge">
+<h2>1. Contrôler une rallonge électrique</h2>
+<p>Une rallonge peut être contrôlée de deux manières différentes : hors tension, on vérifie la continuité de ses conducteurs ; sous tension, on mesure une différence de potentiel. Pour les premiers exercices, nous faisons uniquement le contrôle <strong>hors tension</strong>.</p>
+<h3>Vérifier la continuité de la rallonge</h3>
+<div class="steps"><ol>
+<li>Débranche complètement la rallonge de la prise murale et de tout appareil.</li>
+<li>Vérifie visuellement que le câble, la fiche et les prises ne sont ni coupés, ni brûlés, ni fissurés.</li>
+<li>Sur le DT266, branche le cordon noir sur <strong>COM</strong> et le cordon rouge sur <strong>VΩ</strong>.</li>
+<li>Sélectionne le symbole de continuité sonore, si cette fonction est bien présente sur la version de ton appareil.</li>
+<li>Teste chaque conducteur de bout en bout uniquement si les contacts sont accessibles sans risque et avec une méthode de test adaptée. Ne glisse pas les pointes dans une prise secteur de façon improvisée.</li>
+</ol></div>
+<p>Un bip indique une faible résistance entre les deux points testés. Il ne prouve pas à lui seul que toute la rallonge est en bon état : il faut également vérifier l'absence de court-circuit entre conducteurs et l'état mécanique. Un testeur de câble ou un contrôleur adapté est préférable pour un contrôle complet.</p>
+<div class="note danger"><strong>Sécurité :</strong> ne mesure jamais la continuité ou la résistance d'une rallonge branchée au secteur. N'effectue pas de mesure directe sur une prise murale avec le DT266 dans le cadre de ce cours. Les indications « 750 V » sur le sélecteur ne suffisent pas à confirmer la catégorie de sécurité CAT, l'état interne ou l'aptitude de l'appareil à mesurer le secteur.</div>
+<h3>Quelle est la tension normale d'une rallonge ?</h3>
+<p>Une rallonge ne crée pas elle-même une tension : lorsqu'elle est branchée à une installation domestique, elle transmet la tension du réseau. Au Cameroun, la valeur nominale courante du réseau domestique est d'environ <strong>230 V en alternatif (AC)</strong>. La tension réelle peut varier selon le réseau et la charge.</p>
+<p>La mesure de tension secteur est une opération réservée à une personne formée, avec un multimètre, des cordons et une procédure dont la catégorie de sécurité est vérifiée. Ce cours ne donne pas de procédure de contact avec une prise sous tension : ne tente pas cette mesure seul avec ton DT266.</p>
+</article>
+<article id="baffle">
+<h2>2. Quelle résistance mesurer sur un baffle ?</h2>
+<p>Un baffle passif contient un ou plusieurs haut-parleurs. La valeur inscrite sur le haut-parleur est généralement son <strong>impédance nominale</strong> (par exemple 4 Ω ou 8 Ω), et non la résistance continue exacte que le multimètre affichera.</p>
+<table><thead><tr><th>Impédance nominale indiquée</th><th>Résistance continue souvent observée (ordre de grandeur)</th></tr></thead><tbody>
+<tr><td>4 Ω</td><td>Environ 2,8 à 3,8 Ω</td></tr>
+<tr><td>6 Ω</td><td>Environ 4 à 5,5 Ω</td></tr>
+<tr><td>8 Ω</td><td>Environ 5,5 à 7,5 Ω</td></tr>
+<tr><td>16 Ω</td><td>Environ 11 à 14 Ω</td></tr>
+</tbody></table>
+<p>Ces plages sont indicatives : la conception du haut-parleur et la précision du multimètre influencent la lecture. Une résistance mesurée n'est pas la même chose que l'impédance nominale, qui varie avec la fréquence.</p>
+<h3>Mesurer un baffle passif avec le DT266</h3>
+<div class="steps"><ol>
+<li>Débranche le baffle de l'amplificateur. Il ne doit être relié à aucune source d'alimentation.</li>
+<li>Branche le cordon noir sur <strong>COM</strong> et le cordon rouge sur <strong>VΩ</strong>.</li>
+<li>Sélectionne la fonction <strong>Ω</strong> et le calibre immédiatement supérieur à la résistance attendue. Pour un haut-parleur de quelques ohms, utilise le plus petit calibre Ω approprié disponible sur ton exemplaire.</li>
+<li>Pose une pointe sur chacune des deux bornes du haut-parleur. Pour cette mesure, le sens rouge/noir n'a pas d'importance.</li>
+<li>Lis la valeur. Si possible, déconnecte au moins une cosse du haut-parleur afin de l'isoler du filtre ou du reste du circuit.</li>
+</ol></div>
+<p>Avant la mesure, tu peux rapprocher brièvement les pointes l'une de l'autre pour observer la résistance propre des cordons et des contacts ; cette valeur peut influencer les petites mesures en ohms. Éloigne ensuite les pointes avant de mesurer le haut-parleur.</p>
+</article>
+<article id="woofer">
+<h2>3. Quelle résistance pour un woofer Bluetooth ?</h2>
+<p>Le woofer est le haut-parleur chargé principalement de reproduire les basses fréquences. S'il s'agit du haut-parleur lui-même, les principes de mesure sont les mêmes que pour un haut-parleur de baffle : la valeur dépend de son impédance nominale et de sa conception.</p>
+<p>À titre indicatif, un woofer marqué <strong>4 Ω</strong> peut afficher une résistance continue autour de 3 Ω, tandis qu'un modèle marqué <strong>8 Ω</strong> peut afficher autour de 6 Ω. Certains woofers d'enceintes compactes Bluetooth ont des caractéristiques différentes : il faut lire le marquage du composant ou sa fiche technique plutôt que supposer une valeur universelle.</p>
+<div class="note danger"><strong>Attention : enceinte Bluetooth active.</strong> Elle contient souvent une batterie, une carte électronique et un amplificateur. Éteins l'enceinte, débranche son chargeur et isole complètement le haut-parleur du circuit avant de mesurer sa résistance. Ne place jamais le multimètre en mode Ω sur une enceinte alimentée ou directement sur les sorties de l'amplificateur. N'ouvre pas une enceinte si sa batterie est gonflée, endommagée ou difficile à isoler.</div>
+</article>
+<article id="cordons">
+<h2>4. Où poser les cordons du DT266 ?</h2>
+<p>Pour mesurer la résistance du woofer ou d'un haut-parleur passif isolé :</p>
+<div class="steps"><ol>
+<li><strong>Cordon noir :</strong> borne <strong>COM</strong> du DT266.</li>
+<li><strong>Cordon rouge :</strong> borne <strong>VΩ</strong> du DT266.</li>
+<li><strong>Sélecteur :</strong> position <strong>Ω</strong>, avec un calibre adapté.</li>
+<li><strong>Pointe rouge :</strong> sur l'une des deux bornes du haut-parleur.</li>
+<li><strong>Pointe noire :</strong> sur l'autre borne du haut-parleur.</li>
+</ol></div>
+<p>La polarité des pointes n'a pas d'importance pour une mesure de résistance. Les deux pointes doivent toucher les deux bornes électriques du haut-parleur, et non les parties de la carte électronique.</p>
+<p>La borne <strong>EXT</strong> n'est pas utilisée pour cette mesure. Elle est destinée à un accessoire externe compatible indiqué sur certaines versions du DT266.</p>
+</article>
+<article id="interpretation">
+<h2>5. Interpréter le résultat</h2>
+<table><thead><tr><th>Affichage</th><th>Interprétation possible</th><th>À faire</th></tr></thead><tbody>
+<tr><td>Valeur stable de quelques ohms</td><td>La bobine présente une continuité ; la valeur doit être comparée au type du haut-parleur.</td><td>Vérifier le marquage et l'état mécanique ; cela ne garantit pas à lui seul un son correct.</td></tr>
+<tr><td>OL</td><td>Circuit ouvert, bobine coupée, cosse ou connexion interrompue ; ou calibre inadapté.</td><td>Vérifier les contacts, le calibre et l'isolement du haut-parleur avant de conclure.</td></tr>
+<tr><td>Valeur proche de 0 Ω</td><td>Court-circuit possible, mauvais contact entre pointes ou résistance très faible.</td><td>Comparer d'abord avec les pointes mises en contact, puis refaire la mesure haut-parleur isolé.</td></tr>
+<tr><td>Valeur instable</td><td>Contact incertain, fil abîmé, cosse desserrée ou composant encore relié à l'électronique.</td><td>Stabiliser les contacts et isoler correctement le composant.</td></tr>
+</tbody></table>
+<p>Un haut-parleur peut présenter une résistance plausible tout en ayant un défaut mécanique (membrane frottante, suspension abîmée) ou un défaut qui apparaît seulement en fonctionnement. Le multimètre ne remplace donc pas un essai audio contrôlé.</p>
+</article>
+<article id="memo">
+<h2>6. Tableau récapitulatif — quel réglage choisir ?</h2>
+<table><thead><tr><th>Équipement / objectif</th><th>État requis</th><th>Fonction</th><th>Pointes / pince</th></tr></thead><tbody>
+<tr><td>Continuité d'une rallonge</td><td>Débranchée et isolée</td><td>Continuité sonore</td><td>Pointes : COM et VΩ, contrôle de bout en bout avec accès sûr</td></tr>
+<tr><td>Tension d'une rallonge</td><td>Sous tension — professionnel formé seulement</td><td>ACV</td><td>Mesure secteur non pratiquée dans ce cours</td></tr>
+<tr><td>Résistance d'un baffle passif</td><td>Débranché de l'amplificateur</td><td>Ω</td><td>Noir COM, rouge VΩ ; une pointe sur chaque borne</td></tr>
+<tr><td>Résistance d'un woofer Bluetooth</td><td>Enceinte éteinte, chargeur retiré, woofer isolé de l'amplificateur</td><td>Ω</td><td>Noir COM, rouge VΩ ; une pointe sur chaque borne du woofer</td></tr>
+<tr><td>Tension d'une pile</td><td>Source basse tension connue</td><td>DCV</td><td>Noir COM, rouge VΩ ; respecter les polarités</td></tr>
+</tbody></table>
+<div class="note"><strong>À retenir :</strong> pour une rallonge débranchée, tu vérifies la continuité. Pour un baffle ou un woofer isolé, tu mesures la résistance en ohms. Pour une tension alternative, on parle de ACV, mais une prise secteur ne doit pas être testée sans formation et matériel de sécurité vérifié.</div>
+<p><a class="button button-secondary" href="electricite-cours-02-multimetre-dt266.html">← Revoir le cours 02 — DT266</a> <a class="button button-primary" href="branche-automatisation-robotique.html">Retour à Électricité et électronique</a></p>
+</article>
+</div></div></section>
+</main>
+<footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
+</body></html>
