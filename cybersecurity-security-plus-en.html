@@ -90,6 +90,41 @@
 
 <article class="security-lesson" id="official-reference"><p class="eyebrow">OFFICIAL SYLLABUS · TRANSPARENCY</p><h2>CompTIA Security+ SY0-801 (V8)</h2><p>This path follows the five published domains and weights: Domain 1, 16%; Domain 2, 24%; Domain 3, 19%; Domain 4, 27%; Domain 5, 14%. The official document specifies up to 90 questions, multiple-choice and performance-based questions, 90 minutes and a passing score of 750 out of 900.</p><p><a class="text-link" href="https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegj/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf" target="_blank" rel="noopener noreferrer">Official SY0-801 objectives · CompTIA PDF ↗</a></p><p>Hyacinthe TPH Training is an independent learning resource, not affiliated with CompTIA and does not award this certification. This is original preparation content and does not reproduce confidential exam questions. Detailed coverage of each objective will be reviewed and expanded progressively.</p></article>
 
+
+<article class="security-lesson" id="incident-response-workshop">
+<p class="eyebrow">PRACTICAL WORKSHOP 07 · GUIDED SIMULATION</p><h2>Responding to a suspected endpoint compromise</h2>
+<p><strong>Situation:</strong> a user reports an unusual pop-up after opening an attachment. A security tool then reports suspicious activity. You are a junior technician: gather facts, protect the environment without improvising, and provide a useful handoff.</p>
+<h3>Objectives and boundaries</h3><ul><li>Identify useful information without blaming the user.</li><li>Follow the organization's escalation procedure.</li><li>Preserve available logs and evidence.</li><li>Do not reopen the attachment, run offensive tools, delete files or reinstall the device.</li></ul>
+<h3>Expected workflow</h3><ol><li><strong>Gather:</strong> asset name from inventory, affected user, local time and time zone, displayed message, and action immediately before the alert.</li><li><strong>Verify:</strong> record alert name, source, timestamp and status. Separate what you observed from what you assume.</li><li><strong>Escalate:</strong> contact the designated lead. Isolate the device only when policy authorizes it or the lead instructs you to do so.</li><li><strong>Preserve:</strong> record actions, people notified and log references without altering originals.</li><li><strong>Follow through:</strong> wait for authorized team instructions, then verify service restoration and monitoring.</li></ol>
+<h3>Decision questions</h3><ol><li>Why should you not immediately delete the suspicious file?</li><li>What are three minimum details to record about the alert?</li><li>What is the difference between an observed fact and a hypothesis?</li><li>Who authorizes containment in a professional environment?</li></ol>
+<div class="security-callout"><strong>Success criteria:</strong> no unauthorized action, a clear timeline, prompt escalation, and a clear separation of facts, hypotheses and recommendations.</div>
+</article>
+
+<article class="security-lesson" id="case-study">
+<p class="eyebrow">CASE STUDY 01 · RETAIL ENVIRONMENT</p><h2>Securing a small store network</h2>
+<p><strong>Fictional context:</strong> a store uses checkout terminals, office computers, IP cameras, a video recorder, a network printer and guest Wi-Fi. Everything is currently connected to the same local network. A Wi-Fi password is shared with several visitors.</p>
+<h3>Your tasks</h3><ol><li>Classify assets by their importance to business operations.</li><li>Identify at least four plausible threats and four vulnerabilities.</li><li>Propose separate zones for checkout, office, video surveillance, network administration and guests.</li><li>Explain which traffic should be allowed between zones and what should be blocked by default.</li><li>Recommend identity, backup, patching and logging controls.</li><li>Explain how to verify the design without disrupting business operations.</li></ol>
+<h3>Example of sound reasoning</h3><p>Guest Wi-Fi should not reach checkout systems or administration interfaces. Cameras should communicate only with required services, such as the recorder and authorized viewing stations. Checkout equipment should be separated from ordinary office use. Exact rules depend on device models, applications and store requirements; confirm them with the owner before making changes.</p>
+<h3>Deliverable</h3><p>Submit a logical diagram, a table of zone / assets / required flows / safeguards, three prioritized risks and a change plan including configuration backup, approved maintenance window, testing and rollback.</p>
+</article>
+
+<article class="security-lesson" id="incident-report">
+<p class="eyebrow">PROFESSIONAL SKILL · DOCUMENTATION</p><h2>Writing a useful intervention report</h2>
+<p>A good report lets a colleague understand what happened without guessing. It should be factual, timestamped, concise and privacy-aware.</p>
+<table class="security-table"><thead><tr><th>Section</th><th>What to record</th></tr></thead><tbody>
+<tr><td>Identification</td><td>Ticket reference, affected team and asset identifier from inventory.</td></tr><tr><td>Report</td><td>Reported symptom, reporter, date, time and time zone.</td></tr><tr><td>Findings</td><td>Exact messages, observed state, logs reviewed and verification limits.</td></tr><tr><td>Actions</td><td>Each action in order, who performed it and the result.</td></tr><tr><td>Impact</td><td>Affected service, users and known or clearly estimated duration.</td></tr><tr><td>Next steps</td><td>Proposed remediation, required approval, owner and next action.</td></tr></tbody></table>
+<p><strong>Avoid:</strong> passwords, private keys, unnecessary personal data, accusations, assumptions presented as facts and unredacted screenshots.</p>
+<h3>Exercise</h3><p>Write an 8–12 line report based on the case study above. Another technician should be able to continue the work using your report.</p>
+</article>
+
+<article class="security-lesson" id="practical-rubric">
+<p class="eyebrow">PRACTICAL ASSESSMENT · VALIDATION RUBRIC</p><h2>Demonstrating skill, not just memorizing</h2>
+<p>Each lab can be assessed out of 20 points. The instructor observes the work and asks the learner to explain their decisions.</p>
+<table class="security-table"><thead><tr><th>Criterion</th><th>Points</th><th>Expected performance</th></tr></thead><tbody>
+<tr><td>Understanding the need</td><td>0–4</td><td>Restates the problem, scope and objective.</td></tr><tr><td>Safety and authorization</td><td>0–4</td><td>Respects scope, permissions and safety instructions.</td></tr><tr><td>Method and execution</td><td>0–4</td><td>Follows a logical sequence and avoids unnecessary changes.</td></tr><tr><td>Verification</td><td>0–4</td><td>Checks the result using observable evidence.</td></tr><tr><td>Documentation</td><td>0–4</td><td>Records accurate findings and clear next steps.</td></tr></tbody></table>
+<p><strong>Suggested pass standard:</strong> at least 17/20, no critical safety violation, and the ability to explain decisions. If the standard is not met, revisit weak steps and repeat the task in an authorized environment. A score does not replace instructor observation.</p>
+</article>
+
 </div></section></main>
 <footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Learn today, build tomorrow.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
 <script>
