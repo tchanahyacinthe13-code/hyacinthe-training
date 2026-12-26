@@ -56,6 +56,39 @@ if (yearElement) {
   const input = section.querySelector("#platform-search-input");
   const results = section.querySelector(".site-search-results");
   const suggestions = section.querySelector(".site-search-suggestions");
+  const searchUI = {
+    fr: { aria:"Recherche dans Hyacinthe TPH Training", kicker:"EXPLORER LA PLATEFORME", heading:"Que souhaites-tu apprendre aujourd’hui ?", intro:"Retrouve rapidement un cours, une certification, une notion ou un exercice.", label:"Rechercher dans les cours et ressources", placeholder:"Ex. : VLAN, adresse IP, multimètre, CCNA…", button:"Rechercher", suggestions:"Suggestions de pages", hint:"Saisis un mot pour voir les pages proposées, puis clique sur celle qui t’intéresse.", loading:"Recherche en cours…", unavailable:"La recherche est momentanément indisponible. Réessaie dans un instant.", empty:"Aucun résultat trouvé. Essaie un terme plus court ou une autre formulation.", one:" résultat trouvé", many:" résultats trouvés" },
+    en: { aria:"Search Hyacinthe TPH Training", kicker:"EXPLORE THE PLATFORM", heading:"What would you like to learn today?", intro:"Quickly find a course, certification, concept or exercise.", label:"Search courses and learning resources", placeholder:"e.g. VLAN, IP address, multimeter, CCNA…", button:"Search", suggestions:"Page suggestions", hint:"Type a keyword to see suggested pages, then click the one you are interested in.", loading:"Searching…", unavailable:"Search is temporarily unavailable. Please try again in a moment.", empty:"No results found. Try a shorter keyword or a different search.", one:" result found", many:" results found" }
+  };
+  let searchLanguage = "fr";
+  function applySearchLanguage(language) {
+    searchLanguage = language === "en" ? "en" : "fr";
+    const t = searchUI[searchLanguage];
+    section.setAttribute("aria-label", t.aria);
+    section.querySelector(".site-search-kicker").textContent = t.kicker;
+    section.querySelector(".site-search-heading h2").textContent = t.heading;
+    section.querySelector(".site-search-heading p").textContent = t.intro;
+    section.querySelector(".visually-hidden").textContent = t.label;
+    input.placeholder = t.placeholder;
+    form.querySelector("button").textContent = t.button;
+    suggestions.setAttribute("aria-label", t.suggestions);
+    section.querySelector(".site-search-hint").textContent = t.hint;
+    if (results.dataset.state === "loading") results.textContent = t.loading;
+    if (results.dataset.state === "unavailable") results.textContent = t.unavailable;
+    if (results.dataset.state === "empty") {
+      const empty = results.querySelector(".search-empty");
+      if (empty) empty.textContent = t.empty;
+    }
+    const count = results.querySelector(".search-result-count");
+    if (count && results.dataset.count) {
+      const n = Number(results.dataset.count);
+      count.textContent = n + (n > 1 ? t.many : t.one);
+    }
+    if (suggestions.dataset.state === "loading") suggestions.textContent = t.loading;
+  }
+  window.addEventListener("hyacinthe-language-change", event => applySearchLanguage(event.detail && event.detail.language));
+  applySearchLanguage(document.documentElement.lang);
+
   let pages = null;
   let loading = false;
 
@@ -76,7 +109,7 @@ if (yearElement) {
       pages = Array.isArray(data.pages) ? data.pages : [];
     } catch (error) {
       results.hidden = false;
-      results.textContent = "La recherche est momentanément indisponible. Réessaie dans un instant.";
+      results.dataset.state = "unavailable";\n      results.textContent = searchUI[searchLanguage].unavailable;
       pages = [];
     } finally {
       loading = false;
@@ -107,14 +140,14 @@ if (yearElement) {
     if (!matches.length) {
       const empty = document.createElement("p");
       empty.className = "search-empty";
-      empty.textContent = "Aucun résultat trouvé. Essaie un terme plus court ou une autre formulation.";
+      results.dataset.state = "empty";\n      empty.textContent = searchUI[searchLanguage].empty;
       results.appendChild(empty);
       return;
     }
 
     const count = document.createElement("p");
     count.className = "search-result-count";
-    count.textContent = matches.length + (matches.length > 1 ? " résultats trouvés" : " résultat trouvé");
+    results.dataset.count = String(matches.length);\n    count.textContent = matches.length + (matches.length > 1 ? searchUI[searchLanguage].many : searchUI[searchLanguage].one);
     results.appendChild(count);
 
     const list = document.createElement("div");
@@ -156,11 +189,11 @@ if (yearElement) {
     if (preview) {
       results.hidden = true;
       suggestions.hidden = false;
-      suggestions.textContent = "Recherche en cours…";
+      suggestions.dataset.state = "loading";\n      suggestions.textContent = searchUI[searchLanguage].loading;
     } else {
       suggestions.hidden = true;
       results.hidden = false;
-      results.textContent = "Recherche en cours…";
+      results.dataset.state = "loading";\n      results.textContent = searchUI[searchLanguage].loading;
     }
     const catalog = await loadIndex();
     const matches = catalog.map(item => {
