@@ -41,7 +41,7 @@
     [["fr","Français"],["en","English"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;lang.append(o);});
     const speedLabel=document.createElement("label");speedLabel.textContent=" Vitesse ";
     const speed=document.createElement("select");speed.setAttribute("aria-label","Vitesse de lecture");
-    [["0.8","0,8×"],["1","1×"],["1.15","1,15×"],["1.3","1,3×"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;speed.append(o);});
+    [["1","1×"],["0.8","0,8×"],["1.15","1,15×"],["1.3","1,3×"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;speed.append(o);});
     const play=document.createElement("button");play.type="button";play.className="button button-primary";play.textContent="Écouter";
     const pause=document.createElement("button");pause.type="button";pause.className="button button-secondary";pause.textContent="Pause";
     const resume=document.createElement("button");resume.type="button";resume.className="button button-secondary";resume.textContent="Reprendre";
@@ -54,11 +54,11 @@
       }
       return clean(source);
     }
-    lang.addEventListener("change",()=>{play.textContent=lang.value==="en"?"Listen":"Écouter";});
+    lang.addEventListener("change",()=>{\n      play.textContent=lang.value==="en"?"Listen":"Écouter";\n      if(lang.value==="en"){speed.value="1";speed.disabled=true;}else{speed.disabled=false;}\n    });
     play.addEventListener("click",()=>{
       const text=getText();
       if(!text){status.textContent="English written translation is not available for this lesson yet.";return;}
-      speak(text,lang.value==="en"?"en-US":"fr-FR",play,Number(speed.value));
+      speak(text,lang.value==="en"?"en-US":"fr-FR",play,lang.value==="en"?1:Number(speed.value));
       status.textContent=lang.value==="en"?"English audio":"Audio français";
     });
     pause.addEventListener("click",()=>{if(synth.speaking&&!synth.paused){synth.pause();status.textContent="En pause";}});
