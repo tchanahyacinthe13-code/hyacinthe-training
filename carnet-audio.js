@@ -60,7 +60,7 @@ function styles(){
 }
 function init(){
  styles();
- document.querySelectorAll(".note-card,.private-lesson pre,.ccst-body,.body").forEach(toolbar);
+ const selectors=".note-card,.private-lesson pre,.ccst-body,.body,.lesson,.security-lesson,.meter-body,.discipline-body,.support-content,.course-lesson,.chapter-content,.module-content,.learning-content"; const matches=[...document.querySelectorAll(selectors)]; if(matches.length) matches.forEach(toolbar); else {const main=document.querySelector("main");if(main)toolbar(main);}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 new MutationObserver(init).observe(document.documentElement,{childList:true,subtree:true});
