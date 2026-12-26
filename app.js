@@ -138,6 +138,7 @@ if (yearElement) {
   function showResults(matches, terms) {
     results.replaceChildren();
     results.hidden = false;
+    results.dataset.state = "results";
     if (!matches.length) {
       const empty = document.createElement("p");
       empty.className = "search-empty";
