@@ -117,6 +117,41 @@
 
 <article class="security-lesson" id="reference-officielle"><p class="eyebrow">RÉFÉRENTIEL OFFICIEL · TRANSPARENCE</p><h2>CompTIA Security+ SY0-801 (V8)</h2><p>Le parcours suit les cinq domaines et pondérations publiés : Domaine 1, 16 % ; Domaine 2, 24 % ; Domaine 3, 19 % ; Domaine 4, 27 % ; Domaine 5, 14 %. Le document officiel indique jusqu'à 90 questions, un mélange de QCM et de questions basées sur la performance, 90 minutes et un score de passage de 750 sur 900.</p><p><a class="text-link" href="https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegj/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf" target="_blank" rel="noopener noreferrer">Objectifs officiels SY0-801 · PDF CompTIA ↗</a></p><p>Hyacinthe TPH Training est une ressource pédagogique indépendante, non affiliée à CompTIA et ne délivrant pas cette certification. Le contenu est une préparation originale et ne reproduit pas de questions confidentielles. La couverture détaillée de chaque objectif sera contrôlée et complétée progressivement.</p></article>
 
+
+<article class="security-lesson" id="atelier-reponse-incident">
+<p class="eyebrow">ATELIER PRATIQUE 07 · SIMULATION GUIDÉE</p><h2>Répondre à une suspicion de compromission d'un poste</h2>
+<p><strong>Situation :</strong> un utilisateur signale qu'un ordinateur affiche une fenêtre inhabituelle après l'ouverture d'une pièce jointe. Un outil de sécurité signale ensuite une activité suspecte. Tu es technicien débutant : ton rôle est de recueillir les faits, protéger sans improviser et transmettre une analyse exploitable.</p>
+<h3>Objectifs et limites</h3><ul><li>Identifier les informations utiles sans accuser l'utilisateur.</li><li>Appliquer la procédure d'escalade de l'organisation.</li><li>Préserver les journaux et les éléments disponibles.</li><li>Ne pas ouvrir à nouveau la pièce jointe, lancer d'outil offensif, supprimer des fichiers ou réinstaller la machine.</li></ul>
+<h3>Déroulement attendu</h3><ol><li><strong>Recueillir :</strong> nom de l'équipement selon l'inventaire, utilisateur concerné, heure locale et fuseau, message affiché, action juste avant l'alerte.</li><li><strong>Vérifier :</strong> relever le nom de l'alerte, sa source, son horodatage et son statut. Distinguer ce que tu as vu de ce que tu supposes.</li><li><strong>Escalader :</strong> contacter le responsable désigné. Une isolation réseau ne se fait que si la procédure l'autorise ou si le responsable l'ordonne.</li><li><strong>Préserver :</strong> noter les actions réalisées, les personnes informées et les références des journaux, sans modifier les originaux.</li><li><strong>Suivre :</strong> attendre les consignes de l'équipe habilitée et vérifier ensuite que le service est rétabli et surveillé.</li></ol>
+<h3>Questions de décision</h3><ol><li>Pourquoi ne faut-il pas supprimer immédiatement le fichier suspect ?</li><li>Quelles sont les trois informations minimales à noter sur l'alerte ?</li><li>Quelle différence fais-tu entre un fait observé et une hypothèse ?</li><li>Qui autorise une action de confinement dans un environnement professionnel ?</li></ol>
+<div class="security-callout"><strong>Critère de réussite :</strong> aucune action non autorisée, une chronologie précise, une escalade rapide et une séparation claire entre faits, hypothèses et recommandations.</div>
+</article>
+
+<article class="security-lesson" id="etude-de-cas">
+<p class="eyebrow">ÉTUDE DE CAS 01 · ENVIRONNEMENT DE COMMERCE</p><h2>Sécuriser un petit réseau de magasin</h2>
+<p><strong>Contexte fictif :</strong> un magasin utilise des postes de caisse, des ordinateurs administratifs, des caméras IP, un enregistreur vidéo, une imprimante réseau et un Wi-Fi visiteurs. Tout est actuellement raccordé au même réseau local. Un mot de passe Wi-Fi est partagé avec plusieurs visiteurs.</p>
+<h3>Travail demandé</h3><ol><li>Classe les actifs selon leur importance pour l'activité.</li><li>Identifie au moins quatre menaces et quatre vulnérabilités plausibles.</li><li>Propose des zones séparées pour les caisses, l'administration, la vidéosurveillance, l'administration réseau et les visiteurs.</li><li>Explique quels flux doivent être autorisés entre les zones et lesquels doivent être bloqués par défaut.</li><li>Propose des mesures d'identité, de sauvegarde, de mise à jour et de journalisation.</li><li>Définis comment vérifier que la nouvelle architecture fonctionne sans perturber les opérations.</li></ol>
+<h3>Exemple de raisonnement attendu</h3><p>Le Wi-Fi visiteurs ne doit pas accéder aux caisses ni aux interfaces d'administration. Les caméras doivent communiquer uniquement avec les services nécessaires, par exemple l'enregistreur et les postes autorisés. Les équipements de caisse doivent être isolés des usages bureautiques ordinaires. Les règles précises dépendent des modèles, des applications et des exigences du magasin : il faut les confirmer avec le responsable avant tout changement.</p>
+<h3>Livrable</h3><p>Remets un schéma logique, un tableau « zone / actifs / flux nécessaires / protections », trois risques prioritaires et un plan de changement avec sauvegarde de configuration, fenêtre autorisée, test et retour arrière.</p>
+</article>
+
+<article class="security-lesson" id="rapport-intervention">
+<p class="eyebrow">COMPÉTENCE PROFESSIONNELLE · DOCUMENTATION</p><h2>Rédiger un compte rendu d'intervention exploitable</h2>
+<p>Un bon rapport permet à un collègue de comprendre ce qui s'est passé sans devoir deviner. Il doit être factuel, daté, concis et respectueux de la confidentialité.</p>
+<table class="security-table"><thead><tr><th>Rubrique</th><th>Ce qu'il faut écrire</th></tr></thead><tbody>
+<tr><td>Identification</td><td>Référence du ticket, service concerné, équipement selon l'inventaire.</td></tr><tr><td>Signalement</td><td>Symptôme rapporté, personne ayant signalé, date, heure et fuseau.</td></tr><tr><td>Constats</td><td>Messages exacts, état observé, journaux consultés et limites de vérification.</td></tr><tr><td>Actions</td><td>Chaque action dans l'ordre, son auteur et son résultat.</td></tr><tr><td>Impact</td><td>Service affecté, utilisateurs concernés et durée connue ou estimée clairement.</td></tr><tr><td>Suite</td><td>Mesure corrective proposée, validation requise, responsable et prochaine étape.</td></tr></tbody></table>
+<p><strong>À éviter :</strong> mots de passe, clés privées, données personnelles inutiles, accusations, suppositions présentées comme certitudes et captures d'écran non expurgées.</p>
+<h3>Exercice</h3><p>Rédige un rapport de 8 à 12 lignes à partir de l'étude de cas précédente. Un autre technicien doit pouvoir reprendre le dossier grâce à ton rapport.</p>
+</article>
+
+<article class="security-lesson" id="grille-pratique">
+<p class="eyebrow">ÉVALUATION PRATIQUE · GRILLE DE VALIDATION</p><h2>Comment démontrer une compétence, pas seulement mémoriser</h2>
+<p>Chaque atelier peut être évalué sur 20 points. Le formateur observe le travail et demande à l'apprenant d'expliquer ses choix.</p>
+<table class="security-table"><thead><tr><th>Critère</th><th>Points</th><th>Attendu</th></tr></thead><tbody>
+<tr><td>Compréhension du besoin</td><td>0–4</td><td>Reformule le problème, le périmètre et l'objectif.</td></tr><tr><td>Sécurité et autorisation</td><td>0–4</td><td>Respecte le périmètre, les droits et les consignes de sécurité.</td></tr><tr><td>Méthode et exécution</td><td>0–4</td><td>Suit un ordre logique et évite les changements inutiles.</td></tr><tr><td>Vérification</td><td>0–4</td><td>Contrôle le résultat avec des éléments observables.</td></tr><tr><td>Documentation</td><td>0–4</td><td>Rédige des constats exacts et des suites claires.</td></tr></tbody></table>
+<p><strong>Validation proposée :</strong> au moins 17/20, aucune faute critique de sécurité et capacité à expliquer les décisions. Si le seuil n'est pas atteint, reprendre les étapes non maîtrisées puis refaire l'exercice dans un environnement autorisé. Le score ne remplace pas l'observation du formateur.</p>
+</article>
+
 </div></section></main>
 <footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
 <script>
