@@ -321,6 +321,7 @@
     frButton.className=english?'button button-secondary':'button button-primary';
     enButton.className=english?'button button-primary':'button button-secondary';
     label.textContent=english?'Choose your language:':'Choisir la langue :';
+    window.dispatchEvent(new CustomEvent('hyacinthe-language-change',{detail:{language:lang}}));
   }
   frButton.addEventListener('click',()=>setLanguage('fr'));
   enButton.addEventListener('click',()=>setLanguage('en'));
