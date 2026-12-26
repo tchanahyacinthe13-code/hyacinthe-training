@@ -396,3 +396,31 @@ main .ditic-content .ditic-card { color:#172b46; }
   .site-search-form button { width: 100%; }
   .search-result-list { grid-template-columns: 1fr; }
 }
+
+
+/* Suggestions instantanées de la recherche */
+.site-search-suggestions {
+  max-width: 850px;
+  margin: 8px auto 0;
+  overflow: hidden;
+  border: 1px solid #cbdced;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(16,39,71,.12);
+}
+.search-suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  color: #102747;
+  text-decoration: none;
+  border-bottom: 1px solid #e7eef6;
+}
+.search-suggestion:last-child { border-bottom: 0; }
+.search-suggestion:hover, .search-suggestion:focus {
+  outline: none;
+  background: #edf5ff;
+}
+.search-suggestion strong { color: #0d4f88; font-size: .96rem; }
+.search-suggestion span { color: #52657d; font-size: .82rem; line-height: 1.4; }
