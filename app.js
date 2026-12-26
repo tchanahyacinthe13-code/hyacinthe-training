@@ -214,10 +214,35 @@ if (yearElement) {
     }).filter(Boolean).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, "fr")).slice(0, 12);
     if (preview) {
       showSuggestions(matches);
-    } else if (matches.length === 1) {
-      window.location.href = matches[0].url;
     } else {
-      showResults(matches, terms);
+      // Priorité à une correspondance du titre : une recherche précise
+      // doit ouvrir directement la bonne page, même si d'autres pages
+      // mentionnent aussi le même sujet dans leur contenu.
+      const queryTitle = normalize(query);
+      const titleMatches = catalog.map(item => {
+        const title = normalize(item.title);
+        const withoutBrand = title.replace(/ hyacinthe tph training$/, "").trim();
+        const startsWithQuery = withoutBrand === queryTitle || withoutBrand.startsWith(queryTitle + " ");
+        if (!startsWithQuery) return null;
+        const languagePenalty = (document.documentElement.lang || "fr").toLowerCase().startsWith("en")
+          ? (/\benglish\b/.test(title) ? 0 : 1)
+          : (/\benglish\b/.test(title) ? 1 : 0);
+        return { ...item, titleScore: withoutBrand === queryTitle ? 100 : 80, languagePenalty };
+      }).filter(Boolean).sort((a, b) =>
+        b.titleScore - a.titleScore ||
+        a.languagePenalty - b.languagePenalty ||
+        a.title.localeCompare(b.title, "fr")
+      );
+
+      if (titleMatches.length) {
+        // Pour un titre partagé entre plusieurs langues, ouvrir la version
+        // correspondant à la langue active sur la plateforme.
+        window.location.href = titleMatches[0].url;
+      } else if (matches.length === 1) {
+        window.location.href = matches[0].url;
+      } else {
+        showResults(matches, terms);
+      }
     }
   }
 
