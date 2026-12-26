@@ -57,7 +57,7 @@ if (yearElement) {
   let pages = null;
   let loading = false;
 
-  const normalize = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("fr").replace(/[^a-z0-9+#.]+/g, " ").trim();
+  const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr").replace(/[^a-z0-9+#.]+/g, " ").trim();
   const escapeText = value => String(value || "").replace(/\\s+/g, " ").trim();
 
   async function loadIndex() {
