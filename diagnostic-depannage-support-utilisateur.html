@@ -7,6 +7,82 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="christmas.css"><script src="app.js" defer></script>
 <style>
 .support-hero{padding:58px 0 38px;background:linear-gradient(135deg,#071a3a,#123d72);color:#fff}.support-hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;margin:12px 0}.support-hero p{max-width:880px;color:#e5edf8;line-height:1.75}.support-content{max-width:1000px;margin:auto}.support-card{background:var(--card,#fff);border:1px solid var(--line,#dce3ed);border-radius:14px;padding:22px;margin:18px 0}.support-card h2,.support-card h3{margin-top:0}.support-card p,.support-card li{line-height:1.75}.support-label{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#2563eb}.support-note{border-left:4px solid #2563eb;background:rgba(37,99,235,.08);padding:14px 18px;border-radius:8px;margin:18px 0}.support-warn{border-left:4px solid #dc2626;background:rgba(220,38,38,.07);padding:14px 18px;border-radius:8px;margin:18px 0}.support-table{width:100%;border-collapse:collapse}.support-table th,.support-table td{padding:11px;text-align:left;border-bottom:1px solid var(--line,#dce3ed);vertical-align:top}.support-table th{background:rgba(37,99,235,.07)}.support-card code{overflow-wrap:anywhere}.support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.support-grid>div{padding:16px;border:1px solid var(--line,#dce3ed);border-radius:10px}@media(max-width:640px){.support-table{font-size:.88rem}.support-table th,.support-table td{padding:8px 6px}}
+
+/* IDENTITE TPH — lisibilite renforcée pour le cours Diagnostic et dépannage */
+:root { color-scheme:dark; }
+body { background:#061329 !important; color:#f4f8ff !important; }
+.support-hero {
+ background:radial-gradient(ellipse at 82% 18%,rgba(55,132,218,.3),transparent 38%),linear-gradient(125deg,#061a38 0%,#103b6b 58%,#09264b 100%) !important;
+ border-bottom:1px solid rgba(255,211,78,.35);
+}
+.support-hero .eyebrow { color:#ffda58 !important; letter-spacing:.12em; font-weight:800; }
+.support-hero h1 { color:#fff !important; text-shadow:0 3px 18px rgba(0,0,0,.24); }
+.support-hero p { color:#edf4ff !important; font-size:1.08rem; }
+.support-hero .status { background:rgba(255,211,78,.15) !important; color:#ffe17a !important; border:1px solid rgba(255,211,78,.45); }
+.section { background:linear-gradient(180deg,#07172e 0%,#091d38 100%) !important; }
+.support-content { max-width:1040px; }
+.support-card {
+ background:linear-gradient(145deg,#142f51 0%,#0c213d 100%) !important;
+ color:#f4f8ff !important;
+ border:1px solid rgba(153,190,232,.3) !important;
+ border-radius:18px !important;
+ padding:clamp(20px,3vw,30px) !important;
+ margin:22px 0 !important;
+ box-shadow:0 14px 34px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.support-card h2,.support-card h3 { color:#fff !important; line-height:1.3; }
+.support-card h2 { font-size:clamp(1.45rem,3vw,1.9rem); border-bottom:1px solid rgba(255,211,78,.24); padding-bottom:13px; margin-bottom:18px; }
+.support-card h3 { font-size:1.16rem; margin-top:22px; }
+.support-card p,.support-card li,.support-card td { color:#e6effc !important; }
+.support-card p,.support-card li { font-size:1.075rem; line-height:1.82 !important; }
+.support-card li { padding-left:3px; margin:5px 0; }
+.support-label { color:#ffda58 !important; font-size:.82rem !important; font-weight:850; letter-spacing:.1em; }
+.support-note {
+ background:rgba(255,211,78,.12) !important; color:#fff1c2 !important;
+ border-left:5px solid #ffd34e !important; border-radius:10px;
+ padding:16px 19px !important;
+}
+.support-note strong { color:#ffe17a !important; }
+.support-warn {
+ background:rgba(255,100,100,.12) !important; color:#ffe6e6 !important;
+ border-left:5px solid #ff7777 !important; border-radius:10px;
+ padding:16px 19px !important;
+}
+.support-warn strong { color:#fff !important; }
+.support-grid>div {
+ background:linear-gradient(145deg,#193b62,#102846) !important;
+ border:1px solid rgba(255,211,78,.26) !important; border-radius:13px !important;
+}
+.support-grid>div h3 { color:#ffdf6b !important; }
+.support-table { background:#0a1b33 !important; color:#eaf2ff !important; }
+.support-table th {
+ background:#174574 !important; color:#ffdf68 !important;
+ border-bottom:2px solid #ffd34e !important;
+}
+.support-table td { background:#102947 !important; border-bottom:1px solid rgba(194,218,247,.2) !important; }
+.support-table tr:nth-child(even) td { background:#153454 !important; }
+.support-card pre {
+ background:#030d1d !important; color:#f4f8ff !important;
+ border:1px solid rgba(255,211,78,.35) !important; border-radius:12px;
+ padding:18px !important; overflow-x:auto;
+}
+.support-card pre code { color:#f4f8ff !important; }
+.support-card code:not(pre code) {
+ color:#ffe27b !important; background:rgba(255,211,78,.13) !important;
+ padding:2px 5px; border-radius:5px;
+}
+.support-card strong { color:#fff !important; }
+.support-card a:not(.button) { color:#ffdc62 !important; font-weight:700; }
+.support-content > p:last-child { display:flex; flex-wrap:wrap; gap:12px; }
+@media(max-width:640px) {
+ .support-hero { padding:42px 0 30px; }
+ .support-hero p { font-size:1rem; }
+ .support-card { padding:19px !important; }
+ .support-card p,.support-card li { font-size:1.02rem; line-height:1.76 !important; }
+ .support-table { display:block; overflow-x:auto; white-space:normal; }
+ .support-table th,.support-table td { min-width:120px; padding:10px 8px; }
+}
+
 </style></head>
 <body>
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button><nav class="main-nav" id="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="apprendre.html">Espace d’apprentissage</a><a href="branche-administration-systemes.html">Administration Systèmes</a></nav></div></header>
