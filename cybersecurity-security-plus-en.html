@@ -130,4 +130,4 @@
 <script>
 (()=>{const form=document.querySelector('#security-quiz');const result=document.querySelector('#security-result');const key={q1:'b',q2:'a',q3:'b',q4:'a',q5:'b'};const explanations=['Unauthorized access to information compromises confidentiality.','An unauthorized change compromises integrity.','Authorization determines which resources and actions an account may access.','Monitoring and alerts help detect events.','Local browser data is under the user’s control and can be modified.'];form.addEventListener('submit',e=>{e.preventDefault();let score=0;const lines=[];for(let i=1;i<=5;i++){const chosen=form.querySelector('input[name="q'+i+'"]:checked');const ok=chosen&&chosen.value===key['q'+i];if(ok)score++;lines.push('Question '+i+': '+(ok?'Correct. ':'Review. ')+explanations[i-1]);}result.hidden=false;result.textContent='Score: '+score+'/5 ('+(score*20)+'%). '+(score===5?'Excellent work.':'Review the explanations and try again if needed.')+' '+lines.join(' ');});form.addEventListener('reset',()=>{result.hidden=true;result.textContent='';});})();
 </script>
-</body></html>
+<script src="carnet-audio.js" defer></script></body></html>
