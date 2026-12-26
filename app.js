@@ -44,7 +44,8 @@ if (yearElement) {
         <input id="platform-search-input" type="search" placeholder="Ex. : VLAN, adresse IP, multimètre, CCNA…" autocomplete="off">
         <button type="submit">Rechercher</button>
       </form>
-      <p class="site-search-hint">Tu peux saisir un mot ou plusieurs termes.</p>
+      <div class="site-search-suggestions" role="listbox" aria-label="Suggestions de pages" hidden></div>
+      <p class="site-search-hint">Saisis un mot pour voir les pages proposées, puis clique sur celle qui t’intéresse.</p>
       <div class="site-search-results" aria-live="polite" hidden></div>
     </div>`;
 
@@ -54,6 +55,7 @@ if (yearElement) {
   const form = section.querySelector(".site-search-form");
   const input = section.querySelector("#platform-search-input");
   const results = section.querySelector(".site-search-results");
+  const suggestions = section.querySelector(".site-search-suggestions");
   let pages = null;
   let loading = false;
 
@@ -80,6 +82,23 @@ if (yearElement) {
       loading = false;
     }
     return pages;
+  }
+
+  function showSuggestions(matches) {
+    suggestions.replaceChildren();
+    suggestions.hidden = !matches.length;
+    matches.slice(0, 6).forEach(item => {
+      const link = document.createElement("a");
+      link.className = "search-suggestion";
+      link.href = item.url;
+      link.setAttribute("role", "option");
+      const title = document.createElement("strong");
+      title.textContent = item.title || item.url;
+      const description = document.createElement("span");
+      description.textContent = escapeText(item.description || item.text || "").slice(0, 115);
+      link.append(title, description);
+      suggestions.appendChild(link);
+    });
   }
 
   function showResults(matches, terms) {
@@ -125,15 +144,24 @@ if (yearElement) {
     results.appendChild(list);
   }
 
-  async function search(query) {
+  async function search(query, preview = false) {
     const terms = normalize(query).split(" ").filter(term => term.length > 0);
     if (!terms.length) {
       results.hidden = true;
       results.replaceChildren();
+      suggestions.hidden = true;
+      suggestions.replaceChildren();
       return;
     }
-    results.hidden = false;
-    results.textContent = "Recherche en cours…";
+    if (preview) {
+      results.hidden = true;
+      suggestions.hidden = false;
+      suggestions.textContent = "Recherche en cours…";
+    } else {
+      suggestions.hidden = true;
+      results.hidden = false;
+      results.textContent = "Recherche en cours…";
+    }
     const catalog = await loadIndex();
     const matches = catalog.map(item => {
       const title = normalize(item.title);
@@ -145,12 +173,18 @@ if (yearElement) {
       const score = terms.reduce((sum, term) => sum + (title.includes(term) ? 8 : 0) + (description.includes(term) ? 3 : 0) + (body.includes(term) ? 1 : 0), 0);
       return { ...item, score };
     }).filter(Boolean).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, "fr")).slice(0, 12);
-    showResults(matches, terms);
+    if (preview) {
+      showSuggestions(matches);
+    } else if (matches.length === 1) {
+      window.location.href = matches[0].url;
+    } else {
+      showResults(matches, terms);
+    }
   }
 
   form.addEventListener("submit", event => {
     event.preventDefault();
-    search(input.value);
+    search(input.value, false);
   });
   let debounce;
   input.addEventListener("input", () => {
@@ -158,8 +192,10 @@ if (yearElement) {
     if (!input.value.trim()) {
       results.hidden = true;
       results.replaceChildren();
+      suggestions.hidden = true;
+      suggestions.replaceChildren();
       return;
     }
-    debounce = setTimeout(() => search(input.value), 280);
+    debounce = setTimeout(() => search(input.value, true), 220);
   });
 })();
