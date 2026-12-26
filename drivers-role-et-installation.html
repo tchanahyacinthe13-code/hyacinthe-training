@@ -11,23 +11,45 @@
   <link rel="stylesheet" href="christmas.css">
   <script src="app.js" defer></script>
   <style>
-    .driver-hero{padding:64px 0 42px;background:linear-gradient(135deg,#071a3a,#123d72);color:#fff}
-    .driver-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:12px 0}
-    .driver-hero p{max-width:820px;color:#e5edf8;line-height:1.75}
+    :root{color-scheme:dark}
+    body{background:#06152f;color:#edf4ff}
+    .driver-hero{padding:64px 0 42px;background:linear-gradient(135deg,#06152f 0%,#0b2c58 55%,#164b82 100%);color:#fff;border-bottom:3px solid #f4c542}
+    .driver-hero .eyebrow,.driver-label{color:#ffd34e!important;font-weight:900;letter-spacing:.09em}
+    .driver-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:12px 0;color:#fff}
+    .driver-hero p{max-width:820px;color:#f0f6ff;line-height:1.8}
+    .driver-hero .status{background:#f4c542;color:#092449;border:1px solid #ffe28a;font-weight:800}
     .driver-content{max-width:980px;margin:auto}
-    .driver-card{background:var(--card,#fff);border:1px solid var(--line,#dce3ed);border-radius:14px;padding:22px;margin:18px 0}
-    .driver-card h3{margin-top:0;color:var(--text)}
-    .driver-label{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#2563eb}
-    .driver-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-    .driver-grid .driver-card{margin:0}
-    .driver-note{border-left:4px solid #2563eb;background:rgba(37,99,235,.08);padding:14px 18px;border-radius:8px;margin:18px 0}
-    .driver-warning{border-left:4px solid #dc2626;background:rgba(220,38,38,.07);padding:14px 18px;border-radius:8px;margin:18px 0}
-    .driver-card li{margin:8px 0;line-height:1.55}
-    .driver-card p{line-height:1.7}
-    .driver-table{width:100%;border-collapse:collapse}
-    .driver-table th,.driver-table td{padding:12px;text-align:left;border-bottom:1px solid var(--line,#dce3ed);vertical-align:top}
-    .driver-table th{color:var(--text);background:rgba(37,99,235,.07)}
-    @media(max-width:640px){.driver-table{font-size:.9rem}.driver-table th,.driver-table td{padding:9px 7px}}
+    .driver-content>.driver-card,.driver-grid .driver-card{background:linear-gradient(145deg,#102e58 0%,#0b2346 100%);color:#edf4ff;border:1px solid #315783;border-left:4px solid #e9bd38;border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+    .driver-card h2,.driver-card h3{color:#fff!important;margin-top:0}
+    .driver-card h2{border-bottom:1px solid rgba(244,197,66,.38);padding-bottom:10px}
+    .driver-card p,.driver-card li,.driver-card summary,.driver-card span{color:#e5efff}
+    .driver-card p,.driver-card li{line-height:1.8}
+    .driver-card strong{color:#ffda62}
+    .driver-label{font-size:.78rem;margin-bottom:9px}
+    .driver-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .driver-grid .driver-card{margin:0;min-height:100%}
+    .driver-grid .driver-card h3{color:#ffda62!important}
+    .driver-note{border:1px solid #e6bd43;border-left:5px solid #ffd34e;background:#263c5a;padding:15px 18px;border-radius:10px;margin:20px 0;color:#fff}
+    .driver-note strong{color:#ffdc69}
+    .driver-warning{border:1px solid #e17b72;border-left:5px solid #f06b61;background:#482b39;padding:15px 18px;border-radius:10px;margin:20px 0;color:#fff}
+    .driver-warning strong{color:#ffd0c9}
+    .driver-table{width:100%;border-collapse:collapse;color:#edf4ff}
+    .driver-table th,.driver-table td{padding:12px;text-align:left;border-bottom:1px solid #315783;vertical-align:top;color:#eaf2ff}
+    .driver-table th{color:#ffda62;background:#173d6c}
+    .driver-card details{margin-top:16px;padding:14px;background:#081b37;border:1px solid #42658e;border-radius:10px}
+    .driver-card summary{color:#ffda62;font-weight:800;cursor:pointer}
+    .driver-card details ol{margin-bottom:0}
+    .driver-card code,.driver-card pre{background:#061329;color:#ffdf75;border:1px solid #315783;border-radius:7px;padding:3px 6px}
+    .driver-content a:not(.button){color:#ffda62}
+    .driver-content .button-primary{background:#f4c542;color:#082247;border:1px solid #ffe28a;font-weight:900}
+    .driver-content .button-primary:hover{background:#ffdc69;color:#06152f}
+    .driver-content>.driver-label{display:block;margin:30px 0 14px}
+    @media(max-width:640px){
+      .driver-hero{padding:44px 0 32px}
+      .driver-content>.driver-card,.driver-grid .driver-card{padding:18px}
+      .driver-table{font-size:.9rem}
+      .driver-table th,.driver-table td{padding:9px 7px}
+    }
   </style>
 </head>
 <body>
