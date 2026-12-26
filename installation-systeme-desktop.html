@@ -76,4 +76,4 @@ questions.forEach((q,i)=>{const field=document.createElement('fieldset');field.c
 form.addEventListener('submit',e=>{e.preventDefault();let score=0,missing=0;[...host.querySelectorAll('fieldset')].forEach((f,i)=>{const c=f.querySelector('input:checked');if(!c)missing++;else if(c.value===questions[i][1])score++});result.hidden=false;if(missing){result.textContent='Évaluation incomplète : réponds aux 20 questions. Questions sans réponse : '+missing+'.';return}result.textContent='Résultat : '+score+'/20 ('+Math.round(score/20*100)+' %). '+(score>=17?'Leçon validée ! Tu as atteint le seuil de 17/20.':'Leçon non validée. Il faut au moins 17/20. Révise puis recommence.');if(score>=17){try{localStorage.setItem('installation-os-desktop-passed','true');localStorage.setItem('installation-os-desktop-score',String(score))}catch(err){}}});
 form.addEventListener('reset',()=>{result.hidden=true;result.textContent=''});
 })();
-</script><script src="app.js" defer></script></body></html>
+</script><script src="app.js" defer></script><script src="carnet-audio.js" defer></script></body></html>
