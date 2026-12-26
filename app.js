@@ -85,6 +85,7 @@ if (yearElement) {
       count.textContent = n + (n > 1 ? t.many : t.one);
     }
     if (suggestions.dataset.state === "loading") suggestions.textContent = t.loading;
+    if (suggestions.dataset.state === "empty") suggestions.textContent = t.empty;
   }
   window.addEventListener("hyacinthe-language-change", event => applySearchLanguage(event.detail && event.detail.language));
   applySearchLanguage(document.documentElement.lang);
@@ -120,7 +121,13 @@ if (yearElement) {
 
   function showSuggestions(matches) {
     suggestions.replaceChildren();
-    suggestions.hidden = !matches.length;
+    suggestions.hidden = false;
+    if (!matches.length) {
+      suggestions.dataset.state = "empty";
+      suggestions.textContent = searchUI[searchLanguage].empty;
+      return;
+    }
+    suggestions.dataset.state = "results";
     matches.slice(0, 6).forEach(item => {
       const link = document.createElement("a");
       link.className = "search-suggestion";
