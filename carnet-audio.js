@@ -54,7 +54,10 @@
       }
       return clean(source);
     }
-    lang.addEventListener("change",()=>{\n      play.textContent=lang.value==="en"?"Listen":"Écouter";\n      if(lang.value==="en"){speed.value="1";speed.disabled=true;}else{speed.disabled=false;}\n    });
+    lang.addEventListener("change",()=>{
+      play.textContent=lang.value==="en"?"Listen":"Écouter";
+      if(lang.value==="en"){speed.value="1";speed.disabled=true;}else{speed.disabled=false;}
+    });
     play.addEventListener("click",()=>{
       const text=getText();
       if(!text){status.textContent="English written translation is not available for this lesson yet.";return;}
