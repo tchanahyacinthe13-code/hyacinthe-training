@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cours pratique : comprendre le rôle des pilotes (drivers), leurs catégories, leur installation et leur vérification sous Windows.">
+  <meta name="theme-color" content="#071a3a">
+  <title>Comprendre les drivers | Hyacinthe TPH Training</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="christmas.css">
+  <script src="app.js" defer></script>
+  <style>
+    .driver-hero{padding:64px 0 42px;background:linear-gradient(135deg,#071a3a,#123d72);color:#fff}
+    .driver-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:12px 0}
+    .driver-hero p{max-width:820px;color:#e5edf8;line-height:1.75}
+    .driver-content{max-width:980px;margin:auto}
+    .driver-card{background:var(--card,#fff);border:1px solid var(--line,#dce3ed);border-radius:14px;padding:22px;margin:18px 0}
+    .driver-card h3{margin-top:0;color:var(--text)}
+    .driver-label{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#2563eb}
+    .driver-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .driver-grid .driver-card{margin:0}
+    .driver-note{border-left:4px solid #2563eb;background:rgba(37,99,235,.08);padding:14px 18px;border-radius:8px;margin:18px 0}
+    .driver-warning{border-left:4px solid #dc2626;background:rgba(220,38,38,.07);padding:14px 18px;border-radius:8px;margin:18px 0}
+    .driver-card li{margin:8px 0;line-height:1.55}
+    .driver-card p{line-height:1.7}
+    .driver-table{width:100%;border-collapse:collapse}
+    .driver-table th,.driver-table td{padding:12px;text-align:left;border-bottom:1px solid var(--line,#dce3ed);vertical-align:top}
+    .driver-table th{color:var(--text);background:rgba(37,99,235,.07)}
+    @media(max-width:640px){.driver-table{font-size:.9rem}.driver-table th,.driver-table td{padding:9px 7px}}
+  </style>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="index.html" aria-label="Hyacinthe TPH Training, accueil"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a>
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+  <nav class="main-nav" id="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="apprendre.html">Espace apprentissage</a><a href="branche-administration-systemes.html">Administration Systèmes</a></nav>
+</div></header>
+<main>
+<section class="driver-hero"><div class="container">
+  <p class="eyebrow">ADMINISTRATION SYSTÈMES · SUPPORT INFORMATIQUE</p>
+  <h1>Comprendre le rôle des drivers</h1>
+  <p>Un pilote (driver) est un logiciel qui permet au système d’exploitation de communiquer avec un périphérique matériel et d’utiliser ses fonctions. Dans ce cours, tu vas apprendre à reconnaître les principales familles de pilotes, à comprendre leur utilité et à les installer avec méthode.</p>
+  <p><span class="status status-active">Cours pratique · Windows 10 / 11</span></p>
+</div></section>
+<section class="section"><div class="container driver-content">
+  <article class="driver-card">
+    <p class="driver-label">01 · DÉFINITION</p><h2>Qu’est-ce qu’un driver ?</h2>
+    <p>Un <strong>driver</strong>, ou <strong>pilote de périphérique</strong>, est un logiciel spécialisé qui sert d’intermédiaire entre le système d’exploitation (Windows, Linux, etc.) et un composant matériel. Il traduit les demandes du système en opérations que le périphérique peut comprendre et permet au système de recevoir ses informations.</p>
+    <p>Exemple : lorsque tu demandes à Windows de lire un son, le pilote audio aide le système à communiquer avec le contrôleur audio et le matériel de sortie.</p>
+    <div class="driver-note"><strong>À retenir :</strong> le matériel réalise une fonction physique ; le système d’exploitation gère l’ordinateur ; le pilote permet au système d’utiliser correctement le matériel.</div>
+  </article>
+  <article class="driver-card">
+    <p class="driver-label">02 · COMMENT ÇA FONCTIONNE</p><h2>La communication en trois étapes</h2>
+    <ol><li>Une application ou Windows demande une opération (par exemple, afficher une image ou transmettre des données).</li><li>Le système d’exploitation passe la demande au pilote adapté.</li><li>Le pilote communique avec le contrôleur ou le périphérique, puis transmet au système les informations ou le résultat.</li></ol>
+    <p>Un pilote absent, incorrect ou incompatible peut empêcher un périphérique de fonctionner, limiter certaines fonctions ou provoquer des erreurs. Toutefois, Windows possède aussi des pilotes intégrés : tous les composants ne nécessitent donc pas un téléchargement séparé.</p>
+  </article>
+  <p class="driver-label">03 · LES PRINCIPALES FAMILLES DE PILOTES</p>
+  <div class="driver-grid">
+    <article class="driver-card"><h3>Chipset / carte mère</h3><p>Aide Windows à identifier et à gérer les composants et contrôleurs de la plateforme : bus, interfaces et fonctions de la carte mère. Certains paquets chipset installent surtout des fichiers d’identification ; leur contenu dépend du fabricant.</p></article>
+    <article class="driver-card"><h3>Graphique (GPU)</h3><p>Gère l’affichage et l’accélération graphique : résolution, écrans externes, rendu 2D/3D et lecture vidéo accélérée selon le matériel.</p></article>
+    <article class="driver-card"><h3>Audio</h3><p>Permet au système d’utiliser les circuits sonores, les haut-parleurs, les prises casque et les entrées microphone prises en charge.</p></article>
+    <article class="driver-card"><h3>Ethernet / réseau filaire</h3><p>Permet à la carte réseau Ethernet d’échanger des données sur un réseau via un câble RJ45.</p></article>
+    <article class="driver-card"><h3>Wi-Fi (WLAN)</h3><p>Permet à l’adaptateur sans fil de détecter les réseaux Wi-Fi et d’établir une connexion avec un point d’accès compatible.</p></article>
+    <article class="driver-card"><h3>Bluetooth</h3><p>Permet la communication Bluetooth avec les périphériques compatibles : souris, clavier, casque, téléphone, etc.</p></article>
+    <article class="driver-card"><h3>Stockage (SATA / NVMe / contrôleur)</h3><p>Permet au système de communiquer avec certains contrôleurs et supports de stockage. Un pilote inadapté peut empêcher Windows de détecter un disque ou de démarrer.</p></article>
+    <article class="driver-card"><h3>USB et contrôleurs</h3><p>Gère les contrôleurs et ports USB afin que les périphériques compatibles puissent échanger des données et, selon le port, recevoir de l’alimentation.</p></article>
+    <article class="driver-card"><h3>Pavé tactile (Touchpad)</h3><p>Gère les fonctions du pavé tactile : déplacement du pointeur, clics, défilement et gestes multitouch lorsque le matériel les prend en charge.</p></article>
+    <article class="driver-card"><h3>Caméra</h3><p>Permet aux applications compatibles d’accéder à la webcam intégrée ou à certains modules caméra.</p></article>
+    <article class="driver-card"><h3>Lecteur de cartes</h3><p>Permet la détection et la lecture des cartes mémoire prises en charge, par exemple certaines cartes SD.</p></article>
+    <article class="driver-card"><h3>Imprimante et autres périphériques</h3><p>Permet d’utiliser les fonctions propres à une imprimante, un scanner, une tablette graphique ou un autre périphérique spécialisé.</p></article>
+  </div>
+  <article class="driver-card">
+    <p class="driver-label">04 · IDENTIFIER UN PROBLÈME</p><h2>Comment savoir si un pilote manque ou fonctionne mal ?</h2>
+    <p>Sous Windows, ouvre le <strong>Gestionnaire de périphériques</strong> : clic droit sur le bouton Démarrer, puis « Gestionnaire de périphériques ».</p>
+    <ul><li>Un point d’exclamation jaune peut signaler un problème de périphérique ou de pilote.</li><li>Un périphérique nommé « Périphérique inconnu » peut nécessiter une identification.</li><li>Un périphérique sans alerte n’est pas automatiquement la preuve que toutes ses fonctions sont optimales : il faut aussi tester son fonctionnement.</li></ul>
+    <p>Dans les propriétés du périphérique, les onglets « Général », « Pilote » et « Détails » donnent des informations utiles, notamment le fournisseur, la date, la version et les identifiants matériels.</p>
+  </article>
+  <article class="driver-card">
+    <p class="driver-label">05 · MÉTHODE D’INSTALLATION</p><h2>La bonne méthode avant d’installer</h2>
+    <ol><li>Identifier précisément l’ordinateur : marque, modèle exact, système d’exploitation et architecture (32 ou 64 bits).</li><li>Identifier le composant concerné dans le Gestionnaire de périphériques et relever son identifiant matériel si nécessaire.</li><li>Rechercher le pilote sur le site officiel du fabricant de l’ordinateur ou du composant.</li><li>Vérifier la compatibilité, la version et les instructions du fabricant.</li><li>Télécharger le fichier et le conserver dans le dossier de pilotes correspondant sur le disque externe.</li><li>Installer uniquement le pilote nécessaire, selon les instructions du fabricant ; redémarrer si cela est demandé.</li><li>Vérifier dans le Gestionnaire de périphériques puis tester la fonction réelle du périphérique.</li></ol>
+    <div class="driver-note"><strong>Notre organisation :</strong> le disque dur externe sert à conserver les installateurs et à les classer par ordinateur. Le téléchargement sur le disque externe ne signifie pas que le pilote est déjà installé sur Windows.</div>
+    <div class="driver-warning"><strong>Précaution :</strong> ne télécharge pas de pilotes depuis des sites inconnus et n’installe pas un pilote uniquement parce que son nom semble correspondre. Un pilote incompatible, notamment de stockage ou de chipset, peut provoquer des dysfonctionnements. Évite les outils de mise à jour automatique non officiels.</div>
+  </article>
+  <article class="driver-card">
+    <p class="driver-label">06 · DISTINCTIONS IMPORTANTES</p><h2>Driver, logiciel, firmware : ne pas confondre</h2>
+    <ul><li><strong>Driver (pilote) :</strong> permet au système d’exploitation de communiquer avec un périphérique.</li><li><strong>Application / logiciel :</strong> réalise une tâche pour l’utilisateur, par exemple un navigateur ou un lecteur multimédia.</li><li><strong>Firmware (micrologiciel) :</strong> programme intégré à un appareil ou à un composant pour contrôler son fonctionnement de bas niveau. Sa mise à jour n’est pas la même opération que l’installation d’un pilote.</li></ul>
+  </article>
+  <article class="driver-card">
+    <p class="driver-label">07 · VÉRIFICATION DES ACQUIS</p><h2>Mini-quiz</h2>
+    <ol><li>Quel est le rôle principal d’un driver ?</li><li>Quel type de pilote permet à un ordinateur de se connecter à un réseau sans fil ?</li><li>Quel outil Windows permet d’examiner l’état des périphériques et de leurs pilotes ?</li><li>Pourquoi faut-il vérifier le modèle exact et la version de Windows avant le téléchargement ?</li><li>Le fait de copier un installateur sur un disque externe signifie-t-il que le pilote est installé ?</li></ol>
+    <details><summary>Afficher le corrigé</summary><ol><li>Assurer la communication entre le système d’exploitation et le périphérique matériel.</li><li>Le pilote Wi-Fi (WLAN).</li><li>Le Gestionnaire de périphériques.</li><li>Pour choisir une version compatible avec le matériel et le système.</li><li>Non. Le fichier est seulement conservé ; il faut ensuite lancer l’installation sur l’ordinateur concerné.</li></ol></details>
+  </article>
+  <p><a class="button button-primary" href="apprendre.html">← Retour à l’espace d’apprentissage</a></p>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
+</body></html>
