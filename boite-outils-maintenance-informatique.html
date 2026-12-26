@@ -36,6 +36,84 @@
 .toolbox-card ol,.toolbox-card ul{padding-left:1.35rem}
 .toolbox-content>.toolbox-card>.button{margin-top:8px}
 @media(max-width:640px){.toolbox-hero{padding:48px 0 34px}.toolbox-content>.toolbox-card,.toolbox-grid>.toolbox-card{padding:18px}.toolbox-table{font-size:.88rem}.toolbox-table th,.toolbox-table td{padding:9px 7px}.toolbox-card pre{font-size:.82rem;padding:14px}}
+
+/* RENFORT VISUEL FINAL — boîte à outils TPH : contraste et lisibilité prioritaires */
+:root { color-scheme: dark; }
+body { background:#061329 !important; color:#f7faff !important; }
+.toolbox-hero {
+  background:
+    radial-gradient(ellipse at 84% 16%,rgba(37,116,205,.34),transparent 38%),
+    linear-gradient(125deg,#061a38 0%,#0d3767 58%,#09264b 100%) !important;
+  border-bottom:1px solid rgba(255,211,78,.28);
+}
+.toolbox-hero .eyebrow,.toolbox-label { color:#ffdc62 !important; }
+.toolbox-hero h1 { color:#fff !important; text-shadow:0 3px 18px rgba(0,0,0,.22); }
+.toolbox-hero p { color:#edf4ff !important; }
+main .section { background:linear-gradient(180deg,#081a33 0%,#0a1e39 100%) !important; }
+.toolbox-content { max-width:1040px; }
+.toolbox-content > .toolbox-card,
+.toolbox-grid > .toolbox-card {
+  background:linear-gradient(145deg,#122f53 0%,#0b203d 100%) !important;
+  color:#f7faff !important;
+  border:1px solid rgba(142,185,235,.34) !important;
+  border-radius:18px;
+  box-shadow:0 14px 34px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.toolbox-grid > .toolbox-card {
+  background:linear-gradient(145deg,#173b66 0%,#102b4d 100%) !important;
+  border-color:rgba(255,211,78,.3) !important;
+}
+.toolbox-card h2,.toolbox-card h3,
+.toolbox-card strong { color:#fff !important; }
+.toolbox-card h2 { border-bottom:1px solid rgba(255,211,78,.22); padding-bottom:12px; }
+.toolbox-card p,.toolbox-card li,
+.toolbox-card td { color:#e5effc !important; }
+.toolbox-card p,.toolbox-card li { font-size:1.12rem; line-height:1.82; }
+.toolbox-card a:not(.button) { color:#ffdb58 !important; font-weight:700; text-decoration-thickness:2px; }
+.toolbox-card a:not(.button):hover { color:#fff !important; }
+.toolbox-note {
+  background:rgba(255,211,78,.12) !important;
+  border-left:5px solid #ffd34e !important;
+  color:#fff1bf !important;
+}
+.toolbox-note strong { color:#ffe17a !important; }
+.toolbox-warning {
+  background:rgba(239,68,68,.13) !important;
+  border-left:5px solid #ff7777 !important;
+  color:#ffe7e7 !important;
+}
+.toolbox-warning strong { color:#fff !important; }
+.toolbox-table { color:#edf4ff !important; background:#0a1b33; }
+.toolbox-table th {
+  background:#174574 !important; color:#ffdf68 !important;
+  border-bottom:2px solid #ffd34e !important;
+}
+.toolbox-table td { background:#0d2543 !important; border-bottom:1px solid rgba(194,218,247,.2) !important; }
+.toolbox-table tr:nth-child(even) td { background:#112f52 !important; }
+.toolbox-card pre {
+  background:#030d1d !important; color:#f4f8ff !important;
+  border:1px solid rgba(255,211,78,.34) !important;
+  box-shadow:inset 0 0 24px rgba(0,0,0,.22);
+}
+.toolbox-card pre code { color:#f4f8ff !important; }
+.toolbox-card code:not(pre code) {
+  color:#ffe27b !important; background:rgba(255,211,78,.14) !important;
+}
+.toolbox-card details {
+  background:#091a31 !important;
+  border:1px solid rgba(255,211,78,.28) !important;
+}
+.toolbox-card summary { color:#ffdc62 !important; font-size:1.08rem; }
+.toolbox-content > p .button-primary { color:#071a3a !important; }
+.toolbox-content > p .button-secondary { color:#f7faff !important; }
+.toolbox-content > p { display:flex; flex-wrap:wrap; gap:12px; }
+@media(max-width:640px) {
+  .toolbox-content > .toolbox-card,.toolbox-grid > .toolbox-card { padding:19px !important; }
+  .toolbox-card p,.toolbox-card li { font-size:1.06rem; line-height:1.75; }
+  .toolbox-card h2 { font-size:1.55rem; }
+  .toolbox-table { min-width:620px; }
+}
+
 </style></head>
 <body>
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button><nav class="main-nav" id="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="apprendre.html">Espace d’apprentissage</a><a href="branche-administration-systemes.html">Administration Systèmes</a></nav></div></header>
