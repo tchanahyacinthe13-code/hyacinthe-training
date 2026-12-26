@@ -1,87 +1,67 @@
 (function(){
-  "use strict";
-  const synth = window.speechSynthesis;
-  if (!synth) return;
-  let currentUtterance = null;
-  let currentButton = null;
-  let currentText = "";
-  let currentLang = "fr-FR";
-  let currentRate = 1;
-  function stop(){
-    synth.cancel();
-    if(currentButton){currentButton.textContent=currentLang.startsWith("en")?"Listen":"Écouter";currentButton.disabled=false;}
-    currentButton=null;currentUtterance=null;
-  }
-  function speak(text,lang,button,rate){
-    if(!text.trim()) return;
-    stop();
-    currentText=text;currentLang=lang;currentRate=rate;currentButton=button;
-    const u=new SpeechSynthesisUtterance(text);
-    u.lang=lang;u.rate=rate;
-    const voices=synth.getVoices();
-    const voice=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase()) ||
-      voices.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));
-    if(voice)u.voice=voice;
-    u.onend=()=>{if(currentButton===button){button.textContent=lang.startsWith("en")?"Listen":"Écouter";button.disabled=false;}currentButton=null;currentUtterance=null;};
-    u.onerror=()=>{if(currentButton===button){button.textContent=lang.startsWith("en")?"Listen":"Écouter";button.disabled=false;}currentButton=null;currentUtterance=null;};
-    currentUtterance=u;button.textContent=lang.startsWith("en")?"Playing…":"Lecture…";
-    synth.speak(u);
-  }
-  function clean(el){
-    const clone=el.cloneNode(true);
-    clone.querySelectorAll("button,select,script,style,[aria-hidden=true]").forEach(n=>n.remove());
-    return (clone.innerText||clone.textContent||"").replace(/\s+/g," ").trim();
-  }
-  function makeToolbar(source){
-    if(source.dataset.audioReady==="1")return;
-    source.dataset.audioReady="1";
-    const wrap=document.createElement("div");wrap.className="tph-audio-player";
-    const langLabel=document.createElement("label");langLabel.textContent="Langue audio ";
-    const lang=document.createElement("select");lang.setAttribute("aria-label","Langue de lecture");
-    [["fr","Français"],["en","English"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;lang.append(o);});
-    const speedLabel=document.createElement("label");speedLabel.textContent=" Vitesse ";
-    const speed=document.createElement("select");speed.setAttribute("aria-label","Vitesse de lecture");
-    [["1","1×"],["0.8","0,8×"],["1.15","1,15×"],["1.3","1,3×"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;speed.append(o);});
-    const play=document.createElement("button");play.type="button";play.className="button button-primary";play.textContent="Écouter";
-    const pause=document.createElement("button");pause.type="button";pause.className="button button-secondary";pause.textContent="Pause";
-    const resume=document.createElement("button");resume.type="button";resume.className="button button-secondary";resume.textContent="Reprendre";
-    const end=document.createElement("button");end.type="button";end.className="button button-secondary";end.textContent="Arrêter";
-    const status=document.createElement("span");status.className="tph-audio-status";status.setAttribute("aria-live","polite");status.textContent="Lecture vocale de l’appareil";
-    function getText(){
-      if(lang.value==="en"){
-        const en=source.dataset.english || source.querySelector(".english-version")?.innerText || "";
-        return en.trim();
-      }
-      return clean(source);
-    }
-    lang.addEventListener("change",()=>{
-      play.textContent=lang.value==="en"?"Listen":"Écouter";
-      if(lang.value==="en"){speed.value="1";speed.disabled=true;}else{speed.disabled=false;}
-    });
-    play.addEventListener("click",()=>{
-      const text=getText();
-      if(!text){status.textContent="English written translation is not available for this lesson yet.";return;}
-      speak(text,lang.value==="en"?"en-US":"fr-FR",play,lang.value==="en"?1:Number(speed.value));
-      status.textContent=lang.value==="en"?"English audio":"Audio français";
-    });
-    pause.addEventListener("click",()=>{if(synth.speaking&&!synth.paused){synth.pause();status.textContent="En pause";}});
-    resume.addEventListener("click",()=>{if(synth.paused){synth.resume();status.textContent="Lecture en cours";}});
-    end.addEventListener("click",()=>{stop();status.textContent="Lecture arrêtée";});
-    langLabel.append(lang);speedLabel.append(speed);
-    wrap.append(langLabel,speedLabel,play,pause,resume,end,status);
-    source.insertAdjacentElement("beforebegin",wrap);
-  }
-  function addStyles(){
-    if(document.getElementById("tph-audio-styles"))return;
-    const s=document.createElement("style");s.id="tph-audio-styles";
-    s.textContent=".tph-audio-player{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 16px;padding:12px;border:1px solid var(--line,#36506e);border-radius:12px;background:rgba(8,25,48,.72)}.tph-audio-player label{font-size:.88rem;color:inherit}.tph-audio-player select{padding:8px;border-radius:7px;max-width:120px}.tph-audio-player button{padding:8px 12px;font-size:.88rem}.tph-audio-status{font-size:.82rem;opacity:.8;flex-basis:100%}@media(min-width:650px){.tph-audio-status{flex-basis:auto;margin-left:auto}}";
-    document.head.append(s);
-  }
-  function init(){
-    addStyles();
-    document.querySelectorAll(".note-card").forEach(makeToolbar);
-    document.querySelectorAll(".private-lesson pre").forEach(makeToolbar);
-  }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-  const observer=new MutationObserver(init);observer.observe(document.body,{childList:true,subtree:true});
+"use strict";
+if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
+const synth=window.speechSynthesis;
+let active=null;
+const voicesReady=()=>new Promise(resolve=>{
+ let done=false; const finish=()=>{if(!done){done=true;resolve(synth.getVoices());}};
+ const timer=setTimeout(finish,700);
+ if(synth.getVoices().length){clearTimeout(timer);finish();}
+ else synth.onvoiceschanged=()=>{clearTimeout(timer);finish();};
+});
+function clean(el){
+ const clone=el.cloneNode(true);
+ clone.querySelectorAll("button,select,script,style,[aria-hidden=true],.tph-audio-player").forEach(n=>n.remove());
+ return (clone.innerText||clone.textContent||"").replace(/\s+/g," ").trim();
+}
+function chooseVoice(voices,lang,kind){
+ const pool=voices.filter(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)));
+ const patterns=kind==="tph"?/male|man|david|thomas|paul|henri|antoine|microsoft.*(mark|guy|david)/i:/female|woman|zira|samantha|amelie|hortense|julie|denise|microsoft.*(aria|jenny|zira)/i;
+ return pool.find(v=>patterns.test(v.name))||pool[0]||voices[0]||null;
+}
+function toolbar(source){
+ if(source.dataset.tphAudioReady==="1")return;
+ source.dataset.tphAudioReady="1";
+ const lang=(document.documentElement.lang||"fr").toLowerCase().startsWith("en")?"en-US":"fr-FR";
+ const box=document.createElement("section");box.className="tph-audio-player";box.setAttribute("aria-label","Lecteur audio du cours");
+ const heading=document.createElement("strong");heading.className="tph-audio-heading";heading.textContent="Écouter ce chapitre · Listen to this chapter";
+ const rateLabel=document.createElement("label");rateLabel.textContent="Vitesse ";
+ const rate=document.createElement("select");rate.setAttribute("aria-label","Vitesse de lecture");
+ [["0.8","0,8×"],["1","1×"],["1.15","1,15×"],["1.3","1,3×"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;rate.append(o);});
+ const tph=document.createElement("button");tph.type="button";tph.className="tph-audio-main";tph.textContent=lang.startsWith("en")?"Listen with TPH voice":"Écouter avec la voix TPH";
+ const irene=document.createElement("button");irene.type="button";irene.className="tph-audio-main tph-audio-alt";irene.textContent=lang.startsWith("en")?"Listen with Irène voice":"Écouter avec la voix Irène";
+ const pause=document.createElement("button");pause.type="button";pause.textContent="Pause";
+ const resume=document.createElement("button");resume.type="button";resume.textContent=lang.startsWith("en")?"Resume":"Reprendre";
+ const stop=document.createElement("button");stop.type="button";stop.textContent=lang.startsWith("en")?"Stop":"Arrêter";
+ const status=document.createElement("span");status.className="tph-audio-status";status.setAttribute("aria-live","polite");status.textContent=lang.startsWith("en")?"Audio uses voices available on this device.":"L’audio utilise les voix disponibles sur cet appareil.";
+ async function play(kind,button){
+  const text=clean(source);if(!text){status.textContent="Aucun texte à lire.";return;}
+  synth.cancel();active=button;
+  const voices=await voicesReady();const voice=chooseVoice(voices,lang,kind);
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=Number(rate.value);if(voice)u.voice=voice;
+  u.onend=()=>{button.disabled=false;active=null;status.textContent=lang.startsWith("en")?"Playback finished.":"Lecture terminée.";};
+  u.onerror=()=>{button.disabled=false;active=null;status.textContent=lang.startsWith("en")?"Audio playback error.":"Erreur de lecture audio.";};
+  button.disabled=true;status.textContent=(kind==="tph"?"Voix TPH":"Voix Irène")+" · "+(voice?voice.name:"voix par défaut")+" — lecture en cours";
+  synth.speak(u);
+ }
+ tph.addEventListener("click",()=>play("tph",tph));
+ irene.addEventListener("click",()=>play("irene",irene));
+ pause.addEventListener("click",()=>{if(synth.speaking&&!synth.paused){synth.pause();status.textContent="En pause."; }});
+ resume.addEventListener("click",()=>{if(synth.paused){synth.resume();status.textContent="Lecture en cours."; }});
+ stop.addEventListener("click",()=>{synth.cancel();[tph,irene].forEach(b=>b.disabled=false);active=null;status.textContent="Lecture arrêtée.";});
+ rateLabel.append(rate);box.append(heading,rateLabel,tph,irene,pause,resume,stop,status);
+ source.insertAdjacentElement("beforebegin",box);
+}
+function styles(){
+ if(document.getElementById("tph-audio-styles"))return;
+ const s=document.createElement("style");s.id="tph-audio-styles";
+ s.textContent=".tph-audio-player{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0;padding:14px;border:1px solid #d5b84b;border-radius:12px;background:rgba(8,25,48,.94);color:#fff}.tph-audio-heading{flex-basis:100%;color:#ffd34e}.tph-audio-player label{font-size:.9rem}.tph-audio-player select,.tph-audio-player button{min-height:40px;padding:8px 12px;border-radius:8px;font:inherit}.tph-audio-player button{border:1px solid #ffd34e;background:#173c60;color:#fff;cursor:pointer}.tph-audio-player .tph-audio-main{background:#ffd34e;color:#071a32;font-weight:700}.tph-audio-player .tph-audio-alt{background:#f7fbff;border-color:#f7fbff;color:#071a32}.tph-audio-player button:disabled{opacity:.6}.tph-audio-status{flex-basis:100%;font-size:.82rem;opacity:.9}";
+ document.head.append(s);
+}
+function init(){
+ styles();
+ document.querySelectorAll(".note-card,.private-lesson pre,.ccst-body,.body").forEach(toolbar);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+new MutationObserver(init).observe(document.documentElement,{childList:true,subtree:true});
 })();
