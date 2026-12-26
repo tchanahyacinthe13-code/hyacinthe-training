@@ -234,9 +234,9 @@ if (yearElement) {
         a.title.localeCompare(b.title, "fr")
       );
 
-      if (titleMatches.length) {
-        // Pour un titre partagé entre plusieurs langues, ouvrir la version
-        // correspondant à la langue active sur la plateforme.
+      if (titleMatches.length && (titleMatches[0].titleScore === 100 || titleMatches.length === 1)) {
+        // Ouvrir directement un titre exact ou une seule correspondance de titre.
+        // Pour un titre partagé entre plusieurs langues, respecter la langue active.
         window.location.href = titleMatches[0].url;
       } else if (matches.length === 1) {
         window.location.href = matches[0].url;
