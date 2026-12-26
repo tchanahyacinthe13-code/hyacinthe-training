@@ -109,7 +109,8 @@ if (yearElement) {
       pages = Array.isArray(data.pages) ? data.pages : [];
     } catch (error) {
       results.hidden = false;
-      results.dataset.state = "unavailable";\n      results.textContent = searchUI[searchLanguage].unavailable;
+      results.dataset.state = "unavailable";
+      results.textContent = searchUI[searchLanguage].unavailable;
       pages = [];
     } finally {
       loading = false;
@@ -140,14 +141,16 @@ if (yearElement) {
     if (!matches.length) {
       const empty = document.createElement("p");
       empty.className = "search-empty";
-      results.dataset.state = "empty";\n      empty.textContent = searchUI[searchLanguage].empty;
+      results.dataset.state = "empty";
+      empty.textContent = searchUI[searchLanguage].empty;
       results.appendChild(empty);
       return;
     }
 
     const count = document.createElement("p");
     count.className = "search-result-count";
-    results.dataset.count = String(matches.length);\n    count.textContent = matches.length + (matches.length > 1 ? searchUI[searchLanguage].many : searchUI[searchLanguage].one);
+    results.dataset.count = String(matches.length);
+    count.textContent = matches.length + (matches.length > 1 ? searchUI[searchLanguage].many : searchUI[searchLanguage].one);
     results.appendChild(count);
 
     const list = document.createElement("div");
@@ -189,11 +192,13 @@ if (yearElement) {
     if (preview) {
       results.hidden = true;
       suggestions.hidden = false;
-      suggestions.dataset.state = "loading";\n      suggestions.textContent = searchUI[searchLanguage].loading;
+      suggestions.dataset.state = "loading";
+      suggestions.textContent = searchUI[searchLanguage].loading;
     } else {
       suggestions.hidden = true;
       results.hidden = false;
-      results.dataset.state = "loading";\n      results.textContent = searchUI[searchLanguage].loading;
+      results.dataset.state = "loading";
+      results.textContent = searchUI[searchLanguage].loading;
     }
     const catalog = await loadIndex();
     const matches = catalog.map(item => {
