@@ -317,7 +317,7 @@ form.addEventListener("submit", event => {
     const line = document.createElement("p");
     line.className = "quiz-feedback";
     const status = chosen === null ? "Non répondu" : isCorrect ? "Correct" : "À revoir";
-    line.textContent = "Question "+(index+1)+" — "+status+". Réponse : "+String.fromCharCode(65+item.correct)+". "+item.a[item.correct]+". "+item.why;
+    line.textContent = "Question "+(index+1)+" — "+status+". Ta réponse : "+(chosen===null?"Aucune":String.fromCharCode(65+Number(chosen))+". "+item.a[Number(chosen)])+". Bonne réponse : "+String.fromCharCode(65+item.correct)+". "+item.a[item.correct]+". Explication : "+item.why;
     feedbackRoot.appendChild(line);
   });
   const percent = Math.round(score / questions.length * 100);
