@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cours public Hyacinthe TPH Training : comprendre les bases de données, SQL, sauvegardes, restaurations et bonnes pratiques d'administration.">
+<meta name="theme-color" content="#071a3a">
+<title>Base de données et sauvegardes | Hyacinthe TPH Training</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="christmas.css">
+<script src="app.js" defer></script>
+<style>
+.course-hero{padding:64px 0 48px;background:linear-gradient(135deg,#071a3a,#123b70);color:#fff}
+.course-hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;margin:12px 0}
+.course-hero p{max-width:850px;color:#e4edff}
+.course-body{max-width:980px;margin:auto}
+.lesson{background:var(--surface, #fff);border:1px solid var(--line,#dce3ed);border-radius:16px;padding:clamp(18px,3vw,30px);margin:22px 0}
+.lesson h2{margin-top:0;color:var(--text,#10213b)}
+.lesson h3{margin-bottom:8px}
+.lesson table{width:100%;border-collapse:collapse;margin:14px 0;display:block;overflow-x:auto}
+.lesson th,.lesson td{border:1px solid var(--line,#dce3ed);padding:10px;text-align:left;min-width:120px}
+.lesson th{background:#edf3fb}
+.note{padding:14px 16px;border-left:4px solid #e0ad28;background:#fff8e5;border-radius:8px;margin:16px 0}
+.good{padding:14px 16px;border-left:4px solid #23956a;background:#eaf8f1;border-radius:8px;margin:16px 0}
+.code-sample{background:#071a3a;color:#e7f0ff;padding:16px;border-radius:10px;overflow:auto;white-space:pre}
+.quiz-question{padding:16px 0;border-bottom:1px solid var(--line,#dce3ed)}
+.quiz-question label{display:block;margin:8px 0}
+.quiz-result{font-weight:700;margin-top:16px}
+.toc a{display:inline-block;margin:5px 12px 5px 0}
+@media(prefers-color-scheme:dark){.lesson{background:#101d31}.lesson th{background:#1a2c45}.note{background:#392f17;color:#fff1c9}.good{background:#12382d;color:#d9ffed}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a>
+<button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+<nav class="main-nav" id="main-nav"><a href="index.html">Accueil</a><a href="apprendre.html">Espace apprentissage</a><a href="branche-administration-systemes.html">Administration Systèmes</a></nav>
+</div></header>
+<main>
+<section class="course-hero"><div class="container">
+<p class="eyebrow">INFORMATIQUE · ADMINISTRATION SYSTÈMES · COURS PUBLIC</p>
+<h1>Comprendre les bases de données et leur sauvegarde</h1>
+<p>Du niveau débutant aux premières opérations d'administration : organiser les données, comprendre SQL, réaliser une sauvegarde, restaurer et vérifier que les données sont réellement récupérables.</p>
+<div class="learning-pills"><span>Débutant → intermédiaire</span><span>Théorie + pratique</span><span>FR · Français</span></div>
+</div></section>
+<section class="section"><div class="container course-body">
+<article class="lesson toc"><h2>Parcours du cours</h2>
+<a href="#objectifs">Objectifs</a><a href="#notions">1. Les notions</a><a href="#relationnel">2. Bases relationnelles</a><a href="#sql">3. SQL</a><a href="#backup">4. Sauvegardes</a><a href="#restore">5. Restaurations</a><a href="#strategie">6. Stratégie professionnelle</a><a href="#pratique">7. Travaux pratiques</a><a href="#evaluation">QCM</a>
+</article>
+<article class="lesson" id="objectifs"><h2>Objectifs pédagogiques</h2>
+<p>À la fin de ce cours, tu devras pouvoir :</p>
+<ul><li>expliquer ce qu'est une donnée, une table, un enregistrement et un champ ;</li><li>distinguer une base de données d'un système de gestion de base de données (SGBD) ;</li><li>comprendre les relations entre tables et les clés primaires/étrangères ;</li><li>reconnaître les commandes SQL de lecture et de modification ;</li><li>expliquer les sauvegardes complètes, différentielles et incrémentielles ;</li><li>décrire une restauration et l'importance de la tester ;</li><li>proposer une stratégie de sauvegarde tenant compte des risques et des besoins métier.</li></ul>
+<div class="note"><strong>Important :</strong> ce cours utilise des données fictives. Dans un environnement professionnel, ne lance jamais une sauvegarde, une restauration ou une commande destructive sans autorisation, procédure validée et vérification de l'environnement concerné.</div>
+</article>
+<article class="lesson" id="notions"><h2>1. Qu'est-ce qu'une base de données ?</h2>
+<p>Une <strong>donnée</strong> est une information enregistrable et exploitable : un prix, un nom de produit, une date de vente ou un numéro de facture. Une <strong>base de données</strong> est un ensemble organisé de données, conservées pour être consultées, ajoutées, modifiées et analysées.</p>
+<p>Dans un supermarché, un logiciel peut utiliser des données sur les articles, les prix, les stocks, les vendeurs et les ventes. Ces informations sont liées, mais elles ne sont pas nécessairement toutes stockées dans un seul tableau.</p>
+<h3>Base de données, SGBD et application : trois choses différentes</h3>
+<ul><li><strong>Base de données :</strong> les informations organisées.</li><li><strong>SGBD (système de gestion de base de données) :</strong> le logiciel qui crée, stocke, sécurise et interroge les bases. Exemples : MySQL, PostgreSQL, Microsoft SQL Server, Oracle Database et SQLite.</li><li><strong>Application :</strong> le logiciel utilisé par les employés, qui communique avec le SGBD pour afficher ou enregistrer des informations.</li></ul>
+<p>Un serveur de base de données peut héberger plusieurs bases. Plusieurs applications ou utilisateurs autorisés peuvent y accéder selon les permissions définies.</p>
+<h3>Vocabulaire essentiel</h3>
+<table><thead><tr><th>Terme</th><th>Signification</th><th>Exemple</th></tr></thead><tbody>
+<tr><td>Table</td><td>Ensemble structuré d'enregistrements sur un sujet.</td><td>PRODUITS</td></tr>
+<tr><td>Colonne / champ</td><td>Une propriété décrivant les données.</td><td>nom, prix</td></tr>
+<tr><td>Ligne / enregistrement</td><td>Une occurrence complète.</td><td>Un article précis</td></tr>
+<tr><td>Clé primaire</td><td>Valeur qui identifie chaque ligne de manière unique.</td><td>produit_id</td></tr>
+<tr><td>Requête</td><td>Instruction envoyée au SGBD.</td><td>Afficher les produits</td></tr>
+</tbody></table>
+</article>
+<article class="lesson" id="relationnel"><h2>2. Comprendre une base relationnelle</h2>
+<p>Dans une base relationnelle, les informations sont réparties dans des tables reliées entre elles. Cette organisation évite de répéter inutilement les mêmes informations et aide à maintenir leur cohérence.</p>
+<h3>Exemple : trois tables</h3>
+<table><thead><tr><th>PRODUITS</th><th></th><th></th></tr></thead><tbody><tr><td>produit_id (PK)</td><td>nom</td><td>prix</td></tr><tr><td>101</td><td>Riz 5 kg</td><td>15000</td></tr><tr><td>102</td><td>Huile 1 L</td><td>2500</td></tr></tbody></table>
+<table><thead><tr><th>VENTES</th><th></th><th></th></tr></thead><tbody><tr><td>vente_id (PK)</td><td>date_vente</td><td>vendeur_id (FK)</td></tr><tr><td>5001</td><td>2026-12-27</td><td>7</td></tr></tbody></table>
+<table><thead><tr><th>LIGNES_VENTE</th><th></th><th></th></tr></thead><tbody><tr><td>ligne_id (PK)</td><td>vente_id (FK)</td><td>produit_id (FK)</td></tr><tr><td>1</td><td>5001</td><td>101</td></tr></tbody></table>
+<p><strong>PK</strong> signifie Primary Key (clé primaire). <strong>FK</strong> signifie Foreign Key (clé étrangère). La clé étrangère relie une ligne à une ligne correspondante dans une autre table. Ici, une vente peut contenir plusieurs lignes de vente, et chaque ligne fait référence à un produit.</p>
+<div class="good"><strong>À retenir :</strong> la clé primaire identifie une ligne dans sa propre table ; la clé étrangère établit un lien avec une autre table.</div>
+</article>
+<article class="lesson" id="sql"><h2>3. Premiers pas avec SQL</h2>
+<p>SQL (Structured Query Language) est un langage couramment utilisé pour communiquer avec les bases de données relationnelles. Les exemples suivants sont illustratifs et utilisent une syntaxe compatible avec de nombreux SGBD, avec quelques différences selon le produit.</p>
+<h3>Lire les données — SELECT</h3><pre class="code-sample"><code>SELECT produit_id, nom, prix
+FROM produits;</code></pre>
+<h3>Filtrer — WHERE</h3><pre class="code-sample"><code>SELECT nom, prix
+FROM produits
+WHERE prix &gt; 3000;</code></pre>
+<h3>Ajouter une ligne — INSERT</h3><pre class="code-sample"><code>INSERT INTO produits (produit_id, nom, prix)
+VALUES (103, 'Sucre 1 kg', 1200);</code></pre>
+<h3>Modifier — UPDATE</h3><pre class="code-sample"><code>UPDATE produits
+SET prix = 1300
+WHERE produit_id = 103;</code></pre>
+<h3>Supprimer — DELETE</h3><pre class="code-sample"><code>DELETE FROM produits
+WHERE produit_id = 103;</code></pre>
+<div class="note"><strong>Prudence :</strong> UPDATE ou DELETE sans condition WHERE peut modifier ou supprimer un grand nombre de lignes. En production, vérifie la cible, les permissions, la transaction et la sauvegarde avant toute modification.</div>
+<p>SQL comprend plusieurs familles d'instructions : DDL pour définir les structures (CREATE, ALTER), DML pour manipuler les données (SELECT, INSERT, UPDATE, DELETE), et des instructions de contrôle des accès (par exemple GRANT et REVOKE, selon le SGBD).</p>
+</article>
+<article class="lesson" id="backup"><h2>4. Qu'est-ce qu'une sauvegarde de base de données ?</h2>
+<p>Une <strong>sauvegarde (backup)</strong> est une copie cohérente des données — et, selon la méthode, des éléments nécessaires à leur reconstruction — conservée pour permettre une récupération après une panne, une erreur humaine, une corruption, une attaque ou un sinistre.</p>
+<p>La sauvegarde peut porter sur une base entière, certaines tables, des fichiers de données, des journaux de transactions ou un instantané fourni par l'infrastructure. La méthode dépend du SGBD et du niveau de récupération recherché.</p>
+<h3>Pourquoi sauvegarder ?</h3><ul><li>Erreur humaine : suppression ou modification accidentelle.</li><li>Panne matérielle : disque, serveur ou alimentation défaillante.</li><li>Incident logiciel : corruption de fichiers ou mise à jour ratée.</li><li>Cyberattaque : rançongiciel ou accès non autorisé.</li><li>Sinistre : incendie, dégât des eaux ou perte du site.</li></ul>
+<h3>Trois types de sauvegardes courants</h3>
+<table><thead><tr><th>Type</th><th>Principe</th><th>Conséquence habituelle</th></tr></thead><tbody>
+<tr><td>Complète (full)</td><td>Copie l'ensemble du périmètre choisi.</td><td>Restauration simple à comprendre, mais copie plus volumineuse.</td></tr>
+<tr><td>Différentielle</td><td>Copie les changements depuis la dernière sauvegarde complète.</td><td>Restauration : dernière complète + dernière différentielle.</td></tr>
+<tr><td>Incrémentielle</td><td>Copie les changements depuis la dernière sauvegarde, quel que soit son type.</td><td>Restauration : complète + chaîne des incréments nécessaires.</td></tr>
+</tbody></table>
+<p>Le détail exact varie selon le moteur de base de données et l'outil de sauvegarde. Une sauvegarde complète n'est pas automatiquement une sauvegarde cohérente si la méthode ne tient pas compte de l'activité de la base.</p>
+<h3>Où conserver les sauvegardes ?</h3>
+<p>Sur un stockage distinct du serveur source : dépôt de sauvegarde dédié, NAS protégé, stockage distant ou cloud approuvé par l'organisation. Une copie connectée en permanence au réseau peut être touchée par le même incident ou rançongiciel que les systèmes de production.</p>
+</article>
+<article class="lesson" id="restore"><h2>5. La restauration : récupérer les données</h2>
+<p><strong>Restore</strong> signifie restaurer : utiliser une sauvegarde pour reconstruire une base ou ramener les données à un état antérieur. Sauvegarder sans jamais tester la restauration est insuffisant : un fichier peut être incomplet, corrompu, chiffré ou inutilisable.</p>
+<h3>Exemple de scénario</h3><ol><li>Une sauvegarde validée est réalisée dimanche soir.</li><li>Une erreur survient lundi et certaines données sont supprimées.</li><li>L'équipe identifie l'étendue de l'incident et choisit un point de récupération.</li><li>Elle restaure d'abord dans un environnement contrôlé lorsque cela est possible.</li><li>Elle vérifie l'intégrité, les applications et les données métier avant remise en service.</li></ol>
+<p>Selon le SGBD et la configuration, les journaux de transactions peuvent permettre une récupération à un instant précis (point-in-time recovery). Cette capacité doit être préparée et testée à l'avance.</p>
+<h3>Backup, réplication et synchronisation : ne pas confondre</h3>
+<ul><li><strong>Sauvegarde :</strong> copie conservée pour récupération, idéalement isolée et protégée contre les modifications.</li><li><strong>Réplication :</strong> copie des changements vers un autre serveur pour disponibilité ou répartition de charge. Une suppression ou corruption peut aussi être répliquée.</li><li><strong>Synchronisation :</strong> maintient des emplacements similaires ; elle peut propager une erreur ou une suppression.</li></ul>
+<div class="good">La réplication améliore potentiellement la disponibilité, mais ne remplace pas une sauvegarde indépendante.</div>
+</article>
+<article class="lesson" id="strategie"><h2>6. Construire une stratégie professionnelle</h2>
+<h3>La règle 3-2-1</h3><ul><li>Conserver au moins <strong>3 copies</strong> des données (la production et deux copies de sauvegarde).</li><li>Utiliser au moins <strong>2 types de supports</strong> ou environnements de stockage distincts.</li><li>Garder au moins <strong>1 copie hors site</strong> ou dans un emplacement séparé.</li></ul>
+<p>Pour mieux résister aux rançongiciels, on ajoute des sauvegardes hors ligne ou immuables lorsque c'est possible, des comptes séparés, le chiffrement, le contrôle d'accès et la surveillance.</p>
+<h3>RPO et RTO</h3>
+<table><thead><tr><th>Indicateur</th><th>Question</th><th>Exemple pédagogique</th></tr></thead><tbody>
+<tr><td>RPO (Recovery Point Objective)</td><td>Quelle quantité maximale de données récentes peut-on accepter de perdre ?</td><td>RPO de 1 heure : viser un point de récupération au plus vieux d'une heure.</td></tr>
+<tr><td>RTO (Recovery Time Objective)</td><td>Combien de temps maximum peut-on accepter avant le rétablissement du service ?</td><td>RTO de 4 heures : objectif de remise en service en quatre heures.</td></tr>
+</tbody></table>
+<p>Ces objectifs sont définis avec les responsables métier : ils influencent la fréquence des sauvegardes, les journaux conservés, les ressources nécessaires et les tests.</p>
+<h3>Contrôles indispensables</h3><ul><li>Planifier les sauvegardes et surveiller leur résultat.</li><li>Chiffrer les copies sensibles et protéger les clés.</li><li>Limiter les accès et séparer les comptes de sauvegarde.</li><li>Conserver plusieurs versions selon une politique de rétention.</li><li>Documenter les procédures et les contacts d'escalade.</li><li>Tester périodiquement la restauration et mesurer les temps réels.</li></ul>
+</article>
+<article class="lesson" id="pratique"><h2>7. Travaux pratiques guidés</h2>
+<h3>TP 1 — Identifier les éléments d'une base</h3><p>À partir de la table PRODUITS présentée dans ce cours, identifie : une table, trois colonnes, deux lignes et une clé primaire possible. Explique pourquoi le nom du produit n'est pas toujours une bonne clé primaire (il peut changer ou être répété).</p>
+<h3>TP 2 — Lire une requête SQL</h3><pre class="code-sample"><code>SELECT nom, prix
+FROM produits
+WHERE prix &gt;= 2000
+ORDER BY prix DESC;</code></pre><p>Explique ce que la requête demande au SGBD : quelles colonnes sont affichées, quelle condition est appliquée et dans quel ordre les résultats sont triés.</p>
+<h3>TP 3 — Concevoir un plan de sauvegarde</h3><p>Scénario fictif : une petite entreprise utilise une base de ventes pendant ses heures d'ouverture. Propose une fréquence de sauvegarde, un emplacement distinct, une durée de conservation, une protection contre les suppressions malveillantes et un test de restauration. Justifie tes choix en fonction du RPO et du RTO souhaités.</p>
+<div class="note"><strong>Laboratoire réel :</strong> ne connecte pas ce TP à une base de Dôvv ou à un système de production. Pour pratiquer, utilise une base locale fictive, un environnement de test ou un jeu de données sans information personnelle.</div>
+<h3>Commandes de sauvegarde : comprendre avant d'exécuter</h3>
+<p>Les commandes diffèrent selon le SGBD. Par exemple, MySQL fournit l'utilitaire <code>mysqldump</code> pour exporter une base logique. PostgreSQL fournit notamment <code>pg_dump</code>. Ce sont des outils différents : il ne faut pas mélanger leurs options.</p>
+<pre class="code-sample"><code># Exemple MySQL (à adapter et exécuter uniquement en laboratoire autorisé)
+mysqldump -u utilisateur -p nom_base &gt; sauvegarde.sql</code></pre>
+<p>Cette commande demande un mot de passe de manière interactive et redirige l'export SQL vers un fichier. En environnement professionnel, il faut aussi traiter les privilèges, la cohérence transactionnelle, les caractères, les objets associés, le chiffrement, le stockage et la vérification du fichier. Cet exemple ne constitue pas à lui seul une politique de sauvegarde complète.</p>
+<pre class="code-sample"><code># Exemple de restauration MySQL dans une base de test préparée
+mysql -u utilisateur -p nom_base_test &lt; sauvegarde.sql</code></pre>
+<p>Ne lance pas la restauration sur une base réelle sans procédure approuvée : selon la cible et le contenu du fichier, des objets ou données existants peuvent être remplacés.</p>
+</article>
+<article class="lesson" id="evaluation"><h2>8. Évaluation — QCM de compréhension</h2>
+<p>Choisis une réponse par question, puis clique sur « Corriger ». Le score, les bonnes réponses et les explications s'afficheront pour chaque question.</p>
+<form id="db-quiz">
+<div class="quiz-question"><p><strong>1. Qu'est-ce qu'une base de données ?</strong></p><label><input type="radio" name="q1" value="a"> Un ensemble organisé de données</label><label><input type="radio" name="q1" value="b"> Un câble réseau</label><label><input type="radio" name="q1" value="c"> Un écran d'ordinateur</label><p class="explain" hidden>Bonne réponse : A. Une base de données organise des informations afin qu'elles puissent être exploitées.</p></div>
+<div class="quiz-question"><p><strong>2. Quel est le rôle d'un SGBD ?</strong></p><label><input type="radio" name="q2" value="a"> Alimenter électriquement le serveur</label><label><input type="radio" name="q2" value="b"> Gérer et interroger les bases de données</label><label><input type="radio" name="q2" value="c"> Remplacer le système d'exploitation</label><p class="explain" hidden>Bonne réponse : B. Le SGBD gère le stockage, les accès et les requêtes.</p></div>
+<div class="quiz-question"><p><strong>3. Que signifie PK ?</strong></p><label><input type="radio" name="q3" value="a"> Private Keyboard</label><label><input type="radio" name="q3" value="b"> Primary Key</label><label><input type="radio" name="q3" value="c"> Program Kernel</label><p class="explain" hidden>Bonne réponse : B. La clé primaire identifie de manière unique chaque ligne.</p></div>
+<div class="quiz-question"><p><strong>4. Quelle commande SQL permet de lire des données ?</strong></p><label><input type="radio" name="q4" value="a"> SELECT</label><label><input type="radio" name="q4" value="b"> DELETE</label><label><input type="radio" name="q4" value="c"> DROP</label><p class="explain" hidden>Bonne réponse : A. SELECT récupère les données correspondant à la requête.</p></div>
+<div class="quiz-question"><p><strong>5. À quoi sert une sauvegarde ?</strong></p><label><input type="radio" name="q5" value="a"> À augmenter automatiquement la mémoire RAM</label><label><input type="radio" name="q5" value="b"> À empêcher toute panne</label><label><input type="radio" name="q5" value="c"> À disposer d'une copie récupérable des données</label><p class="explain" hidden>Bonne réponse : C. Une sauvegarde permet de récupérer les données après un incident ; elle n'empêche pas la panne.</p></div>
+<div class="quiz-question"><p><strong>6. Quelle sauvegarde copie les changements depuis la dernière sauvegarde, quelle qu'elle soit ?</strong></p><label><input type="radio" name="q6" value="a"> Complète</label><label><input type="radio" name="q6" value="b"> Incrémentielle</label><label><input type="radio" name="q6" value="c"> Impression papier</label><p class="explain" hidden>Bonne réponse : B. L'incrémentielle dépend de la dernière sauvegarde réalisée.</p></div>
+<div class="quiz-question"><p><strong>7. Que signifie Restore ?</strong></p><label><input type="radio" name="q7" value="a"> Restaurer les données à partir d'une sauvegarde</label><label><input type="radio" name="q7" value="b"> Supprimer les sauvegardes</label><label><input type="radio" name="q7" value="c"> Créer un utilisateur réseau</label><p class="explain" hidden>Bonne réponse : A. La restauration utilise une copie pour récupérer les données.</p></div>
+<div class="quiz-question"><p><strong>8. Pourquoi tester la restauration ?</strong></p><label><input type="radio" name="q8" value="a"> Pour décorer le rapport</label><label><input type="radio" name="q8" value="b"> Pour vérifier que les copies sont réellement utilisables</label><label><input type="radio" name="q8" value="c"> Pour accélérer le clavier</label><p class="explain" hidden>Bonne réponse : B. Une sauvegarde n'est utile que si elle peut être restaurée correctement.</p></div>
+<div class="quiz-question"><p><strong>9. La réplication remplace-t-elle une sauvegarde indépendante ?</strong></p><label><input type="radio" name="q9" value="a"> Oui, toujours</label><label><input type="radio" name="q9" value="b"> Non, une erreur peut être répliquée</label><label><input type="radio" name="q9" value="c"> Oui, si le serveur est neuf</label><p class="explain" hidden>Bonne réponse : B. Une suppression ou corruption peut se propager à la réplique.</p></div>
+<div class="quiz-question"><p><strong>10. Que mesure le RPO ?</strong></p><label><input type="radio" name="q10" value="a"> La quantité maximale de données que l'on accepte de perdre, exprimée en temps</label><label><input type="radio" name="q10" value="b"> La taille de l'écran</label><label><input type="radio" name="q10" value="c"> Le nombre d'utilisateurs connectés</label><p class="explain" hidden>Bonne réponse : A. Le RPO fixe le point de récupération maximal acceptable.</p></div>
+<button class="button button-primary" type="submit">Corriger mon QCM</button>
+<button class="button button-secondary" type="reset">Recommencer</button>
+<div id="quiz-result" class="quiz-result" aria-live="polite"></div>
+</form>
+</article>
+<article class="lesson"><h2>9. Synthèse : ce qu'un administrateur doit retenir</h2>
+<ul><li>Une base de données contient des informations structurées ; le SGBD les gère.</li><li>SQL permet d'interroger et de modifier les bases relationnelles.</li><li>La sauvegarde prépare la récupération ; la restauration réalise cette récupération.</li><li>Une copie doit être protégée, surveillée, conservée et testée.</li><li>RPO et RTO aident à définir les objectifs de reprise.</li><li>La réplication et la synchronisation ne remplacent pas une sauvegarde indépendante.</li></ul>
+<p><strong>La compétence professionnelle ne consiste pas seulement à savoir lancer une commande de sauvegarde : elle consiste à garantir, preuves à l'appui, que les données pourront être récupérées dans le délai attendu.</strong></p>
+</article>
+<div class="course-footer"><a class="button button-secondary" href="apprendre.html">← Retour à l'espace d'apprentissage</a><a class="button button-primary" href="branche-administration-systemes.html">Administration Systèmes →</a></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
+<script>
+(function(){
+const answers={q1:'a',q2:'b',q3:'b',q4:'a',q5:'c',q6:'b',q7:'a',q8:'b',q9:'b',q10:'a'};
+const form=document.getElementById('db-quiz');
+form.addEventListener('submit',function(e){
+e.preventDefault();let score=0;
+Object.keys(answers).forEach(function(name){
+const chosen=form.querySelector('input[name="'+name+'"]:checked');
+const question=form.querySelector('input[name="'+name+'"]').closest('.quiz-question');
+const explanation=question.querySelector('.explain');
+const correct=answers[name];
+if(chosen && chosen.value===correct)score++;
+explanation.hidden=false;
+explanation.style.fontWeight='600';
+});
+document.getElementById('quiz-result').textContent='Résultat : '+score+'/10 ('+Math.round(score*10)+' %). '+(score>=8?'Très bien ! Tu peux passer aux travaux pratiques.':'Reprends les explications, puis réessaie. Objectif conseillé : 8/10.');
+});
+form.addEventListener('reset',function(){document.getElementById('quiz-result').textContent='';form.querySelectorAll('.explain').forEach(p=>p.hidden=true);});
+})();
+</script>
+</body></html>
