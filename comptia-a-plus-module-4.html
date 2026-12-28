@@ -72,8 +72,7 @@ form.addEventListener('submit',event=>{
   const prompt=document.createElement('p');prompt.textContent=questions[i][0];card.appendChild(prompt);
   const yours=document.createElement('p');yours.textContent='Ta réponse : '+chosen.value;card.appendChild(yours);
   const answer=document.createElement('p');answer.textContent='Bonne réponse : '+correct;answer.style.fontWeight='700';card.appendChild(answer);
-  const why=document.createElement('p');why.textContent="Explication : "+"(q,a)=>`La réponse « ${a} » est correcte : elle correspond précisément à la fonction ou au principe demandé dans cette question. Pour retenir cette notion, associe toujours le terme à son rôle concret dans le fonctionnement, le diagnostic ou la sécurisation d’un système informatique. Les autres propositions désignent des éléments différents et ne répondent pas au besoin décrit.`" ; 
-  why.textContent='Explication : '+correct+' est la réponse attendue. Elle répond à la notion évaluée : '+questions[i][0]+'. '+(function(){return 'Pour bien la retenir, relie ce terme à son rôle concret dans le fonctionnement, le diagnostic ou la sécurisation du système. Les autres choix correspondent à des notions différentes.'})();
+  const why=document.createElement('p');  why.textContent='Explication : '+correct+' est la réponse attendue. Elle répond à la notion évaluée : '+questions[i][0]+'. '+(function(){return 'Pour bien la retenir, relie ce terme à son rôle concret dans le fonctionnement, le diagnostic ou la sécurisation du système. Les autres choix correspondent à des notions différentes.'})();
   card.appendChild(why);
   result.appendChild(card);
  });
