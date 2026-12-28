@@ -155,6 +155,22 @@
 </div></section></main>
 <footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
 <script>
-(()=>{const form=document.querySelector('#security-quiz');const result=document.querySelector('#security-result');const key={q1:'b',q2:'a',q3:'b',q4:'a',q5:'b'};const explanations=['La consultation non autorisée d’une information compromet sa confidentialité.','Une modification non autorisée compromet l’intégrité.','L’autorisation détermine les ressources et actions accessibles.','La surveillance et les alertes servent à détecter des événements.','Les données locales sont sous le contrôle du navigateur de l’utilisateur et peuvent être modifiées.'];form.addEventListener('submit',e=>{e.preventDefault();let score=0;const lines=[];for(let i=1;i<=5;i++){const chosen=form.querySelector('input[name="q'+i+'"]:checked');const ok=chosen&&chosen.value===key['q'+i];if(ok)score++;lines.push('Question '+i+' : '+(ok?'Correcte. ':'À revoir. ')+explanations[i-1]);}result.hidden=false;result.textContent='Résultat : '+score+'/5 ('+(score*20)+' %). '+(score===5?'Excellent travail.': 'Relis les explications, puis recommence si nécessaire.')+' '+lines.join(' ');});form.addEventListener('reset',()=>{result.hidden=true;result.textContent='';});})();
+(()=>{const form=document.querySelector('#security-quiz');const result=document.querySelector('#security-result');const key={q1:'b',q2:'a',q3:'b',q4:'a',q5:'b'};const explanations=['La consultation non autorisée d’une information compromet sa confidentialité.','Une modification non autorisée compromet l’intégrité.','L’autorisation détermine les ressources et actions accessibles.','La surveillance et les alertes servent à détecter des événements.','Les données locales sont sous le contrôle du navigateur de l’utilisateur et peuvent être modifiées.'];form.addEventListener('submit',e=>{
+ e.preventDefault();let score=0;const reviews=[];
+ for(let i=1;i<=5;i++){
+  const field=form.querySelector('input[name="q'+i+'"]').closest('fieldset');
+  const chosen=form.querySelector('input[name="q'+i+'"]:checked');
+  const correctValue=key['q'+i];
+  const correctInput=field.querySelector('input[value="'+correctValue+'"]');
+  const chosenLabel=chosen?chosen.closest('label').textContent.trim():'Aucune réponse sélectionnée';
+  const correctLabel=correctInput.closest('label').textContent.trim();
+  const ok=!!chosen&&chosen.value===correctValue;if(ok)score++;
+  reviews.push({i,question:field.querySelector('legend').textContent,chosen:chosenLabel,correct:correctLabel,ok,why:explanations[i-1]});
+ }
+ result.hidden=false;result.innerHTML='';
+ const h=document.createElement('h3');h.textContent='Résultat : '+score+'/5 ('+(score*20)+' %)';result.appendChild(h);
+ const p=document.createElement('p');p.textContent=score===5?'Excellent travail. Toutes les réponses sont correctes.':'Consulte chaque correction ci-dessous, même si le seuil de réussite est atteint.';result.appendChild(p);
+ reviews.forEach(x=>{const a=document.createElement('article');a.style.cssText='margin:12px 0;padding:14px;border:1px solid var(--line);border-left:4px solid '+(x.ok?'#2eaa70':'#d99b35')+';border-radius:10px';const t=document.createElement('h4');t.textContent='Question '+x.i+' — '+(x.ok?'Correct':'À revoir');a.appendChild(t);const q=document.createElement('p');q.textContent=x.question;a.appendChild(q);const y=document.createElement('p');y.textContent='Ta réponse : '+x.chosen;a.appendChild(y);const c=document.createElement('p');c.textContent='Bonne réponse : '+x.correct;c.style.fontWeight='700';a.appendChild(c);const w=document.createElement('p');w.textContent='Explication : '+x.why;a.appendChild(w);result.appendChild(a);});
+ });form.addEventListener('reset',()=>{result.hidden=true;result.textContent='';});})();
 </script>
 <script src="carnet-audio.js" defer></script></body></html>
