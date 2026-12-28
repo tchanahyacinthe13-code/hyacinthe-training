@@ -37,18 +37,54 @@ questions.forEach((q,i)=>{
  field.dataset.correct=correct;host.appendChild(field);
 });
 form.addEventListener('submit',event=>{
- event.preventDefault();let score=0,missing=0;
- [...host.querySelectorAll('fieldset')].forEach((field,i)=>{
+ event.preventDefault();
+ let score=0,missing=0;
+ const fields=[...host.querySelectorAll('fieldset')];
+ fields.forEach((field,i)=>{
   const chosen=field.querySelector('input:checked');
-  if(!chosen)missing++;else if(chosen.value===questions[i][1])score++;
+  if(!chosen)missing++;
+  else if(chosen.value===questions[i][1])score++;
  });
- result.hidden=false;next.hidden=true;
- if(missing){result.textContent='Évaluation incomplète : réponds aux 20 questions. Questions sans réponse : '+missing+'.';return;}
+ result.hidden=false;
+ next.hidden=true;
+ next.textContent='';
+ if(missing){
+  result.textContent='Évaluation incomplète : réponds aux 20 questions. Questions sans réponse : '+missing+'.';
+  return;
+ }
  const passed=score>=17;
- result.textContent='Résultat : '+score+'/20 ('+Math.round(score/20*100)+' %). '+(passed?'Étape validée ! Tu as atteint le seuil de 17/20.':'Étape non validée. Il faut au moins 17/20. Reprends les leçons et retente le QCM.');
+ result.innerHTML='';
+ const heading=document.createElement('h2');
+ heading.textContent='Résultat : '+score+'/20 ('+Math.round(score/20*100)+' %)';
+ result.appendChild(heading);
+ const summary=document.createElement('p');
+ summary.textContent=passed?'Étape validée ! Le seuil de 17/20 est atteint. Toutes les corrections restent accessibles ci-dessous.':'Étape non validée. Il faut au moins 17/20. Consulte les corrections avant de recommencer.';
+ result.appendChild(summary);
+ const reviewTitle=document.createElement('h3');
+ reviewTitle.textContent='Correction détaillée des 20 questions';
+ result.appendChild(reviewTitle);
+ fields.forEach((field,i)=>{
+  const chosen=field.querySelector('input:checked');
+  const correct=questions[i][1];
+  const ok=chosen && chosen.value===correct;
+  const card=document.createElement('section');
+  card.className='quiz-review-item';
+  card.style.cssText='margin:14px 0;padding:16px;border:1px solid var(--line);border-left:4px solid '+(ok?'#2eaa70':'#d99b35')+';border-radius:10px';
+  const h=document.createElement('h4');
+  h.textContent='Question '+(i+1)+' — '+(ok?'Correct':'À revoir');
+  card.appendChild(h);
+  const prompt=document.createElement('p');prompt.textContent=questions[i][0];card.appendChild(prompt);
+  const yours=document.createElement('p');yours.textContent='Ta réponse : '+chosen.value;card.appendChild(yours);
+  const answer=document.createElement('p');answer.textContent='Bonne réponse : '+correct;answer.style.fontWeight='700';card.appendChild(answer);
+  const why=document.createElement('p');why.textContent="Explication : "+"(q,a)=>`La réponse « ${a} » est correcte : elle correspond précisément à la fonction ou au principe demandé dans cette question. Pour retenir cette notion, associe toujours le terme à son rôle concret dans le fonctionnement, le diagnostic ou la sécurisation d’un système informatique. Les autres propositions désignent des éléments différents et ne répondent pas au besoin décrit.`" ; 
+  why.textContent='Explication : '+correct+' est la réponse attendue. Elle répond à la notion évaluée : '+questions[i][0]+'. '+(function(){return 'Pour bien la retenir, relie ce terme à son rôle concret dans le fonctionnement, le diagnostic ou la sécurisation du système. Les autres choix correspondent à des notions différentes.'})();
+  card.appendChild(why);
+  result.appendChild(card);
+ });
  if(passed){
   try{localStorage.setItem('a-plus-module-'+moduleNumber+'-passed','true');localStorage.setItem('a-plus-module-'+moduleNumber+'-score',String(score));}catch(e){}
-  next.hidden=false;const link=document.createElement('a');link.className='button button-primary';link.href=nextHref;link.textContent=nextLabel;next.appendChild(link);
+  next.hidden=false;
+  const link=document.createElement('a');link.className='button button-primary';link.href=nextHref;link.textContent=nextLabel;next.appendChild(link);
  }
 });
 form.addEventListener('reset',()=>{result.hidden=true;result.textContent='';next.hidden=true;next.textContent='';});
