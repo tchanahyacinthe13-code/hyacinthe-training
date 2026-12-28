@@ -24,22 +24,100 @@ questions.forEach((q,i)=>{
  });
  field.dataset.correct=correct;host.appendChild(field);
 });
+const explanations=[
+"Le CPU exécute les instructions des programmes et coordonne les opérations de traitement. Le SSD stocke les données, mais ne remplace pas le processeur.",
+"Un SSD ou un HDD conserve les fichiers même lorsque l’ordinateur est éteint. La RAM, elle, perd son contenu lorsque l’alimentation est coupée.",
+"La RAM conserve temporairement les données et instructions dont le processeur a besoin pendant l’exécution. Elle n’alimente pas l’ordinateur.",
+"ATX est un format de carte mère qui définit notamment ses dimensions et certains points de fixation. RJ45 est un connecteur réseau et NVMe une technologie de stockage.",
+"Le bloc d’alimentation convertit le courant secteur en tensions continues adaptées aux composants du PC. Le dissipateur évacue la chaleur, il ne distribue pas l’énergie.",
+"HDMI transporte un signal vidéo numérique (et généralement audio). SATA sert principalement à connecter des périphériques de stockage.",
+"NVMe est un protocole de stockage conçu pour les SSD utilisant généralement le bus PCI Express. VGA est une ancienne interface vidéo analogique.",
+"Le dissipateur thermique aide à transférer la chaleur du composant vers l’air, souvent avec l’aide d’un ventilateur, afin d’éviter la surchauffe.",
+"POST signifie Power-On Self-Test : une série de vérifications effectuées au démarrage pour contrôler des éléments matériels essentiels.",
+"Le BIOS/UEFI initialise le matériel et lance la procédure de démarrage avant le chargement du système d’exploitation. DNS et DHCP sont des services réseau.",
+"Secure Boot vérifie que les composants logiciels utilisés au démarrage sont autorisés et dignes de confiance selon la configuration de sécurité.",
+"Le GPU traite les opérations graphiques et accélère l’affichage et certains calculs parallèles. NIC désigne une interface réseau et PSU un bloc d’alimentation.",
+"Une protection ESD adaptée, comme un bracelet antistatique correctement utilisé, limite les décharges électrostatiques qui peuvent endommager les composants.",
+"RJ45 Ethernet est couramment utilisé pour relier un ordinateur à un réseau filaire. HDMI et DisplayPort servent à la transmission audio/vidéo.",
+"msinfo32 ouvre les Informations système de Windows et présente de nombreuses caractéristiques matérielles et logicielles de l’ordinateur.",
+"La carte mère accueille et relie le processeur, la mémoire vive et les cartes d’extension. Le boîtier protège et supporte physiquement ces éléments.",
+"La RAM est une mémoire volatile : son contenu disparaît lorsque l’alimentation est coupée. Un SSD conserve les données sans alimentation.",
+"Une surchauffe peut provoquer une baisse automatique des performances, des ralentissements ou des arrêts de protection. Il faut contrôler le refroidissement.",
+"Le SSD ou le HDD conserve durablement le système d’exploitation et les fichiers. La RAM ne sert qu’au stockage temporaire pendant le fonctionnement.",
+"Avant toute ouverture, éteins le PC, débranche son alimentation et applique les précautions ESD. Ne manipule jamais des composants internes sous tension."
+];
 form.addEventListener('submit',event=>{
- event.preventDefault();let score=0,missing=0;
- [...host.querySelectorAll('fieldset')].forEach((field,i)=>{
+ event.preventDefault();
+ let score=0,missing=0;
+ const fields=[...host.querySelectorAll('fieldset')];
+ fields.forEach((field,i)=>{
   const chosen=field.querySelector('input:checked');
-  if(!chosen)missing++;else if(chosen.value===questions[i][1])score++;
+  if(!chosen)missing++;
+  else if(chosen.value===questions[i][1])score++;
  });
- result.hidden=false;next.hidden=true;
- if(missing){result.textContent='Évaluation incomplète : réponds aux 20 questions. Questions sans réponse : '+missing+'.';return;}
+ result.hidden=false;
+ next.hidden=true;
+ next.textContent='';
+ if(missing){
+  result.textContent='Évaluation incomplète : réponds aux 20 questions. Questions sans réponse : '+missing+'.';
+  return;
+ }
  const passed=score>=17;
- result.textContent='Résultat : '+score+'/20 ('+Math.round(score/20*100)+' %). '+(passed?'Étape validée ! Tu as atteint le seuil de 17/20.':'Étape non validée. Il faut au moins 17/20. Reprends les leçons et retente le QCM.');
+ const percent=Math.round(score/20*100);
+ result.innerHTML='';
+ const heading=document.createElement('h2');
+ heading.textContent='Résultat : '+score+'/20 ('+percent+' %)';
+ result.appendChild(heading);
+ const summary=document.createElement('p');
+ summary.textContent=passed?'Étape validée ! Tu as atteint le seuil de 17/20. Tu peux passer au module suivant et consulter toutes les corrections ci-dessous.':'Étape non validée. Il faut au moins 17/20. Consulte les corrections ci-dessous, révise les notions et recommence.';
+ result.appendChild(summary);
+ const reviewTitle=document.createElement('h3');
+ reviewTitle.textContent='Correction détaillée des 20 questions';
+ result.appendChild(reviewTitle);
+ fields.forEach((field,i)=>{
+  const chosen=field.querySelector('input:checked');
+  const correct=questions[i][1];
+  const isCorrect=chosen && chosen.value===correct;
+  const article=document.createElement('article');
+  article.className='quiz-review-item';
+  article.style.cssText='margin:14px 0;padding:16px;border:1px solid var(--line);border-left:4px solid '+(isCorrect?'#2eaa70':'#e2a23a')+';border-radius:10px;background:rgba(255,255,255,.035)';
+  const title=document.createElement('h4');
+  title.textContent='Question '+(i+1)+' — '+(isCorrect?'Bonne réponse':'Réponse à corriger');
+  article.appendChild(title);
+  const prompt=document.createElement('p');
+  prompt.textContent=questions[i][0];
+  article.appendChild(prompt);
+  const yourAnswer=document.createElement('p');
+  yourAnswer.textContent='Ta réponse : '+chosen.value;
+  article.appendChild(yourAnswer);
+  const answer=document.createElement('p');
+  answer.textContent='Bonne réponse : '+correct;
+  answer.style.fontWeight='700';
+  article.appendChild(answer);
+  const explanation=document.createElement('p');
+  explanation.textContent='Explication : '+explanations[i];
+  article.appendChild(explanation);
+  result.appendChild(article);
+ });
  if(passed){
-  try{localStorage.setItem('a-plus-module-'+moduleNumber+'-passed','true');localStorage.setItem('a-plus-module-'+moduleNumber+'-score',String(score));}catch(e){}
-  next.hidden=false;const link=document.createElement('a');link.className='button button-primary';link.href=nextHref;link.textContent=nextLabel;next.appendChild(link);
+  try{
+   localStorage.setItem('a-plus-module-'+moduleNumber+'-passed','true');
+   localStorage.setItem('a-plus-module-'+moduleNumber+'-score',String(score));
+  }catch(e){}
+  next.hidden=false;
+  const link=document.createElement('a');
+  link.className='button button-primary';
+  link.href=nextHref;
+  link.textContent=nextLabel;
+  next.appendChild(link);
  }
 });
-form.addEventListener('reset',()=>{result.hidden=true;result.textContent='';next.hidden=true;next.textContent='';});
+form.addEventListener('reset',()=>{
+ result.hidden=true;
+ result.textContent='';
+ next.hidden=true;
+ next.textContent='';
+});
 })();
 });
 </script>
