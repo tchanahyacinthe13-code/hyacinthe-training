@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Introduction accompagnée au CCNP Wireless : dialogue pédagogique, objectifs, examens Cisco et parcours progressif pour débutants.">
+  <meta name="theme-color" content="#071a3a">
+  <title>CCNP Wireless · Introduction accompagnée | Hyacinthe TPH Training</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="christmas.css">
+  <script src="app.js" defer></script>
+  <style>
+    .wireless-hero{padding:76px 0 56px;background:linear-gradient(135deg,#071a3a,#123b70);color:#fff}
+    .wireless-hero h1{max-width:900px;font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.12}
+    .wireless-hero p{max-width:820px;line-height:1.8;color:#e2ebf8}
+    .wireless-content{max-width:980px;margin:auto}
+    .dialogue{border:1px solid var(--line);border-left:5px solid #e3b52f;border-radius:14px;padding:22px;margin:22px 0;background:var(--card)}
+    .dialogue p{line-height:1.8}
+    .speaker{font-weight:800;color:var(--accent)}
+    .student{font-weight:800;color:#b07b16}
+    .wireless-callout{padding:20px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin:20px 0}
+    .wireless-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .wireless-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+    .wireless-card h3{margin-top:0}
+    .wireless-list li{margin:.55rem 0;line-height:1.65}
+    .exam-tag{display:inline-block;padding:5px 10px;border-radius:20px;background:#e7efff;color:#153b70;font-size:.82rem;font-weight:800}
+    .wireless-note{font-size:.92rem;color:var(--muted);line-height:1.65}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">TPH</span><span class="brand-name">Hyacinthe <strong>TPH Training</strong></span></a>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="apprendre.html">Espace apprentissage</a><a href="#dialogue">Notre dialogue</a><a href="#certification">Certification</a><a href="#methode">Méthode</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wireless-hero">
+    <div class="container">
+      <p class="eyebrow">INFORMATIQUE · RÉSEAUX INFORMATIQUES · PARCOURS PROFESSIONNEL</p>
+      <h1>CCNP Wireless : comprendre, concevoir, déployer et dépanner les réseaux sans fil</h1>
+      <p>Une formation progressive qui commence par les notions les plus simples et conduit l'apprenant vers les compétences professionnelles attendues d'un spécialiste des réseaux Wi-Fi d'entreprise.</p>
+      <p><span class="exam-tag">Introduction pédagogique · Niveau débutant</span></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container wireless-content">
+      <div class="section-heading">
+        <p class="eyebrow">BIENVENUE DANS LE PARCOURS</p>
+        <h2>Avant de commencer, faisons connaissance avec la formation</h2>
+        <p>Cette page est une introduction accompagnée. Elle explique pourquoi nous étudions le Wireless, ce que l'apprenant va découvrir et comment il progressera. Il n'est pas nécessaire de déjà maîtriser le Wi-Fi pour commencer.</p>
+      </div>
+
+      <div class="dialogue" id="dialogue">
+        <p><span class="speaker">Irène —</span> Bonjour et bienvenue dans notre formation CCNP Wireless. Avant de parler de configurations Cisco, de contrôleurs WLAN ou d'antennes, je voudrais te poser une question toute simple : as-tu déjà connecté un téléphone ou un ordinateur à un réseau Wi-Fi ?</p>
+        <p><span class="student">L'apprenant —</span> Oui, bien sûr. Je sélectionne le nom du réseau, je saisis le mot de passe et mon appareil se connecte.</p>
+        <p><span class="speaker">Irène —</span> Très bien. Tu utilises donc déjà le résultat d'une technologie Wireless. Mais sais-tu ce qui se passe réellement entre le moment où tu appuies sur « Connexion » et celui où ton appareil accède au réseau ? Comment les informations traversent-elles l'air ? Comment le point d'accès reconnaît-il ton appareil ? Pourquoi une connexion peut-elle être excellente dans une pièce et faible dans une autre ?</p>
+        <p><span class="student">L'apprenant —</span> Pas encore. Je sais utiliser le Wi-Fi, mais je ne connais pas tous les mécanismes qui le font fonctionner.</p>
+        <p><span class="speaker">Irène —</span> C'est précisément notre point de départ. Nous allons transformer une utilisation quotidienne en une véritable compréhension technique. Nous allons commencer par les ondes radio, les fréquences, les antennes et les signaux. Ensuite, nous étudierons les normes Wi-Fi, les points d'accès, les contrôleurs, la sécurité, la mobilité et les outils de diagnostic.</p>
+        <p><span class="student">L'apprenant —</span> Est-ce que je dois déjà être administrateur réseau pour suivre ce cours ?</p>
+        <p><span class="speaker">Irène —</span> Non. Nous allons construire les prérequis progressivement. Certaines notions de réseau filaire, d'adressage IP, de VLAN et d'Ethernet seront nécessaires au fil du parcours. Chaque fois qu'une notion indispensable apparaîtra, nous prendrons le temps de l'expliquer avant de l'utiliser. En revanche, le CCNP est une certification professionnelle : nous ne nous arrêterons pas à des définitions superficielles. Nous irons jusqu'au raisonnement, à la configuration, à la vérification et au dépannage.</p>
+        <p><span class="student">L'apprenant —</span> Et si je ne comprends pas une notion dès la première explication ?</p>
+        <p><span class="speaker">Irène —</span> Nous la reprendrons autrement : avec un exemple de la vie quotidienne, un schéma, une analogie, un calcul ou un laboratoire. Le but n'est pas de mémoriser rapidement des mots compliqués. Le but est de comprendre suffisamment bien pour pouvoir expliquer et appliquer ce que tu as appris.</p>
+        <p><span class="speaker">Irène —</span> Une dernière chose : réussir un examen est un objectif, mais devenir capable d'intervenir sur une infrastructure Wireless réelle est notre ambition pédagogique. Nous allons donc apprendre à réfléchir comme un ingénieur réseau.</p>
+      </div>
+
+      <div class="wireless-callout">
+        <h3>Notre engagement pédagogique</h3>
+        <p>Ne jamais supposer qu'un débutant connaît déjà un terme technique. Chaque notion importante sera définie, replacée dans son contexte, illustrée, puis réutilisée dans un exemple ou un exercice. L'apprenant saura non seulement <strong>quoi faire</strong>, mais aussi <strong>pourquoi le faire</strong>, <strong>comment vérifier le résultat</strong> et <strong>comment rechercher une panne</strong>.</p>
+      </div>
+
+      <div class="section-heading" id="certification">
+        <p class="eyebrow">COMPRENDRE LA CERTIFICATION</p>
+        <h2>Qu'est-ce que le CCNP Wireless ?</h2>
+        <p>Le CCNP Wireless est une certification professionnelle Cisco qui valide des connaissances et des compétences pratiques dans la conception, l'implémentation, l'exploitation et la gestion de réseaux sans fil modernes, notamment en environnement d'entreprise.</p>
+      </div>
+      <p>Le terme <strong>CCNP</strong> signifie <em>Cisco Certified Network Professional</em>. Le mot <strong>Wireless</strong> indique que cette spécialisation porte sur les réseaux sans fil. Le travail d'un spécialiste Wireless ne consiste donc pas simplement à installer un routeur Wi-Fi domestique : il doit comprendre la radiofréquence, dimensionner une couverture, déployer des points d'accès, sécuriser les connexions, suivre les performances et résoudre des incidents parfois complexes.</p>
+
+      <div class="wireless-grid">
+        <article class="wireless-card"><h3>Concevoir</h3><p>Étudier les besoins, les bâtiments, la densité des utilisateurs, la couverture radio et la capacité nécessaire.</p></article>
+        <article class="wireless-card"><h3>Déployer</h3><p>Installer et configurer les points d'accès, les contrôleurs, les WLAN et les services nécessaires.</p></article>
+        <article class="wireless-card"><h3>Sécuriser</h3><p>Contrôler l'identité des utilisateurs, protéger les échanges et appliquer des politiques d'accès adaptées.</p></article>
+        <article class="wireless-card"><h3>Exploiter et dépanner</h3><p>Surveiller les équipements, analyser les performances, identifier les causes d'incident et rétablir le service.</p></article>
+      </div>
+
+      <div class="section-heading">
+        <p class="eyebrow">STRUCTURE OFFICIELLE CISCO</p>
+        <h2>Les examens à réussir</h2>
+        <p>Pour obtenir le CCNP Wireless, Cisco demande la réussite d'un examen principal et d'un examen de spécialisation au choix.</p>
+      </div>
+      <div class="wireless-grid">
+        <article class="wireless-card">
+          <span class="exam-tag">Examen principal obligatoire</span>
+          <h3>350-101 WLCOR</h3>
+          <p><strong>Implementing and Operating Cisco Wireless Core Technologies</strong></p>
+          <ul class="wireless-list"><li>Fondamentaux des radiofréquences (RF).</li><li>Fondamentaux des technologies IEEE 802.11.</li><li>Connectivité des clients sans fil.</li><li>Supervision et gestion Wireless.</li><li>Automatisation et intelligence artificielle.</li></ul>
+          <p class="wireless-note">Durée officielle : 120 minutes. Langues annoncées par Cisco : anglais et japonais.</p>
+          <p><a href="https://www.cisco.com/site/us/en/learn/training-certifications/exams/wlcor.html" target="_blank" rel="noopener noreferrer">Consulter la fiche officielle Cisco →</a></p>
+        </article>
+        <article class="wireless-card">
+          <span class="exam-tag">Spécialisation au choix · A</span>
+          <h3>300-110 WLSD</h3>
+          <p><strong>Designing Cisco Wireless Networks</strong></p>
+          <ul class="wireless-list"><li>Études de site Wireless.</li><li>Conception de l'infrastructure filaire et sans fil.</li><li>Mobilité.</li><li>Haute disponibilité WLAN.</li></ul>
+          <p class="wireless-note">Durée officielle indiquée : 120 minutes. Vérifier la fiche Cisco avant l'inscription à l'examen.</p>
+          <p><a href="https://www.cisco.com/site/us/en/learn/training-certifications/exams/wlsd.html" target="_blank" rel="noopener noreferrer">Consulter la fiche officielle Cisco →</a></p>
+        </article>
+        <article class="wireless-card">
+          <span class="exam-tag">Spécialisation au choix · B</span>
+          <h3>300-120 WLSI</h3>
+          <p><strong>Implementing Cisco Wireless Advanced Solutions</strong></p>
+          <ul class="wireless-list"><li>FlexConnect.</li><li>Qualité de service (QoS).</li><li>Multicast et mDNS.</li><li>Services de localisation avancés.</li><li>Sécurité des clients et durcissement.</li></ul>
+          <p class="wireless-note">Durée officielle indiquée : 120 minutes. Vérifier la fiche Cisco avant l'inscription à l'examen.</p>
+          <p><a href="https://www.cisco.com/site/us/en/learn/training-certifications/exams/wlsi.html" target="_blank" rel="noopener noreferrer">Consulter la fiche officielle Cisco →</a></p>
+        </article>
+      </div>
+      <p class="wireless-note">Important : il faut réussir WLCOR et choisir une seule des deux spécialisations. Les anciens examens 300-425 ENWLSD et 300-430 ENWLSI ont été remplacés dans la filière Wireless à compter du 19 mars 2026. Les intitulés, durées et modalités peuvent évoluer : les pages Cisco officielles restent la référence.</p>
+
+      <div class="section-heading" id="methode">
+        <p class="eyebrow">NOTRE PARCOURS D'APPRENTISSAGE</p>
+        <h2>Un débutant accompagné jusqu'au niveau professionnel</h2>
+        <p>Nous ne commencerons pas par une longue liste de commandes. Nous construirons d'abord une base solide, puis nous utiliserons les équipements et les outils Cisco dans des situations de plus en plus complexes.</p>
+      </div>
+      <ol class="wireless-list">
+        <li><strong>Étape 1 — Les fondations :</strong> réseaux locaux, WLAN, Wi-Fi, Ethernet, adresses MAC et IP, rôles des équipements.</li>
+        <li><strong>Étape 2 — Les radiofréquences :</strong> ondes électromagnétiques, fréquence, longueur d'onde, puissance, dB, dBm, antennes, propagation et interférences.</li>
+        <li><strong>Étape 3 — Les technologies Wi-Fi :</strong> famille IEEE 802.11, bandes de fréquences, canaux, largeur de canal, modulation et fonctionnement des clients.</li>
+        <li><strong>Étape 4 — L'architecture Wireless :</strong> points d'accès, contrôleurs, Cisco Catalyst 9800, Cisco Meraki, infrastructure filaire et modes de transfert.</li>
+        <li><strong>Étape 5 — La connexion et la sécurité :</strong> SSID, association, authentification, chiffrement, accès invité et politiques clients.</li>
+        <li><strong>Étape 6 — L'exploitation :</strong> supervision, gestion, mobilité, performances, analyse de trames et dépannage méthodique.</li>
+        <li><strong>Étape 7 — La spécialisation :</strong> conception WLSD ou implémentation avancée WLSI, selon le choix de l'apprenant.</li>
+        <li><strong>Étape 8 — La préparation finale :</strong> révisions structurées, laboratoires intégrateurs, scénarios de dépannage et examens blancs.</li>
+      </ol>
+
+      <div class="section-heading">
+        <p class="eyebrow">COMMENT SE DÉROULERA CHAQUE LEÇON ?</p>
+        <h2>Une méthode constante, détaillée et pratique</h2>
+      </div>
+      <div class="wireless-grid">
+        <article class="wireless-card"><h3>1. Découvrir</h3><p>Une introduction qui explique le sujet, son utilité et le problème auquel il répond.</p></article>
+        <article class="wireless-card"><h3>2. Comprendre</h3><p>Définitions, vocabulaire, prérequis, explications étape par étape et analogies accessibles.</p></article>
+        <article class="wireless-card"><h3>3. Observer</h3><p>Schémas, exemples d'entreprise, architectures, tableaux et résultats de commandes commentés.</p></article>
+        <article class="wireless-card"><h3>4. Pratiquer</h3><p>Laboratoires guidés, configurations, vérifications, scénarios et dépannage.</p></article>
+        <article class="wireless-card"><h3>5. Évaluer</h3><p>Exercices progressifs et QCM de 25 questions en anglais, avec un objectif de validation de 85 %.</p></article>
+        <article class="wireless-card"><h3>6. Corriger et réviser</h3><p>Score, réponses choisies, bonnes réponses et explications pédagogiques pour chaque question, même après réussite.</p></article>
+      </div>
+
+      <div class="wireless-callout">
+        <h3>Un mot d'Irène avant de commencer</h3>
+        <p>Si tu débutes, ne te laisse pas impressionner par les sigles, les chiffres ou les noms des technologies. Chaque spécialiste a commencé par apprendre les bases. Nous allons avancer dans l'ordre, consolider les notions et pratiquer régulièrement. La progression sera exigeante, mais les explications resteront accessibles.</p>
+        <p><strong>Notre objectif : comprendre aujourd'hui les réseaux sans fil, savoir les administrer demain et devenir capable de résoudre les problèmes réels d'une infrastructure d'entreprise.</strong></p>
+      </div>
+      <p><a class="button button-primary" href="apprendre.html#reseaux">Retour au catalogue des certifications réseau →</a></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="container"><p>Hyacinthe TPH Training · Apprendre aujourd'hui, construire demain.</p></div></footer>
+</body>
+</html>
