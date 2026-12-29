@@ -42,20 +42,20 @@ Résultat de la résolution DNS :
 Périphériques identifiés :
 Conclusion :</pre><p>Si tu ne disposes pas d'un poste sur lequel faire le test, tu peux simplement étudier les commandes et réaliser le laboratoire plus tard.</p></article>
 
-<article class="lesson" id="evaluation"><p class="eyebrow">ÉVALUATION DE FIN D'ÉTAPE</p><h2>QCM de validation — 20 questions</h2><p>Réponds aux 20 questions. Chaque bonne réponse vaut 1 point. Il faut obtenir au moins <strong>17/20 (85 %)</strong> pour valider cette étape. En dessous de 17/20, révise le cours et recommence.</p><form id="module-quiz"><div id="quiz-questions"></div><button class="button button-primary" type="submit">Corriger mes réponses</button> <button class="button button-secondary" type="reset">Réinitialiser</button><p id="quiz-result" class="quiz-result" role="status" aria-live="polite" hidden></p><p id="next-step" hidden></p></form></article>
+<article class="lesson" id="evaluation"><p class="eyebrow">ÉVALUATION DE FIN D'ÉTAPE</p><h2>Knowledge check — 20 questions</h2><p>Answer all 20 questions. Each correct answer is worth one point. You need at least <strong>17/20 (85%)</strong> to pass this module. Review the course and try again if you score below 17/20.</p><form id="module-quiz"><div id="quiz-questions"></div><button class="button button-primary" type="submit">Grade my answers</button> <button class="button button-secondary" type="reset">Reset</button><p id="quiz-result" class="quiz-result" role="status" aria-live="polite" hidden></p><p id="next-step" hidden></p></form></article>
 <p><a class="button button-secondary" href="comptia-a-plus-module-1.html">Module précédent : Matériel PC</a> <a class="button button-secondary" href="comptia-a-plus-programme.html">Programme CompTIA A+</a></p>
 </div></section></main>
 <footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
 <script>
 (()=> {
-const questions=[["Quel équipement relie plusieurs appareils Ethernet dans un LAN ?","Un switch","Un modem analogique","Un écran"],["Que désigne le SSID ?","Le nom du réseau Wi-Fi","L’adresse IP du client","Le mot de passe du compte Windows"],["Quelle commande Windows affiche la configuration IP détaillée ?","ipconfig /all","dir /all","net user"],["À quoi sert nslookup ?","À interroger le DNS","À tester la RAM","À formater un disque"],["Que signifie une adresse IPv4 169.254.x.x sur un poste ?","Une adresse APIPA, souvent liée à l’échec DHCP","Une adresse loopback","Une adresse publique attribuée par DNS"],["Quel service attribue automatiquement les paramètres IP ?","DHCP","DNS","FTP"],["Quel service traduit les noms de domaine en adresses IP ?","DNS","DHCP","NTP"],["Quel protocole sécurise la navigation web ?","HTTPS","Telnet","TFTP"],["Quelle est la fonction d’un routeur ?","Acheminer les paquets entre réseaux","Relier uniquement des périphériques USB","Fournir de la mémoire vive"],["Quelle adresse identifie une interface réseau au niveau liaison ?","Adresse MAC","Nom DNS","Masque de sous-réseau"],["Quel outil Windows teste la connectivité IP vers une destination ?","ping","format","sfc"],["Quel port est associé à HTTPS ?","TCP 443","TCP 25","UDP 67"],["Quel port est associé à DNS dans le cas courant ?","53","110","3389"],["Quelle bande Wi-Fi offre généralement une meilleure portée à débit comparable ?","2,4 GHz","6 GHz","60 GHz"],["Quel équipement fournit généralement l’accès Wi-Fi aux clients ?","Point d’accès sans fil","Switch non administrable seul","Onduleur"],["Quel protocole permet une administration distante chiffrée ?","SSH","Telnet","HTTP"],["Que permet un VPN ?","Un tunnel réseau sécurisé à travers un réseau non fiable","Une augmentation automatique de la RAM","La réparation physique d’un câble"],["Quelle commande affiche le chemin réseau vers une destination sous Windows ?","tracert","tasklist","chkdsk"],["Quel est le rôle d’un pare-feu ?","Filtrer le trafic selon des règles","Attribuer des noms de domaine publics","Convertir un signal optique en cuivre"],["Que vérifier en premier si un poste ne rejoint pas le Wi-Fi ?","L’état du Wi-Fi, le SSID et les identifiants","La pâte thermique du CPU","Le niveau d’encre de l’imprimante"]];
+const questions=[["Which device connects multiple Ethernet devices in a LAN?","Switch","Analog modem","Monitor"],["What does SSID identify?","The Wi-Fi network name","The client's IP address","The Windows account password"],["Which Windows command displays detailed IP configuration?","ipconfig /all","dir /all","net user"],["What is nslookup used for?","Query DNS","Test RAM","Format a disk"],["What can an IPv4 address of 169.254.x.x indicate?","An APIPA address, often caused by DHCP failure","A loopback address","A public address assigned by DNS"],["Which service automatically assigns IP configuration?","DHCP","DNS","FTP"],["Which service translates domain names into IP addresses?","DNS","DHCP","NTP"],["Which protocol secures web browsing?","HTTPS","Telnet","TFTP"],["What is a router's main function?","Forward packets between networks","Connect USB devices only","Provide RAM"],["Which address identifies a network interface at the data-link layer?","MAC address","DNS name","Subnet mask"],["Which Windows tool tests IP connectivity to a destination?","ping","format","sfc"],["Which port is commonly used by HTTPS?","TCP 443","TCP 25","UDP 67"],["Which port is commonly used by DNS?","53","110","3389"],["Which Wi-Fi band generally offers better range at comparable conditions?","2.4 GHz","6 GHz","60 GHz"],["Which device typically provides Wi-Fi access to clients?","Wireless access point","Unmanaged switch alone","UPS"],["Which protocol supports encrypted remote administration?","SSH","Telnet","HTTP"],["What does a VPN provide?","A secure network tunnel across an untrusted network","An automatic RAM upgrade","Physical cable repair"],["Which Windows command displays the network path to a destination?","tracert","tasklist","chkdsk"],["What is a firewall's role?","Filter traffic according to rules","Assign public domain names","Convert optical signals to copper"],["What should you check first if a device cannot join Wi-Fi?","Wi-Fi status, SSID and credentials","CPU thermal paste","Printer ink level"]];
 const form=document.querySelector('#module-quiz');
 const host=document.querySelector('#quiz-questions');
 const result=document.querySelector('#quiz-result');
 const next=document.querySelector('#next-step');
 const moduleNumber=2;
 const nextHref=moduleNumber<6?'comptia-a-plus-module-'+(moduleNumber+1)+'.html':'comptia-a-plus-programme.html';
-const nextLabel=moduleNumber<6?'Passer au module suivant':'Retourner au programme CompTIA A+';
+const nextLabel=moduleNumber<6?'Go to the next module':'Back to the CompTIA A+ programme';
 questions.forEach((q,i)=>{
  const field=document.createElement('fieldset');field.className='quiz-question';
  const legend=document.createElement('legend');legend.textContent=(i+1)+'. '+q[0];field.appendChild(legend);
@@ -82,19 +82,19 @@ form.addEventListener('submit',event=>{
  next.hidden=true;
  next.textContent='';
  if(missing){
-  result.textContent='Évaluation incomplète : réponds aux 20 questions. Questions sans réponse : '+missing+'.';
+  result.textContent='Incomplete assessment: answer all 20 questions. Unanswered questions: '+missing+'.';
   return;
  }
  const passed=score>=17;
  result.innerHTML='';
  const heading=document.createElement('h2');
- heading.textContent='Résultat : '+score+'/20 ('+Math.round(score/20*100)+' %)';
+ heading.textContent='Score: '+score+'/20 ('+Math.round(score/20*100)+' %)';
  result.appendChild(heading);
  const summary=document.createElement('p');
  summary.textContent=passed?'Étape validée ! Le seuil de 17/20 est atteint. Toutes les corrections restent accessibles ci-dessous.':'Étape non validée. Il faut au moins 17/20. Consulte les corrections avant de recommencer.';
  result.appendChild(summary);
  const reviewTitle=document.createElement('h3');
- reviewTitle.textContent='Correction détaillée des 20 questions';
+ reviewTitle.textContent='Detailed review of all 20 questions';
  result.appendChild(reviewTitle);
  fields.forEach((field,i)=>{
   const chosen=field.querySelector('input:checked');
@@ -107,9 +107,9 @@ form.addEventListener('submit',event=>{
   h.textContent='Question '+(i+1)+' — '+(ok?'Correct':'À revoir');
   card.appendChild(h);
   const prompt=document.createElement('p');prompt.textContent=questions[i][0];card.appendChild(prompt);
-  const yours=document.createElement('p');yours.textContent='Ta réponse : '+chosen.value;card.appendChild(yours);
-  const answer=document.createElement('p');answer.textContent='Bonne réponse : '+correct;answer.style.fontWeight='700';card.appendChild(answer);
-  const why=document.createElement('p');  why.textContent='Explication : '+correct+' est la réponse attendue. Elle répond à la notion évaluée : '+questions[i][0]+'. '+(function(){return 'Pour bien la retenir, relie ce terme à son rôle concret dans le fonctionnement, le diagnostic ou la sécurisation du système. Les autres choix correspondent à des notions différentes.'})();
+  const yours=document.createElement('p');yours.textContent='Your answer: '+chosen.value;card.appendChild(yours);
+  const answer=document.createElement('p');answer.textContent='Correct answer: '+correct;answer.style.fontWeight='700';card.appendChild(answer);
+  const why=document.createElement('p');  why.textContent='Explanation: '+correct+' est la réponse attendue. Elle répond à la notion évaluée : '+questions[i][0]+'. '+(function(){return 'Pour bien la retenir, relie ce terme à son rôle concret dans le fonctionnement, le diagnostic ou la sécurisation du système. Les autres choix correspondent à des notions différentes.'})();
   card.appendChild(why);
   result.appendChild(card);
  });
