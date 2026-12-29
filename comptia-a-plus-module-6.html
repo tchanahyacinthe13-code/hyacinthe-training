@@ -27,7 +27,7 @@ questions.forEach((q,i)=>{
  const legend=document.createElement('legend');legend.textContent=(i+1)+'. '+q[0];field.appendChild(legend);
  const options=[q[1],q[2],q[3]];
  const correct=q[1];
- const rotate=i%3;const shuffled=options.slice(rotate).concat(options.slice(0,rotate));
+ const shuffled=options.slice().sort(()=>Math.random()-.5);
  shuffled.forEach((option,j)=>{
   const label=document.createElement('label');const input=document.createElement('input');
   input.type='radio';input.name='q'+i;input.value=option;
