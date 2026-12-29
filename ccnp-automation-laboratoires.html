@@ -103,22 +103,32 @@ observed_neighbors = {"R1": 2, "R2": 1, "R3": 2}</code></pre><h3>Correction en P
 <fieldset><legend>24. What is MCP's role in an AI system?</legend><label><input type="radio" name="q24" value="a"> Define a structured way to connect a model to tools and context</label><label><input type="radio" name="q24" value="b"> Replace all network protocols</label><label><input type="radio" name="q24" value="c"> Automatically configure all firewalls without oversight</label></fieldset>
 <fieldset><legend>25. Which control is essential before an AI agent applies a network change?</legend><label><input type="radio" name="q25" value="a"> Human validation, authorization and risk-appropriate safeguards</label><label><input type="radio" name="q25" value="b"> Immediate execution with permanent administrator privileges</label><label><input type="radio" name="q25" value="c"> Disable logging</label></fieldset>
 <button class="button button-primary" type="submit">Grade my answers</button><p id="quiz-result" aria-live="polite"></p></form>
-<div class="lab-callout"><strong>Corrigé commenté :</strong><ol><li>1-B : Python possède un riche écosystème pour scripts, API et tests.</li><li>2-C : GET récupère une ressource ; les autres méthodes ont d'autres usages.</li><li>3-A : YANG décrit la structure des données réseau.</li><li>4-B : Git suit les changements et leurs versions.</li><li>5-C : CI/CD automatise les contrôles et la livraison avec des garde-fous.</li><li>6-A : la télémétrie collecte des mesures et états.</li><li>7-B : un timeout borne la durée d'attente.</li><li>8-C : les secrets doivent être protégés et exclus du code versionné.</li><li>9-A : un webhook transmet une notification liée à un événement.</li><li>10-B : l'humain vérifie l'impact, les preuves et les autorisations.</li>
-<li>11-A : Terraform décrit l'infrastructure de manière déclarative au moyen de ressources et de variables.</li>
-<li>12-A : Ansible orchestre des tâches sur les hôtes ciblés, notamment avec des playbooks YAML et des modules adaptés.</li>
-<li>13-B : l'idempotence signifie que réappliquer la même déclaration ne provoque pas de changements inutiles lorsque l'état souhaité est déjà atteint.</li>
-<li>14-A : l'inventaire identifie les équipements ciblés et permet de les organiser en groupes avec leurs variables.</li>
-<li>15-B : <code>git diff</code> présente les différences entre les versions ou modifications concernées.</li>
-<li>16-A : Docker empaquette une application et ses dépendances dans un conteneur isolé.</li>
-<li>17-A : la Source of Truth est la référence structurée à partir de laquelle les données d'infrastructure sont maintenues et consommées.</li>
-<li>18-A : Syslog transporte des messages d'événements et facilite leur centralisation et leur analyse.</li>
+<div class="lab-callout"><strong>Detailed answer key:</strong><ol>
+<li>1-B: Python has a rich ecosystem for scripts, API integrations and automated tests.</li>
+<li>2-C: GET retrieves a resource; other HTTP methods have different purposes.</li>
+<li>3-A: YANG models the structure of network configuration and state data.</li>
+<li>4-B: Git tracks code changes and versions over time.</li>
+<li>5-C: CI/CD automates checks and controlled delivery with appropriate safeguards.</li>
+<li>6-A: Network telemetry collects operational measurements and state information.</li>
+<li>7-B: A timeout limits how long an API request can wait.</li>
+<li>8-C: Secrets must be protected and excluded from version-controlled source code.</li>
+<li>9-A: A webhook sends an event-triggered notification to another application.</li>
+<li>10-B: A human must verify impact, evidence and authorization before applying an AI recommendation.</li>
+<li>11-A: Terraform describes infrastructure declaratively through resources and variables.</li>
+<li>12-A: Ansible orchestrates tasks on target hosts through YAML playbooks and modules.</li>
+<li>13-B: Idempotency means repeating the same declaration does not create unnecessary changes when the desired state is already present.</li>
+<li>14-A: An Ansible inventory identifies target hosts and organizes groups and variables.</li>
+<li>15-B: <code>git diff</code> displays changes before they are committed.</li>
+<li>16-A: Docker packages an application and its dependencies in an isolated container.</li>
+<li>17-A: A Source of Truth is the structured reference used to maintain infrastructure data.</li>
+<li>18-A: Syslog transports and centralizes system event messages for analysis.</li>
 <li>19-A: pyATS is a Cisco framework for automated network testing and validation.</li>
-<li>20-A : un test de non-régression vérifie qu'un changement n'a pas cassé un comportement auparavant fonctionnel.</li>
-<li>21-A : une sauvegarde facilite la comparaison et le retour à un état antérieur selon la procédure approuvée.</li>
-<li>22-A : un webhook envoie une requête HTTP vers une destination lorsqu'un événement configuré survient.</li>
-<li>23-A : YANG modélise la structure des données de configuration et d'état exposées par les équipements.</li>
-<li>24-A : MCP définit un protocole structuré pour relier des applications d'IA à des outils et contextes.</li>
-<li>25-A : les actions sensibles exigent des permissions limitées, des contrôles, une validation et une traçabilité adaptés au risque.</li></ol><p>This 25-question quiz is a cross-domain review. It complements domain-specific assessments and does not replace an official Cisco practice exam.</p></div></section>
+<li>20-A: A regression test verifies that a change has not broken previously working behavior.</li>
+<li>21-A: A backup supports comparison and restoration of a previous configuration when needed.</li>
+<li>22-A: A webhook sends an HTTP request to a configured destination when an event occurs.</li>
+<li>23-A: YANG describes the structure of configuration and operational-state data exposed by devices.</li>
+<li>24-A: MCP provides a structured way to connect an AI model to tools and context.</li>
+<li>25-A: Sensitive actions require limited permissions, human validation, safeguards and traceability.</li></ol><p>This 25-question quiz is a cross-domain review. It complements domain-specific assessments and does not replace an official Cisco practice exam.</p></div></section>
 <section class="lab-card"><h2>Mise en situation professionnelle intégratrice</h2><p><strong>Mission :</strong> tu rejoins l'équipe réseau d'une entreprise fictive qui possède un siège et deux agences. Le responsable te confie la préparation d'une automatisation contrôlée pour inventorier les équipements, tester les changements et surveiller le service.</p><h3>Livrables obligatoires</h3><ol><li>Inventaire structuré des équipements et plan d'adressage.</li><li>Script Python commenté qui valide les données et produit un rapport.</li><li>Exemple de collecte API avec gestion des erreurs et secrets protégés.</li><li>Dépôt Git avec commits lisibles et branche de fonctionnalité.</li><li>Pipeline de validation avant toute livraison.</li><li>Scénario de test de connectivité et contrôle d'état.</li><li>Analyse d'incident fondée sur des journaux.</li><li>Évaluation d'une recommandation IA et justification des garde-fous.</li><li>Documentation technique, limites, sauvegarde et retour arrière.</li></ol><h3>Grille de notation — 100 points</h3><table class="lab-table"><tr><th>Compétence</th><th>Points</th><th>Critère de réussite</th></tr><tr><td>Exactitude technique</td><td>20</td><td>Les données et conclusions sont cohérentes.</td></tr><tr><td>Automatisation et qualité du code</td><td>20</td><td>Le script est lisible, robuste et testé.</td></tr><tr><td>Versionnement et pipeline</td><td>15</td><td>Les changements sont traçables et contrôlés.</td></tr><tr><td>Tests et diagnostic</td><td>15</td><td>Les écarts sont détectés et expliqués.</td></tr><tr><td>Sécurité et gestion des risques</td><td>15</td><td>Les accès et opérations sont maîtrisés.</td></tr><tr><td>Documentation et communication</td><td>15</td><td>Un autre ingénieur peut reprendre le travail.</td></tr></table><p><strong>Validation :</strong> 85/100 minimum, sans erreur critique de sécurité. En dessous, l'apprenant reprend les critères non maîtrisés et soumet une nouvelle version.</p></section>
 <p><a class="button button-primary" href="ccnp-automation.html">Retour au cours CCNP Automation →</a></p>
 </div></main>
