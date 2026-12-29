@@ -19,6 +19,14 @@ CREATE POLICY "Learner checks own DITIC access"
   FOR SELECT TO authenticated
   USING (user_id = (SELECT auth.uid()));
 
+-- Autoriser un compte : après sa création dans Supabase Authentication,
+-- relever son UUID dans Authentication > Users, puis exécuter manuellement
+-- dans le SQL Editor (avec le vrai UUID, jamais avec l'adresse e-mail) :
+-- INSERT INTO public.ditic_access (user_id)
+-- VALUES ('UUID_DU_COMPTE_AUTORISE')
+-- ON CONFLICT (user_id) DO NOTHING;
+-- Ne jamais accorder aux utilisateurs le droit d'insérer leur propre accès.
+
 -- Vérification centralisée des droits. La fonction lit la liste blanche sans
 -- donner aux utilisateurs le droit de modifier cette liste.
 CREATE OR REPLACE FUNCTION public.is_ditic_authorized()
