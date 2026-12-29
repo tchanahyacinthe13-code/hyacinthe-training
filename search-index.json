@@ -426,6 +426,12 @@
       "title": "CCST Cybersecurity — English Practice Exam",
       "description": "25 English questions covering security principles, threats, identity, protection and incident response.",
       "text": "CCST Cybersecurity — English Practice Exam 25 English questions covering security principles, threats, identity, protection and incident response."
+    },
+    {
+      "url": "ccna-automation-laboratoires.html",
+      "title": "CCNA Automation — Practical Labs and Assessment",
+      "description": "200-901 CCNAAUTO v1.1 practical labs, API integration, Python, Git, application security, Cisco platform automation and 25-question English assessment.",
+      "text": "CCNA Automation 200-901 CCNAAUTO practical labs English QCM assessment Python API Git Cisco platforms application deployment security"
     }
   ]
 }
