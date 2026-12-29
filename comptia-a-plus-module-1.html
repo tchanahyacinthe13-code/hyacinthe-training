@@ -3,14 +3,14 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071a3a"><meta name="description" content="Cours CompTIA A+ : matériel informatique et composants PC."><title>CompTIA A+ — Module 1 : Matériel et composants PC | Hyacinthe TPH Training</title><link rel="stylesheet" href="styles.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><script>
 document.addEventListener('DOMContentLoaded',()=>{
 (()=> {
-const questions=[["Quel composant exécute les instructions ?","Le processeur (CPU)","Le SSD","Le bloc d’alimentation"],["Quel composant conserve les données sans alimentation ?","Le SSD ou le HDD","La RAM","Le cache CPU"],["À quoi sert principalement la RAM ?","À stocker temporairement les données utilisées","À alimenter le PC","À afficher les images"],["Quel format est un format courant de carte mère ?","ATX","RJ45","NVMe"],["Quel composant distribue l’énergie électrique ?","Le bloc d’alimentation","Le dissipateur thermique","La carte son"],["Quel connecteur transporte un signal vidéo numérique ?","HDMI","SATA","RJ11"],["Quelle interface est utilisée par un SSD moderne très rapide ?","NVMe sur PCIe","VGA","PS/2"],["Quel est le rôle du dissipateur thermique ?","Évacuer la chaleur","Stocker les fichiers","Convertir le courant secteur"],["Que signifie POST ?","Power-On Self-Test","Primary Operating System Transfer","Power Output System Test"],["Quel firmware initialise le matériel au démarrage ?","BIOS/UEFI","DNS","DHCP"],["À quoi sert Secure Boot ?","À vérifier les composants logiciels de démarrage autorisés","À chiffrer tous les fichiers personnels","À accélérer le ventilateur"],["Quel composant traite les calculs graphiques ?","GPU","NIC","PSU"],["Quelle précaution réduit les risques de décharge électrostatique ?","Utiliser une protection ESD adaptée","Travailler sur une moquette","Toucher les contacts dorés"],["Quel connecteur relie souvent un PC à un réseau filaire ?","RJ45 Ethernet","HDMI","DisplayPort"],["Quel outil Windows affiche les caractéristiques détaillées du PC ?","msinfo32","notepad","cleanmgr"],["Quel composant accueille le CPU, la RAM et les cartes d’extension ?","La carte mère","Le boîtier","Le moniteur"],["Quel type de mémoire perd son contenu sans alimentation ?","RAM","SSD","ROM/flash"],["Quel symptôme peut indiquer une surchauffe ?","Arrêts ou ralentissements thermiques","Une résolution DNS incorrecte","Un SSID masqué"],["Quel élément stocke le système d’exploitation de façon permanente ?","Le SSD/HDD","La RAM","Le registre CPU"],["Que faire avant d’ouvrir un ordinateur de bureau ?","L’éteindre, le débrancher et appliquer les précautions de sécurité","Retirer la RAM sous tension","Ouvrir le bloc d’alimentation"]];
+const questions=[["Which component executes program instructions?","CPU (processor)","SSD","Power supply"],["Which component stores data without power?","SSD or HDD","RAM","CPU cache"],["What is the main purpose of RAM?","Temporarily store data in use","Power the PC","Display images"],["Which is a common motherboard form factor?","ATX","RJ45","NVMe"],["Which component distributes electrical power to PC components?","Power supply unit (PSU)","Heat sink","Sound card"],["Which connector carries a digital video signal?","HDMI","SATA","RJ11"],["Which interface is commonly used by a very fast modern SSD?","NVMe over PCIe","VGA","PS/2"],["What is the purpose of a heat sink?","Dissipate heat","Store files","Convert AC mains power"],["What does POST stand for?","Power-On Self-Test","Primary Operating System Transfer","Power Output System Test"],["Which firmware initializes hardware during startup?","BIOS/UEFI","DNS","DHCP"],["What does Secure Boot help verify?","That approved boot software is loaded","That all personal files are encrypted","That the fan runs faster"],["Which component processes graphics?","GPU","NIC","PSU"],["Which precaution helps prevent electrostatic discharge damage?","Use appropriate ESD protection","Work on carpet","Touch gold contacts"],["Which connector commonly links a PC to a wired network?","RJ45 Ethernet","HDMI","DisplayPort"],["Which Windows tool displays detailed PC information?","msinfo32","notepad","cleanmgr"],["Which component connects the CPU, RAM and expansion cards?","Motherboard","Computer case","Monitor"],["Which memory type loses its contents when power is removed?","RAM","SSD","ROM/flash"],["Which symptom may indicate overheating?","Thermal shutdowns or performance throttling","Incorrect DNS resolution","Hidden SSID"],["Which component permanently stores the operating system?","SSD/HDD","RAM","CPU register"],["What should you do before opening a desktop computer?","Shut it down, unplug it and follow safety precautions","Remove RAM while powered on","Open the power supply"]];
 const form=document.querySelector('#module-quiz');
 const host=document.querySelector('#quiz-questions');
 const result=document.querySelector('#quiz-result');
 const next=document.querySelector('#next-step');
 const moduleNumber=1;
 const nextHref=moduleNumber<6?'comptia-a-plus-module-'+(moduleNumber+1)+'.html':'comptia-a-plus-programme.html';
-const nextLabel=moduleNumber<6?'Passer au module suivant':'Retourner au programme CompTIA A+';
+const nextLabel=moduleNumber<6?'Go to the next module':'Back to the CompTIA A+ programme';
 questions.forEach((q,i)=>{
  const field=document.createElement('fieldset');field.className='quiz-question';
  const legend=document.createElement('legend');legend.textContent=(i+1)+'. '+q[0];field.appendChild(legend);
@@ -59,20 +59,20 @@ form.addEventListener('submit',event=>{
  next.hidden=true;
  next.textContent='';
  if(missing){
-  result.textContent='Évaluation incomplète : réponds aux 20 questions. Questions sans réponse : '+missing+'.';
+  result.textContent='Incomplete assessment: answer all 20 questions. Unanswered questions: '+missing+'.';
   return;
  }
  const passed=score>=17;
  const percent=Math.round(score/20*100);
  result.innerHTML='';
  const heading=document.createElement('h2');
- heading.textContent='Résultat : '+score+'/20 ('+percent+' %)';
+ heading.textContent='Score: '+score+'/20 ('+percent+' %)';
  result.appendChild(heading);
  const summary=document.createElement('p');
- summary.textContent=passed?'Étape validée ! Tu as atteint le seuil de 17/20. Tu peux passer au module suivant et consulter toutes les corrections ci-dessous.':'Étape non validée. Il faut au moins 17/20. Consulte les corrections ci-dessous, révise les notions et recommence.';
+ summary.textContent=passed?'Module passed! You reached the 17/20 threshold. Continue to the next module and review all explanations below.':'Module not passed. You need at least 17/20. Review the explanations, study the topics and try again.';
  result.appendChild(summary);
  const reviewTitle=document.createElement('h3');
- reviewTitle.textContent='Correction détaillée des 20 questions';
+ reviewTitle.textContent='Detailed review of all 20 questions';
  result.appendChild(reviewTitle);
  fields.forEach((field,i)=>{
   const chosen=field.querySelector('input:checked');
@@ -82,20 +82,20 @@ form.addEventListener('submit',event=>{
   article.className='quiz-review-item';
   article.style.cssText='margin:14px 0;padding:16px;border:1px solid var(--line);border-left:4px solid '+(isCorrect?'#2eaa70':'#e2a23a')+';border-radius:10px;background:rgba(255,255,255,.035)';
   const title=document.createElement('h4');
-  title.textContent='Question '+(i+1)+' — '+(isCorrect?'Bonne réponse':'Réponse à corriger');
+  title.textContent='Question '+(i+1)+' — '+(isCorrect?'Correct answer':'Review needed');
   article.appendChild(title);
   const prompt=document.createElement('p');
   prompt.textContent=questions[i][0];
   article.appendChild(prompt);
   const yourAnswer=document.createElement('p');
-  yourAnswer.textContent='Ta réponse : '+chosen.value;
+  yourAnswer.textContent='Your answer: '+chosen.value;
   article.appendChild(yourAnswer);
   const answer=document.createElement('p');
-  answer.textContent='Bonne réponse : '+correct;
+  answer.textContent='Correct answer: '+correct;
   answer.style.fontWeight='700';
   article.appendChild(answer);
   const explanation=document.createElement('p');
-  explanation.textContent='Explication : '+explanations[i];
+  explanation.textContent='Explanation: '+explanations[i];
   article.appendChild(explanation);
   result.appendChild(article);
  });
@@ -140,7 +140,7 @@ form.addEventListener('reset',()=>{
 Windows : devmgmt.msc
 Windows : taskmgr
 Windows : dxdiag</pre><p>Ne démonte aucun matériel sans autorisation, outils adaptés et supervision appropriée.</p></article>
-<article class="lesson" id="evaluation"><p class="eyebrow">ÉVALUATION DE FIN D'ÉTAPE</p><h2>QCM de validation — 20 questions</h2><p>Réponds aux 20 questions. Chaque bonne réponse vaut 1 point. Il faut obtenir au moins <strong>17/20 (85 %)</strong> pour valider cette étape. En dessous de 17/20, révise le cours et recommence.</p><form id="module-quiz"><div id="quiz-questions"></div><button class="button button-primary" type="submit">Corriger mes réponses</button> <button class="button button-secondary" type="reset">Réinitialiser</button><p id="quiz-result" class="quiz-result" role="status" aria-live="polite" hidden></p><p id="next-step" hidden></p></form></article>
+<article class="lesson" id="evaluation"><p class="eyebrow">ÉVALUATION DE FIN D'ÉTAPE</p><h2>Knowledge check — 20 questions</h2><p>Answer all 20 questions. Each correct answer is worth one point. You need at least <strong>17/20 (85%)</strong> to pass this module. Review the course and try again if you score below 17/20.</p><form id="module-quiz"><div id="quiz-questions"></div><button class="button button-primary" type="submit">Grade my answers</button> <button class="button button-secondary" type="reset">Reset</button><p id="quiz-result" class="quiz-result" role="status" aria-live="polite" hidden></p><p id="next-step" hidden></p></form></article>
 <p><a class="button button-secondary" href="comptia-a-plus-programme.html">Retour au programme CompTIA A+</a></p>
 </div></section></main>
 <footer class="site-footer"><div class="container footer-content"><p><strong>Hyacinthe TPH Training</strong><br><span>Apprendre aujourd'hui, construire demain.</span></p><p class="copyright">© <span id="current-year"></span> Hyacinthe TPH Training</p></div></footer>
