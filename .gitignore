@@ -1,0 +1,22 @@
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/.env.*
+
+# Personal field notes and private notebook exports — never publish these files
+/supabase/private/
+/supabase/seed-*private*.sql
+/supabase/seed-notes-professionnelles-*.sql
+/supabase/seed-caisse-imprimante-scanner.sql
+/supabase/seed-etude-cas-baie-technique*.sql
+/supabase/seed-lecteur-codes-barres*.sql
+/ditic-*.html
+/carnet-prive*.html
+
+# Local tooling and generated files
+.DS_Store
+Thumbs.db
+node_modules/
+coverage/
