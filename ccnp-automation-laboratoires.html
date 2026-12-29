@@ -126,6 +126,7 @@ observed_neighbors = {"R1": 2, "R2": 1, "R3": 2}</code></pre><h3>Correction en P
 <script>
 (function(){
 const answers={q1:"b",q2:"c",q3:"a",q4:"b",q5:"c",q6:"a",q7:"b",q8:"c",q9:"a",q10:"b",q11:"a",q12:"a",q13:"b",q14:"a",q15:"b",q16:"a",q17:"a",q18:"a",q19:"a",q20:"a",q21:"a",q22:"a",q23:"a",q24:"a",q25:"a"};
+const bank=questions.map(q=>{const order=[0,1,2,3].sort(()=>Math.random()-.5);return {...q,options:order.map(i=>q.options[i]),correct:order.indexOf(q.correct)};});
 const form=document.getElementById("quiz");
 form.addEventListener("submit",function(event){
 event.preventDefault();let score=0;let missing=0;
