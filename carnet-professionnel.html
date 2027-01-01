@@ -16,6 +16,20 @@
 .notebook-topic{background:#f4f7fb;border:1px solid #dce5f0;border-radius:12px;padding:16px}
 .notebook-topic h3{margin-top:0}.notebook-topic p{margin-bottom:0}
 .notebook-card li{margin:8px 0;line-height:1.55}
+
+/* Correctif de contraste : les cartes claires doivent avoir un texte sombre. */
+.notebook-card{color:#25364a;font-size:1.05rem;line-height:1.75}
+.notebook-card p,.notebook-card li{color:#35465c;line-height:1.75}
+.notebook-topic{color:#25364a}
+.notebook-topic p{color:#35465c}
+.notebook-card h2,.notebook-card h3{color:#123d78}
+.notebook-kicker{color:#805900}
+.notebook-warning{color:#382d0a}
+.notebook-warning strong{color:#382d0a}
+.notebook-card .button-primary{color:#071a3a}
+.notebook-card .button-secondary{color:#123d78;border-color:#9fb4cc}
+@media(max-width:640px){.notebook-card{padding:18px;font-size:1.02rem}.notebook-topic{padding:15px}}
+
 </style>
 </head>
 <body>
