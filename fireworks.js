@@ -9,7 +9,7 @@
   const headline = document.querySelector("#newyear-message");
   const english = document.querySelector("#newyear-message-en");
   const messages = [
-    ["Bonne et heureuse année 2027 ! Que cette nouvelle année soit remplie de paix, de courage, de progrès et de belles réalisations.", "Happy New Year 2027! May this year bring peace, courage, progress and meaningful achievements."],
+    ["Bonne année 2027 ! Que cette nouvelle année soit remplie de paix, de courage, de progrès et de belles réalisations.", "Happy New Year 2027! May this year bring peace, courage, progress and meaningful achievements."],
     ["Ose apprendre. Ose construire. Ose réussir.", "Dare to learn. Dare to build. Dare to succeed."],
     ["Tes ambitions méritent tes efforts. Chaque compétence acquise te rapproche de ton avenir.", "Your ambitions deserve your effort. Every skill you gain brings you closer to your future."],
     ["Réseaux, systèmes, programmation, cybersécurité, automatisation et robotique : construisons l'avenir, pas à pas.", "Networking, systems, programming, cybersecurity, automation and robotics: let's build the future, step by step."],
