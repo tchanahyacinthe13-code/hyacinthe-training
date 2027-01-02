@@ -2,6 +2,12 @@
   "version": 1,
   "pages": [
     {
+      "url": "orientation-metiers-informatique.html",
+      "title": "Orientation des métiers informatiques | Hyacinthe TPH Training",
+      "description": "Guide débutant pour comprendre les métiers de l’informatique, distinguer certifications et diplômes, et construire un parcours professionnel progressif.",
+      "text": "orientation métiers informatique carrière débutant choisir métier réseau systèmes administrateur support ingénieur réseau cybersécurité cloud DevOps développement logiciel data engineer ingénieur données intelligence artificielle machine learning automatisation réseau CCNA CCNP Automation robotique systèmes embarqués certification diplôme compétences SQL Python Linux parcours professionnel progression carrière"
+    },
+    {
       "url": "agents-intelligence-artificielle.html",
       "title": "Agents d’intelligence artificielle | Hyacinthe TPH Training",
       "description": "Introduction aux agents IA : fonctionnement, architecture, outils, sécurité, applications en informatique et robotique.",
