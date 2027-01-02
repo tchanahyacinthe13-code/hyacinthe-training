@@ -2,6 +2,12 @@
   "version": 1,
   "pages": [
     {
+      "url": "agents-intelligence-artificielle.html",
+      "title": "Agents d’intelligence artificielle | Hyacinthe TPH Training",
+      "description": "Introduction aux agents IA : fonctionnement, architecture, outils, sécurité, applications en informatique et robotique.",
+      "text": "Agents d’intelligence artificielle agents IA intelligence artificielle programmation automatisation modèles objectifs perception analyse planification outils API mémoire orchestration supervision sécurité validation humaine administration systèmes réseaux cybersécurité développement logiciel robotique Python laboratoires QCM corrigé"
+    },
+    {
       "url": "apprendre.html",
       "title": "Espace d’apprentissage | Hyacinthe TPH Training",
       "description": "Espace d’apprentissage Hyacinthe TPH Training : parcours informatique, réseaux et développement personnel.",
